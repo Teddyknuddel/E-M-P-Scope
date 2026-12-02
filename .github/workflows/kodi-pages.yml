@@ -1,55 +1,104 @@
-name: Kodi-Dateiquelle bereitstellen
+name: Kodi-Repository bauen und veröffentlichen
 
 on:
-  workflow_dispatch:
   push:
+    branches: [master, actions-build]
+  pull_request:
     branches: [master]
-    paths:
-      - '.github/workflows/kodi-pages.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Kodi-Dateiquelle und GitHub-Release veröffentlichen
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: kodi-pages
+env:
+  SITE_URL: https://teddyknuddel.github.io/E-M-P-Scope/
+  SEED_URL: https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip
+  SEED_SHA256: ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab
 
 jobs:
-  publish:
+  build:
+    name: Kodi-Pakete bauen und prüfen
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Geprüfte Ausgangspakete laden
+        run: |
+          curl -fsSL --retry 3 "$SEED_URL" -o "$RUNNER_TEMP/seed.zip"
+          printf '%s  %s\n' "$SEED_SHA256" "$RUNNER_TEMP/seed.zip" | sha256sum --check
+      - name: Repository aus Git-Quellen bauen
+        run: python3 scripts/build_empscope_actions.py build "$RUNNER_TEMP/seed.zip" src _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kodi-repository
+          path: _site/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Kodi-Dateiquelle und Release veröffentlichen
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: kodi-pages
+      cancel-in-progress: false
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     environment: github-pages
     steps:
       - uses: actions/checkout@v6
-      - name: Veröffentlichte ZIP übernehmen und prüfen
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: kodi-repository
+          path: _site
+      - name: Versionen gegen den veröffentlichten Stand prüfen
         run: |
-          curl --fail --location --retry 3 --output release.zip 'https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip'
-          printf '%s  %s\n' 'ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab' 'release.zip' | sha256sum --check
-          python3 scripts/build_kodi_github_source.py release.zip _site
-          cp docs/index.html _site/index.html
-          mkdir -p _site/kodi
-          cp _site/index.html _site/repository.empscope-0.1.22.zip _site/kodi/
+          status=$(curl -sSL --retry 3 -o "$RUNNER_TEMP/published.json" -w '%{http_code}'             "$SITE_URL"build-manifest.json"?run=$GITHUB_RUN_ID")
+          case "$status" in
+            200) python3 scripts/build_empscope_actions.py check-publication _site "$RUNNER_TEMP/published.json" ;;
+            404) echo 'Erste Bereitstellung mit Versionsprotokoll.' ;;
+            *) echo "GitHub Pages antwortet mit HTTP $status"; exit 1 ;;
+          esac
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - uses: actions/deploy-pages@v4
-      - name: Öffentliche Kodi-Quelle prüfen
+      - name: Öffentliche Kodi-Dateiquelle prüfen
         run: |
-          site='https://teddyknuddel.github.io/E-M-P-Scope/'
-          zip='repository.empscope-0.1.22.zip'
           for attempt in $(seq 1 12); do
-            if curl -fsSL "${site}kodi/" -o deployed-index.html &&
-               cmp -s _site/kodi/index.html deployed-index.html &&
-               curl -fsSL "${site}kodi/${zip}" -o deployed.zip &&
-               cmp -s "_site/kodi/$zip" deployed.zip &&
-               unzip -p deployed.zip repository.empscope/addon.xml > /dev/null &&
-               curl -fsSL "${site}packages/addons.xml?run=$GITHUB_RUN_ID" -o deployed.xml &&
-               cmp -s _site/packages/addons.xml deployed.xml; then
-              echo 'Öffentliche Repository-ZIP und Add-on-Katalog geprüft.'
+            if curl -fsSL "$SITE_URL"kodi/ -o "$RUNNER_TEMP/index.html" &&
+               cmp -s _site/kodi/index.html "$RUNNER_TEMP/index.html" &&
+               curl -fsSL "$SITE_URL"kodi/repository.empscope.zip -o "$RUNNER_TEMP/installer.zip" &&
+               cmp -s _site/kodi/repository.empscope.zip "$RUNNER_TEMP/installer.zip" &&
+               curl -fsSL "$SITE_URL"packages/addons.xml"?run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/addons.xml" &&
+               cmp -s _site/packages/addons.xml "$RUNNER_TEMP/addons.xml"; then
               exit 0
             fi
             sleep 5
           done
           exit 1
+      - name: GitHub-Release mit festem Downloadnamen aktualisieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          installer='_site/repository.empscope.zip'
+          if gh release view kodi --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            published=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/kodi"               --jq '.assets[] | select(.name == "repository.empscope.zip") | .digest')
+            expected="sha256:$(sha256sum "$installer" | cut -d ' ' -f1)"
+            if [ "$published" != "$expected" ]; then
+              gh release upload kodi "$installer" --repo "$GITHUB_REPOSITORY" --clobber
+            fi
+          else
+            gh release create kodi "$installer" --repo "$GITHUB_REPOSITORY"               --target "$GITHUB_SHA" --latest --title 'E.M.P. Scope für Kodi'               --notes "Kodi-Dateiquelle: $SITE_URL"kodi/
+          fi
