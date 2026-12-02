@@ -24,7 +24,7 @@ jobs:
           mkdir -p _site
           cp docs/index.html _site/index.html
           curl --fail --location --retry 3 --output _site/repository.empscope-0.1.22.zip 'https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip'
-          printf '%s  %s\n' '1591c98abcffdbfb567e2f37079e74dbf2ff55ea20ba5e444b3ee1b8259aca45' '_site/repository.empscope-0.1.22.zip' | sha256sum --check
+          printf '%s  %s\n' 'ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab' '_site/repository.empscope-0.1.22.zip' | sha256sum --check
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
