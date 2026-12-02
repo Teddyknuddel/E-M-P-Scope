@@ -1,0 +1,10 @@
+[B]E.M.P. Scope 0.1.22[/B]
+
+Ursprüngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.
+
+- [B]Neue Detailansicht für Filme und Folgen[/B] mit großem Poster, Fanart und Handlung. Fortsetzen, von vorne starten und Kapitel auswählen geht direkt in der Ansicht.
+- [B]Posterlogos nach Wunsch[/B]. Techniklogos und das HDR-Abzeichen auf Postern lassen sich getrennt ein- und ausblenden.
+- [B]Ausführliche Player Process Info (PPI)[/B] mit Angaben zu Dolby Vision, Video und Ton, etwa Decoder, Audiokanälen und Bitraten. Die verfügbaren Werte hängen vom Kodi- oder CoreELEC-Build ab.
+- [B]Genre-Ansicht mit Emby-Bildern[/B]. Film- und Seriengenres erscheinen als Raster mit den in Emby hinterlegten Genrebildern.
+- [B]Filmsammlungen im Posterraster[/B] mit Informationen zum ausgewählten Film oberhalb des Rasters. Die Filmdetailansicht zeigt außerdem, zu welchen Sammlungen der Film gehört.
+- [B]Oberfläche für 4K ausgelegt[/B] mit mehr Platz für Poster, Listen und Filminformationen.

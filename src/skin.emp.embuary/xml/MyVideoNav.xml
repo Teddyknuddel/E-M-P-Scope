@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+	<onload>SetProperty(EmpScopeCollectionViewReady,1,videos)</onload><onunload>ClearProperty(EmpScopeCollectionViewReady,videos)</onunload><onunload>ClearProperty(EmpScopeCollectionFolder,videos)</onunload><defaultcontrol always="true">51</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<views>60,51,54,56,55,50,52,53,59,58,61</views>
+	<menucontrol>6666</menucontrol>
+	<include content="PropertyIncludes">
+		<param name="ShowHeader" value="true" />
+	</include>
+	<onunload>AlarmClock(SkipFocusReset,ClearProperty(SkipFocusReset,home),00:01,silent)</onunload>
+	<controls>
+		<!-- hidden -->
+		<control type="button" id="2">
+			<include>HiddenObject</include>
+		</control>
+		<control type="list" id="2000">
+			<include>HiddenObject</include>
+			<content limit="1">$VAR[ListItemFullInfo]</content>
+		</control>
+		<control type="list" id="2001">
+			<include>HiddenObject</include>
+			<content sortby="year">$INFO[ListItem.FolderPath]</content>
+			<visible>String.IsEqual(ListItem.DBtype,set)</visible>
+		</control>
+		<control type="list" id="2002">
+			<visible>Control.IsVisible(54) + Container.Content(seasons)</visible>
+			<include>HiddenObject</include>
+			<content limit="1">$VAR[View54_NextUp_Content]</content>
+		</control>
+		<!-- background -->
+		<include>Background</include>
+		<!-- views -->
+		<control type="group" id="70">
+			<include>Window_OpenClose</include>
+			<include>JumpToLetterVertical</include>
+			<include>Wide_View_50</include>
+			<include>Poster_View_51</include>
+			<include>Square_View_52</include>
+			<include>List_View_53</include>
+			<include>Season_View_54</include>
+			<include>BigList_View_59</include>
+			<include>Episode_View_55</include>
+			<include>Set_View_56</include>
+			<include>Banner_View_58</include>
+			<include>Movie_View_60</include>
+		<control type="group"><visible>Control.IsVisible(61)</visible><control type="group">
+					<top>128</top>
+					<height>435</height>
+					
+					<include content="MetaPoster">
+						<param name="visible" value="Integer.IsGreater(Container.NumItems,0)" />
+					</include>
+					
+					<control type="group">
+						<visible>!ListItem.IsParentFolder</visible>
+						<top>-5</top>
+						<left>370</left>
+						<right>70</right>
+						<height>500</height>
+						
+						<control type="label">
+							<right>440</right>
+							<height>60</height>
+							<label>$INFO[ListItem.Title]</label>
+							<aligny>top</aligny>
+							<font>Reg37</font>
+						</control>
+						
+						<control type="group">
+							<top>60</top>
+							<right>440</right>
+							<height>40</height>
+							<include>MetaSetInfos</include>
+							<visible>Container.Content(sets) | String.IsEqual(ListItem.DBType,set)</visible>
+						</control>
+						<control type="group">
+							<top>60</top>
+							<right>440</right>
+							<height>40</height>
+							<include>MetaShowInfos</include>
+							<visible>Container.Content(tvshows)</visible>
+						</control>
+						<control type="group">
+							<top>60</top>
+							<right>440</right>
+							<height>40</height>
+							<include>MetaMovieInfos</include>
+							<visible>!Container.Content(tvshows) + !Container.Content(sets) + !String.IsEqual(ListItem.DBType,set)</visible>
+						</control>
+						
+						<control type="list" id="6100">
+							<top>88</top>
+							<height>130</height>
+							<width>100%</width>
+							<orientation>horizontal</orientation>
+							<defaultcontrol always="true">0</defaultcontrol>
+							<onright>noop</onright>
+							<onleft>900</onleft>
+							<onback>61</onback>
+							<ondown>61</ondown>
+							<onup>6666</onup>
+							<include>FocusBounce</include>
+							<itemlayout height="130" width="146">
+								<include content="IconMenu">
+									<param name="id" value="6100" />
+								</include>
+							</itemlayout>
+							<focusedlayout height="130" width="146">
+								<include content="IconMenu">
+									<param name="id" value="6100" />
+									<param name="focused" value="true" />
+								</include>
+							</focusedlayout>
+							<content>
+								<item>
+									<visible>!String.IsEmpty(ListItem.FileNameAndPath)</visible>
+									<label>$LOCALIZE[208]</label>
+									<property name="icon"></property>
+									<include>ClearFocusBounceBefore</include>
+									<onclick condition="![$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),episodes) + !Integer.IsGreater(ListItem.PercentPlayed,0)]">Select</onclick>
+									<onclick condition="$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),episodes) + !Integer.IsGreater(ListItem.PercentPlayed,0)">RunScript(script.embuary.scope.helper,action=playcinema)</onclick>
+								</item>
+								<item>
+									<visible>[Container.Content(tvshows) | String.IsEqual(ListItem.DBType,set)] + String.IsEmpty(ListItem.FileNameAndPath)</visible>
+									<label>$LOCALIZE[1024]</label>
+									<property name="icon"></property>
+									<include>ClearFocusBounceBefore</include>
+									<onclick>Select</onclick>
+								</item>
+								<item>
+									<label>$LOCALIZE[208]</label>
+									<property name="icon"></property>
+									<include>ClearFocusBounceBefore</include>
+									<onclick>RunScript(script.embuary.scope.helper,action=playfolder,dbid=$INFO[ListItem.DBID])</onclick>
+									<visible>!String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBType,tvshow)</visible>
+								</item>
+								<item>
+									<label>$LOCALIZE[31323]</label>
+									<property name="icon"></property>
+									<include>ClearFocusBounceBefore</include>
+									<onclick>RunScript(script.embuary.scope.helper,action=playfolder,dbid=$INFO[ListItem.DBID],shuffle=true)</onclick>
+									<visible>!String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBType,tvshow)</visible>
+								</item>
+								<item>
+									<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+									<label>$LOCALIZE[20410]</label>
+									<property name="icon"></property>
+									<onclick>PlayMedia($INFO[ListItem.Trailer])</onclick>
+								</item>
+								<item>
+									<visible>!String.IsEmpty(ListItem.Plot) | !String.IsEmpty(Container(2001).ListItem.Label)</visible>
+									<label>$LOCALIZE[207]</label>
+									<property name="icon">囹</property>
+									<onclick condition="!String.IsEqual(ListItem.DBType,set)">RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.Title]',message='$ESCINFO[ListItem.Plot]')</onclick>
+									<onclick condition="String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(Container(2001).ListItem.Label)">RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.Title]',message='$ESCVAR[ListViewPlot]')</onclick>
+								</item>
+								<item>
+									<label>$LOCALIZE[16101]</label>
+									<property name="icon">﹮</property>
+									<include>ToggleWatchedAction</include>
+									<visible>!$EXP[IsWatched]</visible>
+								</item>
+								<item>
+									<label>$LOCALIZE[16102]</label>
+									<property name="icon">﹮</property>
+									<property name="color">red</property>
+									<include>ToggleWatchedAction</include>
+									<visible>$EXP[IsWatched]</visible>
+								</item>
+								<item>
+									<visible>$EXP[HasMediaServerContext] | $EXP[HasEmbyConContext]</visible>
+									<label>$LOCALIZE[31366]</label>
+									<property name="icon"></property>
+									<onclick condition="$EXP[HasMediaServerContext]">ContextMenu</onclick>
+									<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+								</item>
+							</content>
+						</control>
+						
+						<control type="group">
+							<top>209</top>
+							<include>MetaGenre</include>
+						</control>
+						
+						<control type="textbox">
+							<top>246</top>
+							<width>100%</width>
+							<height>120</height>
+							<align>justify</align>
+							<aligny>top</aligny>
+							<label>$VAR[SetViewPlot]</label>
+							<font>Light24</font>
+							<autoscroll delay="8000" time="5000" repeat="12000">true</autoscroll>
+						</control>
+						
+						<control type="group">
+							<top>390</top>
+							<height>40</height>
+							<include>MetaMediaInfo</include>
+						</control>
+					</control>
+					
+					<include>MetaClearlogo</include>
+				</control>
+				<control type="label"><top>532</top><width>100%</width><height>42</height><label>Filme</label><font>Reg27</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><left>70</left></control><control type="panel" id="61"><top>580</top><width>auto</width><height>1580</height><visible>[!String.IsEmpty(Container.FolderPath) + String.IsEqual(Window(videos).Property(EmpScopeCollectionFolder),Container.FolderPath)] | String.Contains(Container.FolderPath,empscope_collection=1)</visible><orientation>vertical</orientation><preloaditems>4</preloaditems><onup>6100</onup><onleft>900</onleft><pagecontrol>17</pagecontrol><viewtype label="Kollektionsraster">panel</viewtype><include>FocusBounce</include><include>ScrollTime</include><itemlayout width="257" height="445"><control type="group"><left>70.5</left><top>10</top><include content="PosterLayout"><param name="mainlabel" value="$INFO[ListItem.Title]" /><param name="sublabel" value="" /><param name="thumblabel" value="" /><param name="id" value="61" /><param name="focused" value="false" /></include></control></itemlayout><focusedlayout width="257" height="445"><include content="SetPropertyOnFocus"><param name="id" value="61" /></include><control type="group"><left>70.5</left><top>10</top><include content="PosterLayout"><param name="mainlabel" value="$INFO[ListItem.Title]" /><param name="sublabel" value="" /><param name="thumblabel" value="" /><param name="id" value="61" /><param name="focused" value="true" /><param name="visible_forced" value="true" /></include></control></focusedlayout></control></control></control>
+		<!-- scrollbar -->
+		<include>Scrollbar</include>
+		<!-- Menu control -->
+		<control type="group">
+			<include>FullscreenDimensions</include>
+			<include content="DiffuseMask">
+				<param name="visible">ControlGroup(4000).HasFocus + !Window.IsVisible(selectdialog)</param>
+			</include>
+			<control type="group">
+				<visible>ControlGroup(4000).HasFocus + !Window.IsVisible(selectdialog)</visible>
+				<include>Visible_PopupOpenClose</include>
+				<centerleft>50%</centerleft>
+				<width>500</width>
+				<centertop>50%</centertop>
+				<height>1964</height>
+				<control type="grouplist" id="4000">
+					<orientation>vertical</orientation>
+					<height>auto</height>
+					<align>center</align>
+					<itemgap>0</itemgap>
+					<onright>50</onright>
+					<onleft>50</onleft>
+					<onback>50</onback>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image" id="4001">
+						<width>100%</width>
+						<height>122</height>
+						<texture border="65,0,65,0" colordiffuse="context_color">dialogs/context/top.png</texture>
+					</control>
+					<control type="button" id="10">
+						<include content="ContextButton" />
+					</control>
+					<control type="togglebutton" id="4">
+						<include content="ContextButton" />
+						<label>$LOCALIZE[580]: $LOCALIZE[584]</label>
+						<altlabel>$LOCALIZE[580]: $LOCALIZE[585]</altlabel>
+					</control>
+					<control type="button" id="3">
+						<include content="ContextButton" />
+						<visible>Control.IsEnabled(3)</visible>
+					</control>
+					<control type="button" id="19">
+						<include content="ContextButton" />
+						<label>$LOCALIZE[31008]</label>
+					</control>
+					<control type="image" id="4005">
+						<width>100%</width>
+						<height>122</height>
+						<texture border="65,0,65,0" colordiffuse="context_color">dialogs/context/bottom.png</texture>
+					</control>
+				</control>
+			</control>
+		</control>
+		<!-- View select -->
+		<include>ViewSelector</include>
+		<!-- header bar -->
+		<include content="HeaderBar">
+			<param name="id">70</param>
+			<param name="auto_hide">false</param>
+			<param name="hide_header">$EXP[HideHeaderBasedOnContainer]</param>
+		</include>
+		<!-- side panel -->
+		<include content="SidePanel">
+			<param name="onright">70</param>
+		</include>
+
+		<!-- Codec Overlay -->
+		<control type="group">
+    			<visible>Skin.HasSetting(CodecInfoOverlayBottomRight)</visible>
+    			<include>CodecInfoOverlayBottomRight</include>
+		</control>
+
+	</controls>
+</window>

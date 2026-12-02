@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+  <!--
+    Kodi 22 / Skin Shortcuts v3 main-menu renderer.
+    User-created items receive direct, position-specific 4350xx references,
+    matching the proven 434xx design used by Collections and Add-ons.
+    shortcuts/template.xml remains untouched for Skin Shortcuts v2.
+  -->
+  <template include="mainmenu-v3" menu="mainmenu" idprefix="4350">
+    <var name="resolvedArt1">
+      <value condition="art1">$PROPERTY[art1]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(0).Art(poster)]</value>
+    </var>
+    <var name="resolvedIcon1">
+      <value condition="icon1">$PROPERTY[icon1]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(0).Icon]</value>
+    </var>
+    <var name="resolvedArt2">
+      <value condition="art2">$PROPERTY[art2]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(1).Art(poster)]</value>
+    </var>
+    <var name="resolvedIcon2">
+      <value condition="icon2">$PROPERTY[icon2]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(1).Icon]</value>
+    </var>
+    <var name="resolvedArt3">
+      <value condition="art3">$PROPERTY[art3]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(2).Art(poster)]</value>
+    </var>
+    <var name="resolvedIcon3">
+      <value condition="icon3">$PROPERTY[icon3]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(2).Icon]</value>
+    </var>
+    <var name="resolvedArt4">
+      <value condition="art4">$PROPERTY[art4]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(3).Art(poster)]</value>
+    </var>
+    <var name="resolvedIcon4">
+      <value condition="icon4">$PROPERTY[icon4]</value>
+      <value condition="useFakeArt=true">$INFO[Container($PROPERTY[id]).ListItem(3).Icon]</value>
+    </var>
+    <controls>
+      <item id="$PROPERTY[index]">
+        <label>$PROPERTY[label]</label>
+        <label2>$PROPERTY[label2]</label2>
+        <icon>$PROPERTY[icon]</icon>
+        <skinshortcuts>onclick</skinshortcuts>
+        <visible>$PROPERTY[visible]</visible>
+        <property name="id">$PROPERTY[index]</property>
+        <property name="name">$PROPERTY[name]</property>
+        <property name="menu">$PROPERTY[menu]</property>
+        <property name="action">$PROPERTY[action]</property>
+        <property name="path">$PROPERTY[path]</property>
+        <property name="submenuVisibility">$PROPERTY[name]</property>
+        <property name="defaultID">$PROPERTY[defaultID]</property>
+        <property name="group">$PROPERTY[group]</property>
+        <property name="isDefault">$PROPERTY[isDefault]</property>
+        <property name="list">$PROPERTY[list]</property>
+        <property name="list2">$PROPERTY[list2]</property>
+        <property name="tagNr">$PROPERTY[tagNr]</property>
+        <property name="tagName">$PROPERTY[tagName]</property>
+        <property name="hasVARLabel">$PROPERTY[hasVARLabel]</property>
+        <property name="hasVARLabel.type">$PROPERTY[hasVARLabel.type]</property>
+        <property name="useFakeArt">$PROPERTY[useFakeArt]</property>
+        <property name="aspectRatio">$PROPERTY[aspectRatio]</property>
+        <property name="art1">$PROPERTY[resolvedArt1]</property>
+        <property name="icon1">$PROPERTY[resolvedIcon1]</property>
+        <property name="art2">$PROPERTY[resolvedArt2]</property>
+        <property name="icon2">$PROPERTY[resolvedIcon2]</property>
+        <property name="art3">$PROPERTY[resolvedArt3]</property>
+        <property name="icon3">$PROPERTY[resolvedIcon3]</property>
+        <property name="art4">$PROPERTY[resolvedArt4]</property>
+        <property name="icon4">$PROPERTY[resolvedIcon4]</property>
+      </item>
+    </controls>
+  </template>
+
+  <!-- Existing database-tag artwork keeps its original fixed container. -->
+  <template include="itemArt" menu="mainmenu">
+    <condition>tagNr</condition>
+    <condition>artContainerId</condition>
+    <controls>
+      <control type="list" id="$PROPERTY[artContainerId]">
+        <include>HiddenObject</include>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://movies/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://tvshows/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://movies/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://tvshows/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://movies/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://tvshows/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://movies/tags/,/]</content>
+        <content sortby="random" limit="1">$INFO[Window(home).Property(library.tags.$PROPERTY[tagNr].id),videodb://tvshows/tags/,/]</content>
+      </control>
+    </controls>
+  </template>
+
+  <!-- Existing/default libraries keep their stable artContainerId. -->
+  <template include="itemArt" menu="mainmenu">
+    <condition>list</condition>
+    <condition>!list=-</condition>
+    <condition>artContainerId</condition>
+    <controls>
+      <control type="list" id="$PROPERTY[artContainerId]">
+        <include>HiddenObject</include>
+        <content sortby="random" limit="4">$PROPERTY[list]</content>
+      </control>
+    </controls>
+  </template>
+
+  <!-- Skin Shortcuts v3 user items get one independent 4350xx list each. -->
+  <template include="itemArt" menu="mainmenu" idprefix="4350">
+    <condition>!defaultID</condition>
+    <condition>!artContainerId</condition>
+    <controls>
+      <control type="list" id="$PROPERTY[id]">
+        <include>HiddenObject</include>
+        <content sortby="random" limit="4">$PROPERTY[path]</content>
+      </control>
+    </controls>
+  </template>
+</templates>

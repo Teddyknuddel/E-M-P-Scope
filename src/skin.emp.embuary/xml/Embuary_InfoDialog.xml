@@ -1,0 +1,861 @@
+<?xml version='1.0' encoding='utf-8'?>
+<includes>
+	<!-- movie -->
+	<include name="MovieInfoLayout">
+		<control type="group"><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture colordiffuse="FF101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture background="true">$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio></control><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture colordiffuse="55101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control></control><!-- Background -->
+		<!-- Dialog -->
+		<control type="grouplist" id="500">
+			<include>Window_OpenClose</include>
+			<width>100%</width>
+			<height>100%</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<include>ScrollTime</include>
+			<itemgap>-80</itemgap>
+			<pagecontrol>17</pagecontrol>
+			<!-- Meta -->
+			<control type="group"><top>76</top><width>100%</width><height>1250</height><control type="image"><left>752</left><top>74</top><width>2690</width><height>955</height><texture colordiffuse="89101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>105</left><top>95</top><width>590</width><height>885</height><texture background="true">$INFO[ListItem.Art(poster)]</texture><aspectratio>keep</aspectratio></control><control type="group"><left>803</left><top>109</top><width>2570</width><height>915</height><control type="label"><top>79</top><width>100%</width><height>106</height><label>$INFO[ListItem.Title]</label><font>Bold70</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny></control><control type="label"><top>198</top><width>100%</width><height>66</height><label>$INFO[ListItem.Year]$INFO[ListItem.Duration,   ·   ]$INFO[ListItem.MPAA,   ·   ]$INFO[ListItem.Genre,   ·   ]</label><font>Reg32</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny></control><control type="label"><top>289</top><width>100%</width><height>63</height><label>$INFO[ListItem.Tagline]</label><font>Reg32</font><textcolor>FF90D5D5</textcolor><aligny>top</aligny></control><control type="textbox"><top>370</top><width>100%</width><height>282</height><label>$INFO[ListItem.Plot]</label><font>Light40</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><autoscroll delay="7000" time="5500" repeat="10000">true</autoscroll></control><control type="list" id="100">
+						<include>FocusBounce</include>
+						<top>726</top>
+						<height>100</height>
+						<width>100%</width>
+						<orientation>horizontal</orientation>
+						<defaultcontrol always="true">0</defaultcontrol>
+						<onright>noop</onright>
+						<onleft>noop</onleft>
+						<ondown condition="[![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] | Integer.IsGreater(Container(200).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">200</ondown>
+						<itemlayout height="100" width="368">
+							<control type="image"><left>0</left><top>0</top><width>352</width><height>92</height><texture colordiffuse="FF222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="label"><left>14</left><width>324</width><height>92</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor></control></itemlayout>
+						<focusedlayout height="100" width="368">
+							<control type="image"><left>0</left><top>0</top><width>352</width><height>92</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="label"><left>14</left><width>324</width><height>92</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor></control></focusedlayout>
+						<content>
+							<item>
+								<visible>!String.IsEmpty(ListItem.FileNameAndPath)</visible>
+								<label>$VAR[VideoInfoButton8]</label>
+								<property name="icon"></property>
+								<onclick condition="!String.IsEmpty(Window(movieinformation).Property(EmpScopeDetailEpisodeId)) + [![$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),episodes) + !Integer.IsGreater(ListItem.PercentPlayed,0)]]">SetProperty(EmpScopeEpisodePlayback,$INFO[Window(movieinformation).Property(EmpScopeDetailEpisodeId)],home)</onclick><onclick condition="![$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),episodes) + !Integer.IsGreater(ListItem.PercentPlayed,0)]">SendClick(8)</onclick>
+								<onclick condition="$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),episodes) + !Integer.IsGreater(ListItem.PercentPlayed,0)">RunScript(script.embuary.scope.helper,action=playcinema,dbid=$INFO[ListItem.DBID],type=$INFO[ListItem.DBType],title='$ESCINFO[ListItem.Title]')</onclick>
+							</item>
+							<item><label>Von vorne</label><visible>[ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)]] + !String.IsEmpty(ListItem.FileNameAndPath)</visible><onclick condition="[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))">RunScript(script.embuary.scope.detailansicht,play-chapter,$INFO[ListItem.Property(id)],0)</onclick><onclick condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">PlayMedia("$ESCINFO[ListItem.FileNameAndPath]",noresume)</onclick></item><item><label>Kapitel</label><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(620).NumItems,0)</visible><onclick>RunScript(script.embuary.scope.detailansicht,chapters,$INFO[ListItem.Property(id)])</onclick></item><item>
+								<visible>!String.IsEmpty(ListItem.SetId) + !String.IsEmpty(ListItem.DBID)</visible>
+								<label>[CAPITALIZE]$LOCALIZE[31189][/CAPITALIZE]</label>
+								<property name="icon"></property>
+								<onclick>RunScript(script.embuary.scope.helper,action=goto,path='"videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId]"',target=videos)</onclick>
+							</item>
+							<item>
+								<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+								<label>$LOCALIZE[20410]</label>
+								<property name="icon"></property>
+								<onclick>SendClick(11)</onclick>
+							</item>
+							<item>
+								<visible>$EXP[HasMediaServerContext] | $EXP[HasEmbyConContext] | $EXP[HasLibraryEditButton]</visible>
+								<label>$LOCALIZE[31366]</label>
+								<property name="icon"></property>
+								<onclick condition="!$EXP[HasMediaServerContext] + $EXP[HasLibraryEditButton]">SetFocus(4000)</onclick>
+								<onclick condition="$EXP[HasJellyfinContext] | $EXP[HasJellyfinTranscodeContext]">RunScript(special://home/addons/plugin.video.jellyfin/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyContext]">RunScript(special://home/addons/plugin.video.emby/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+							</item>
+						<item><label>$LOCALIZE[222]</label><onclick>close</onclick></item></content>
+					<ondown condition="[[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(200).NumItems,0) + Integer.IsGreater(Container(622).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">622</ondown><ondown condition="[[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(200).NumItems,0) + !Integer.IsGreater(Container(622).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">noop</ondown><ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)">620</ondown></control>
+					<control type="label"><top>656</top><width>100%</width><height>44</height><label>$INFO[ListItem.Director,Regie · ]$INFO[ListItem.Writer,   /   Drehbuch · ]</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny></control><control type="label"><top>850</top><width>100%</width><height>55</height><label>$INFO[ListItem.PercentPlayed,, % angesehen]</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny><visible>Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)</visible></control></control></control><control type="group"><width>100%</width><height>525</height><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + String.IsEqual(Window(movieinformation).Property(EmbuaryChapterItem),ListItem.Property(id))</visible><control type="label"><top>34</top><width>100%</width><height>69</height><label>Kapitel</label><font>Reg37</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><left>105</left></control><control type="list" id="620"><left>105</left><top>115</top><width>3630</width><height>373</height><orientation>horizontal</orientation><preloaditems>1</preloaditems><onup>100</onup><onback>100</onback><ondown condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] | Integer.IsGreater(Container(200).NumItems,0)">200</ondown>
+						<ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(200).NumItems,0) + Integer.IsGreater(Container(622).NumItems,0)">622</ondown><ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(200).NumItems,0) + !Integer.IsGreater(Container(622).NumItems,0)">noop</ondown><onclick>RunScript(script.embuary.scope.detailansicht,play-chapter,$INFO[Container(620).ListItem.Property(ChapterItemId)],$INFO[Container(620).ListItem.Property(ChapterTicks)])</onclick><content>plugin://script.embuary.scope.detailansicht/?item_id=$INFO[Window(movieinformation).Property(EmbuaryChapterItem)]</content><itemlayout width="610" height="373"><control type="image"><left>0</left><top>0</top><width>588</width><height>361</height><texture colordiffuse="E8222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture colordiffuse="FF182029">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>100</top><width>538</width><height>92</height><align>center</align><label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>284</top><width>416</width><height>68</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control><control type="label"><left>447</left><top>284</top><width>120</width><height>68</height><align>right</align><label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor></control></itemlayout><focusedlayout width="610" height="373"><control type="image"><left>0</left><top>0</top><width>588</width><height>361</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture colordiffuse="FF182029">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>100</top><width>538</width><height>92</height><align>center</align><label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>284</top><width>416</width><height>68</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control><control type="label"><left>447</left><top>284</top><width>120</width><height>68</height><align>right</align><label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor></control></focusedlayout></control></control><!-- Cast -->
+			<!-- Set -->
+			<include content="CastWidget" condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">
+				<param name="visible" value="!String.IsEmpty(ListItem.Cast)" />
+				<param name="id" value="200" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="201" />
+				<param name="content" value="$VAR[View_Cast_Content]" />
+			<param name="onback" value="100" /></include>
+			<include content="CastWidget" condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">
+				<param name="visible" value="true" />
+				<param name="id" value="200" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="622" />
+				<param name="content" value="plugin://plugin.video.embycon/?mode=WIDGET_CONTENT_CAST&amp;id=$INFO[ListItem.Property(id)]" />
+			<param name="headline" value="Besetzung und Mitwirkende" /><param name="sublabel" value="$INFO[ListItem.Label2]" /><param name="force_search" value="true" /></include>
+			<control type="group"><width>100%</width><height>668</height><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !String.IsEmpty(Window(movieinformation).Property(EmbuaryDetailsCollectionData))</visible><control type="label"><top>34</top><width>100%</width><height>69</height><label>Enthalten in</label><font>Reg37</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><left>105</left></control><control type="list" id="622"><left>105</left><top>115</top><width>3630</width><height>531</height><orientation>horizontal</orientation><preloaditems>1</preloaditems><ondown>noop</ondown><onback>100</onback><onup condition="Integer.IsGreater(Container(200).NumItems,0)">200</onup><onup condition="!Integer.IsGreater(Container(200).NumItems,0)">100</onup><content>plugin://script.embuary.scope.detailansicht/?row=collections&amp;item_id=$INFO[Window(movieinformation).Property(EmbuaryDetailsMovieId)]</content><onclick>RunScript(script.embuary.scope.detailansicht,related-select,collections,$INFO[Container(622).ListItem.Property(EmbuaryRelatedId)])</onclick><itemlayout width="325" height="531"><control type="image"><left>0</left><top>0</top><width>307</width><height>523</height><texture colordiffuse="E8222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>283</width><height>447</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>16</left><top>461</top><width>274</width><height>57</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control></itemlayout><focusedlayout width="325" height="531"><control type="image"><left>0</left><top>0</top><width>307</width><height>523</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>283</width><height>447</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>16</left><top>461</top><width>274</width><height>57</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control></focusedlayout></control></control><include content="PosterWidget" condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">
+				<param name="visible" value="!String.IsEmpty(ListItem.SetId)" />
+				<param name="id" value="201" />
+				<param name="onup" value="200" />
+				<param name="ondown" value="noop" />
+				<param name="headline" value="$INFO[ListItem.Set]" />
+				<param name="sortby" value="year" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=playitem,item='$ESCINFO[ListItem.Filenameandpath]')" />
+				<param name="content" value="videodb://movies/sets/$INFO[ListItem.SetId]/?setid=$INFO[ListItem.SetId]" />
+			</include>
+			<!-- Main actor movies -->
+			<!-- Director movies -->
+			<!-- More like this -->
+			<!-- Media Info -->
+			</control>
+		<!-- header bar -->
+		<include content="HeaderBar">
+			<param name="id">500</param>
+		</include>
+		<!-- side panel -->
+		<include content="SidePanel">
+			<param name="onright">500</param>
+		</include>
+	</include>
+	<!-- tvshow -->
+	<include name="TVShowInfoLayout">
+		<!-- Background -->
+		<include>MultiFanart</include>
+		<include>Background</include>
+		<!-- Dialog -->
+		<control type="grouplist" id="500">
+			<include>Window_OpenClose</include>
+			<width>100%</width>
+			<height>100%</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<include>ScrollTime</include>
+			<itemgap>-80</itemgap>
+			<pagecontrol>17</pagecontrol>
+			<!-- Meta -->
+			<control type="group">
+				<top>90</top>
+				<height>480</height>
+				<!-- poster -->
+				<include content="MetaPoster">
+					<param name="use_unwatched_property" value="!String.IsEmpty(Container(2000).ListItem.Property(unwatchedepisodes))" />
+				</include>
+				<!-- meta -->
+				<control type="group">
+					<top>-5</top>
+					<left>370</left>
+					<right>70</right>
+					<height>500</height>
+					<!-- title -->
+					<control type="label">
+						<right>440</right>
+						<height>60</height>
+						<label>$INFO[ListItem.TvShowTitle]</label>
+						<aligny>top</aligny>
+						<font>Reg37</font>
+					</control>
+					<!-- meta -->
+					<control type="group">
+						<top>60</top>
+						<right>440</right>
+						<height>40</height>
+						<include>MetaShowInfos</include>
+					</control>
+					<!-- buttons -->
+					<control type="list" id="100">
+						<top>88</top>
+						<height>130</height>
+						<width>100%</width>
+						<orientation>horizontal</orientation>
+						<defaultcontrol always="true">0</defaultcontrol>
+						<onright>noop</onright>
+						<onleft>900</onleft>
+						<ondown>200</ondown>
+						<include>FocusBounce</include>
+						<itemlayout height="130" width="146">
+							<include content="IconMenu">
+								<param name="id" value="100" />
+							</include>
+						</itemlayout>
+						<focusedlayout height="130" width="146">
+							<include content="IconMenu">
+								<param name="id" value="100" />
+								<param name="focused" value="true" />
+							</include>
+						</focusedlayout>
+						<content>
+							<item>
+								<visible>
+									[String.StartsWith(ListItem.Path,plugin://) + !$EXP[IsMediaServerItemPath] + !String.IsEmpty(ListItem.Filenameandpath)]
+									| [[!String.StartsWith(ListItem.Path,plugin://) | $EXP[IsMediaServerItemPath]] + !String.IsEmpty(ListItem.DBID)]
+								</visible>
+								<label>$VAR[VideoInfoButton8]</label>
+								<property name="icon">$VAR[VideoInfoButton8Icon]</property>
+								<onclick condition="!String.StartsWith(ListItem.Path,plugin://) | $EXP[IsMediaServerItemPath]">RunScript(script.embuary.scope.helper,action=goto,path='"videodb://tvshows/titles/$INFO[ListItem.DBID]/"',target=videos)</onclick>
+								<onclick condition="String.StartsWith(ListItem.Path,plugin://) + !$EXP[IsMediaServerItemPath]">RunScript(script.embuary.scope.helper,action=goto,path='$ESCINFO[ListItem.Filenameandpath]',target=videos)</onclick>
+							</item>
+							<item>
+								<visible>
+									![String.StartsWith(ListItem.Path,plugin://) + !$EXP[IsMediaServerItemPath] + !String.IsEmpty(ListItem.Filenameandpath)]
+									+ ![[!String.StartsWith(ListItem.Path,plugin://) | $EXP[IsMediaServerItemPath]] + !String.IsEmpty(ListItem.DBID)]
+								</visible>
+								<label>$VAR[VideoInfoButton8]</label>
+								<property name="icon">$VAR[VideoInfoButton8Icon]</property>
+								<onclick condition="!String.IsEmpty(Window(movieinformation).Property(EmpScopeDetailEpisodeId))">SetProperty(EmpScopeEpisodePlayback,$INFO[Window(movieinformation).Property(EmpScopeDetailEpisodeId)],home)</onclick><onclick>SendClick(8)</onclick>
+							</item>
+							<item>
+								<label>$LOCALIZE[208]</label>
+								<property name="icon"></property>
+								<onclick>RunScript(script.embuary.scope.helper,action=playfolder,dbid=$INFO[ListItem.DBID])</onclick>
+								<visible>!String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBType,tvshow)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31323]</label>
+								<property name="icon"></property>
+								<onclick>RunScript(script.embuary.scope.helper,action=playfolder,dbid=$INFO[ListItem.DBID],shuffle=true)</onclick>
+								<visible>!String.IsEmpty(ListItem.DBID) + String.IsEqual(ListItem.DBType,tvshow)</visible>
+							</item>
+							<item>
+								<visible>!String.IsEmpty(ListItem.Plot)</visible>
+								<label>$LOCALIZE[207]</label>
+								<property name="icon">囹</property>
+								<onclick>RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.TVShowTitle]',message='$ESCVAR[TinyInfoDialogPlot]')</onclick>
+							</item>
+							<item>
+								<visible>System.HasAddon(script.embuary.scope.info)</visible>
+								<label>TMDb</label>
+								<property name="icon"></property>
+								<onclick condition="String.IsEqual(ListItem.DBType,tvshow)">RunScript(script.embuary.scope.info,call=tv,dbid=$INFO[ListItem.DBID])</onclick>
+							</item>
+							<item>
+								<visible>$EXP[HasMediaServerContext] | $EXP[HasEmbyConContext] | $EXP[HasLibraryEditButton]</visible>
+								<label>$LOCALIZE[31366]</label>
+								<property name="icon"></property>
+								<onclick condition="!$EXP[HasMediaServerContext] + $EXP[HasLibraryEditButton]">SetFocus(4000)</onclick>
+								<onclick condition="$EXP[HasJellyfinContext] | $EXP[HasJellyfinTranscodeContext]">RunScript(special://home/addons/plugin.video.jellyfin/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyContext]">RunScript(special://home/addons/plugin.video.emby/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+							</item>
+						</content>
+					</control>
+					<!-- genre -->
+					<control type="group">
+						<top>209</top>
+						<include>MetaGenre</include>
+					</control>
+					<!-- plot -->
+					<control type="textbox">
+						<top>246</top>
+						<width>100%</width>
+						<height max="135">auto</height>
+						<align>justify</align>
+						<aligny>top</aligny>
+						<label>$VAR[SetViewPlot]</label>
+						<font>Light24</font>
+						<autoscroll delay="8000" time="5000" repeat="12000">true</autoscroll>
+					</control>
+					<!-- video meta-->
+					<control type="group">
+						<top>390</top>
+						<height>40</height>
+						<control type="group">
+							<visible>!Control.HasFocus(200)</visible>
+							<include>MetaMediaInfo</include>
+						</control>
+						<control type="grouplist">
+							<visible>Control.HasFocus(200)</visible>
+							<height>40</height>
+							<width>1040</width>
+							<itemgap>5</itemgap>
+							<orientation>horizontal</orientation>
+							<control type="label">
+								<label>[UPPERCASE]$INFO[Container(200).ListItem.HdrType][/UPPERCASE]   </label>
+								<include>MetaLabel</include>
+								<visible>!String.IsEmpty(Container(200).ListItem.HdrType)</visible>
+							</control>
+							<control type="label">
+								<label>[UPPERCASE]$INFO[Container(200).ListItem.VideoResolution][/UPPERCASE]   </label>
+								<include>MetaLabel</include>
+								<visible>!String.IsEmpty(Container(200).ListItem.VideoResolution)</visible>
+							</control>
+							<control type="label">
+								<label>[UPPERCASE]$INFO[Container(200).ListItem.VideoCodec][/UPPERCASE]   </label>
+								<include>MetaLabel</include>
+								<visible>!String.IsEmpty(Container(200).ListItem.VideoCodec)</visible>
+							</control>
+							<control type="label">
+								<label>$INFO[Container(200).ListItem.AudioChannels, $LOCALIZE[10127]]   </label>
+								<include>MetaLabel</include>
+								<visible>!String.IsEmpty(Container(200).ListItem.AudioChannels)</visible>
+							</control>
+							<control type="label">
+								<label>[UPPERCASE]$INFO[Container(200).ListItem.AudioCodec][/UPPERCASE]   </label>
+								<include>MetaLabel</include>
+								<visible>!String.IsEmpty(Container(200).ListItem.AudioCodec)</visible>
+							</control>
+						</control>
+					</control>
+				</control>
+				<!-- meta -->
+				<control type="grouplist">
+					<visible>false</visible>
+					<left>370</left>
+					<orientation>vertical</orientation>
+					<align>top</align>
+					<itemgap>0</itemgap>
+					<width>1480</width>
+					<control type="label">
+						<width>1040</width>
+						<height>60</height>
+						<label>$INFO[ListItem.Title]</label>
+						<aligny>top</aligny>
+						<font>Reg37</font>
+					</control>
+					<!-- meta -->
+					<include>MetaShowInfos</include>
+					<!-- buttons -->
+					<control type="grouplist" id="100">
+						<height>70</height>
+						<orientation>horizontal</orientation>
+						<itemgap>5</itemgap>
+						<onright>noop</onright>
+						<onleft>900</onleft>
+						<control type="button" id="101">
+							<visible>!Control.IsVisible(102) + !Control.IsVisible(8)</visible>
+							<include>LightGreyButton</include>
+							<label>$LOCALIZE[15067]</label>
+							<ondown>200</ondown>
+							<onclick>close</onclick>
+						</control>
+						<control type="button" id="102">
+							<visible>
+								[String.StartsWith(ListItem.Path,plugin://) + !$EXP[IsMediaServerItemPath] + !String.IsEmpty(ListItem.Filenameandpath)]
+								| [[!String.StartsWith(ListItem.Path,plugin://) | $EXP[IsMediaServerItemPath]] + !String.IsEmpty(ListItem.DBID)]
+							</visible>
+							<include>LightGreyButton</include>
+							<label>$LOCALIZE[31011]</label>
+							<onclick condition="!String.StartsWith(ListItem.Path,plugin://) | $EXP[IsMediaServerItemPath]">RunScript(script.embuary.scope.helper,action=goto,path='"videodb://tvshows/titles/$INFO[ListItem.DBID]/"',target=videos)</onclick>
+							<onclick condition="String.StartsWith(ListItem.Path,plugin://) + !$EXP[IsMediaServerItemPath]">RunScript(script.embuary.scope.helper,action=goto,path='$ESCINFO[ListItem.Filenameandpath]',target=videos)</onclick>
+							<ondown>200</ondown>
+						</control>
+						<control type="button" id="8">
+							<visible>!Control.IsVisible(102)</visible>
+							<include>LightGreyButton</include>
+							<label>$VAR[VideoInfoButton8]</label>
+							<ondown>200</ondown>
+						</control>
+						<control type="button" id="11">
+							<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+							<include>LightGreyButton</include>
+							<label>$LOCALIZE[20410]</label>
+							<ondown>200</ondown>
+						</control>
+						<control type="button" id="97">
+							<visible>!String.IsEmpty(ListItem.Plot)</visible>
+							<include>LightGreyButtonRound</include>
+							<font>Material24</font>
+							<label>囹</label>
+							<onclick>RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.TVShowTitle]',message='$ESCVAR[TinyInfoDialogPlot]')</onclick>
+							<ondown>200</ondown>
+						</control>
+						<control type="button" id="103">
+							<visible>$EXP[HasMediaServerContext] | $EXP[HasLibraryEditButton] | $EXP[HasEmbyConContext]</visible>
+							<include>LightGreyButtonRound</include>
+							<font>Material24</font>
+							<label></label>
+							<ondown>200</ondown>
+							<onclick condition="!$EXP[HasMediaServerContext] + $EXP[HasLibraryEditButton]">SetFocus(4000)</onclick>
+							<onclick condition="$EXP[HasJellyfinContext] | $EXP[HasJellyfinTranscodeContext]">RunScript(special://home/addons/plugin.video.jellyfin/context.py)</onclick>
+							<onclick condition="$EXP[HasEmbyContext]">RunScript(special://home/addons/plugin.video.emby/context.py)</onclick>
+							<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+						</control>
+					</control>
+					<!-- genre -->
+					<include>MetaGenre</include>
+					<!-- plot -->
+					<control type="textbox">
+						<width>100%</width>
+						<height max="135">auto</height>
+						<align>justify</align>
+						<aligny>top</aligny>
+						<label>$INFO[ListItem.Plot]</label>
+						<font>Light24</font>
+						<autoscroll>false</autoscroll>
+					</control>
+					<control type="label">
+						<height>20</height>
+					</control>
+					<!-- flags -->
+					<include>MetaFlags</include>
+				</control>
+				<!-- logo -->
+				<include>MetaClearlogo</include>
+			</control>
+			<!-- Next Up -->
+			<include content="WideWidget">
+				<param name="visible" value="!String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)" />
+				<param name="id" value="200" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="201" />
+				<param name="headline" value="$LOCALIZE[31012]" />
+				<param name="sublabel" value="$VAR[DurationMinutes]" />
+				<param name="sortby" value="playcount" />
+				<param name="sortorder" value="ascending" />
+				<param name="limit" value="1" />
+				<param name="icon" value="$VAR[IconEpisodeThumb]" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=playitem,item='$ESCINFO[ListItem.Filenameandpath]')" />
+				<param name="content" value="$VAR[InfoDialog_NextUp_Content]" />
+			</include>
+			<include content="WideWidget">
+				<param name="visible" value="String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)" />
+				<param name="id" value="201" />
+				<param name="onup" value="200" />
+				<param name="ondown" value="202" />
+				<param name="headline" value="$LOCALIZE[31012]" />
+				<param name="sublabel" value="$VAR[DurationMinutes]" />
+				<param name="limit" value="1" />
+				<param name="icon" value="$VAR[IconEpisodeThumb]" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=playitem,item='$ESCINFO[ListItem.Filenameandpath]')" />
+				<param name="content" value="$VAR[InfoDialog_NextUp_Content]" />
+			</include>
+			<!-- Seasons -->
+			<include content="PosterWidget">
+				<param name="visible" value="Integer.IsGreater(ListItem.Season,1)" />
+				<param name="id" value="202" />
+				<param name="onup" value="201" />
+				<param name="ondown" value="203" />
+				<param name="headline" value="$LOCALIZE[33054]" />
+				<param name="sublabel" value="" />
+				<param name="height" value="551" />
+				<param name="sortby" value="season" />
+				<param name="use_custom_onclick" value="String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=goto,path='$ESCINFO[ListItem.Filenameandpath]',target=videos)" />
+				<param name="content" value="$VAR[InfoDialog_Season_Content]" />
+			</include>
+			<!-- Cast -->
+			<include content="CastWidget">
+				<param name="visible" value="!String.IsEmpty(ListItem.Cast)" />
+				<param name="id" value="203" />
+				<param name="onup" value="202" />
+				<param name="ondown" value="204" />
+				<param name="content" value="$VAR[View_Cast_Content]" />
+			</include>
+			<!-- More like this -->
+			<include content="PosterWidget">
+				<param name="id" value="204" />
+				<param name="onup" value="203" />
+				<param name="ondown" value="noop" />
+				<param name="headline" value="$LOCALIZE[31002]" />
+				<param name="limit" value="15" />
+				<param name="sortby" value="random" />
+				<param name="use_custom_onclick" value="String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=goto,path='$ESCINFO[ListItem.Filenameandpath]',target=videos)" />
+				<param name="content" value="$VAR[InfoDialog_MoreLikeThis_Content]" />
+			</include>
+		</control>
+		<!-- header bar -->
+		<include content="HeaderBar">
+			<param name="id">500</param>
+		</include>
+		<!-- side panel -->
+		<include content="SidePanel">
+			<param name="onright">500</param>
+		</include>
+	</include>
+	<!-- episode -->
+	<include name="EpisodeInfoLayout">
+		<control type="group"><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture colordiffuse="FF101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture background="true">$INFO[ListItem.Art(tvshow.fanart)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(tvshow.fanart))</visible></control><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture background="true">$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><visible>String.IsEmpty(ListItem.Art(tvshow.fanart))</visible></control><control type="image"><left>0</left><top>0</top><width>3840</width><height>2160</height><texture colordiffuse="55101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control></control><!-- Background -->
+		<!-- Dialog -->
+		<control type="grouplist" id="500">
+			<include>Window_OpenClose</include>
+			<width>100%</width>
+			<height>100%</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<include>ScrollTime</include>
+			<itemgap>-80</itemgap>
+			<pagecontrol>17</pagecontrol>
+			<!-- Meta -->
+			<control type="group"><top>76</top><width>100%</width><height>1250</height><control type="image"><left>752</left><top>74</top><width>2990</width><height>955</height><texture colordiffuse="89101922">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>105</left><top>95</top><width>590</width><height>885</height><texture background="true">$INFO[ListItem.Art(season.poster)]</texture><aspectratio>keep</aspectratio><visible>!String.IsEmpty(ListItem.Art(season.poster))</visible></control><control type="image"><left>105</left><top>95</top><width>590</width><height>885</height><texture background="true">$INFO[Window(movieinformation).Property(EmbuaryDetailsSeasonPoster)]</texture><aspectratio>keep</aspectratio><visible>String.IsEmpty(ListItem.Art(season.poster)) + [String.IsEqual(Window(movieinformation).Property(EmbuaryDetailsEpisodeId),ListItem.Property(id)) + !String.IsEmpty(Window(movieinformation).Property(EmbuaryDetailsSeasonPoster))]</visible></control><control type="image"><left>105</left><top>95</top><width>590</width><height>885</height><texture background="true">$INFO[ListItem.Art(tvshow.poster)]</texture><aspectratio>keep</aspectratio><visible>String.IsEmpty(ListItem.Art(season.poster)) + ![String.IsEqual(Window(movieinformation).Property(EmbuaryDetailsEpisodeId),ListItem.Property(id)) + !String.IsEmpty(Window(movieinformation).Property(EmbuaryDetailsSeasonPoster))]</visible></control><control type="image"><left>2500</left><top>120</top><width>1216</width><height>684</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio><visible>!Control.HasFocus(200) + !String.IsEmpty(ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(tvshow.poster)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(season.poster))</visible></control><control type="image"><left>2500</left><top>120</top><width>1216</width><height>684</height><texture background="true">$INFO[Container(200).ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio><visible>Control.HasFocus(200) + !String.IsEmpty(Container(200).ListItem.Art(thumb)) + !String.IsEqual(Container(200).ListItem.Art(thumb),Container(200).ListItem.Art(tvshow.poster)) + !String.IsEqual(Container(200).ListItem.Art(thumb),Container(200).ListItem.Art(season.poster))</visible></control><control type="group"><left>803</left><top>109</top><width>2570</width><height>915</height><control type="group"><width>1600</width><height>715</height><control type="label"><top>0</top><width>100%</width><height>70</height><label>$INFO[ListItem.TVShowTitle]$INFO[ListItem.Season,   ·   Staffel ]$INFO[ListItem.Episode,   ·   Folge ]</label><font>Reg37</font><textcolor>FF90D5D5</textcolor><aligny>top</aligny></control><control type="label"><top>79</top><width>100%</width><height>106</height><label>$INFO[ListItem.Title]</label><font>Bold70</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><scroll>true</scroll></control><control type="label"><top>198</top><width>100%</width><height>66</height><label>$INFO[ListItem.Year]$INFO[ListItem.Duration,   ·   ]$INFO[ListItem.MPAA,   ·   ]$INFO[ListItem.Genre,   ·   ]</label><font>Reg32</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny></control><control type="label"><top>289</top><width>100%</width><height>63</height><label>$INFO[ListItem.Tagline]</label><font>Reg32</font><textcolor>FF90D5D5</textcolor><aligny>top</aligny><scroll>true</scroll><visible>!Control.HasFocus(200)</visible></control><control type="textbox"><top>370</top><width>100%</width><height>282</height><label>$INFO[ListItem.Plot]</label><font>Light40</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><autoscroll delay="7000" time="5500" repeat="10000">true</autoscroll><visible>!Control.HasFocus(200)</visible></control><control type="label"><top>289</top><width>100%</width><height>63</height><label>$INFO[Container(200).ListItem.Tagline]</label><font>Reg32</font><textcolor>FF90D5D5</textcolor><aligny>top</aligny><scroll>true</scroll><visible>Control.HasFocus(200)</visible></control><control type="textbox"><top>370</top><width>100%</width><height>282</height><label>$INFO[Container(200).ListItem.Plot]</label><font>Light40</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><autoscroll delay="7000" time="5500" repeat="10000">true</autoscroll><visible>Control.HasFocus(200)</visible></control><control type="textbox"><top>370</top><width>100%</width><height>282</height><label>$LOCALIZE[19055]</label><font>Light40</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><visible>Control.HasFocus(200) + String.IsEmpty(Container(200).ListItem.Plot)</visible></control><control type="label"><top>656</top><width>100%</width><height>44</height><label>$INFO[ListItem.Director,Regie · ]$INFO[ListItem.Writer,   /   Drehbuch · ]</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny></control></control><control type="list" id="100">
+						<top>726</top>
+						<height>100</height>
+						<width>100%</width>
+						<orientation>horizontal</orientation>
+						<defaultcontrol always="true">0</defaultcontrol>
+						<onright>noop</onright>
+						<onleft>noop</onleft>
+						<ondown condition="[[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(202).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">202</ondown>
+						<include>FocusBounce</include>
+						<itemlayout height="100" width="368">
+							<control type="image"><left>0</left><top>0</top><width>352</width><height>92</height><texture colordiffuse="FF222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="label"><left>14</left><width>324</width><height>92</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor></control></itemlayout>
+						<focusedlayout height="100" width="368">
+							<control type="image"><left>0</left><top>0</top><width>352</width><height>92</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="label"><left>14</left><width>324</width><height>92</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor></control></focusedlayout>
+						<content>
+							<item>
+								<visible>!String.IsEmpty(ListItem.FileNameAndPath)</visible>
+								<label>$VAR[VideoInfoButton8]</label>
+								<property name="icon"></property>
+								<onclick condition="!String.IsEmpty(Window(movieinformation).Property(EmpScopeDetailEpisodeId)) + [![$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),movies) + !Integer.IsGreater(ListItem.PercentPlayed,0)]]">SetProperty(EmpScopeEpisodePlayback,$INFO[Window(movieinformation).Property(EmpScopeDetailEpisodeId)],home)</onclick><onclick condition="![$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),movies) + !Integer.IsGreater(ListItem.PercentPlayed,0)]">SendClick(8)</onclick>
+								<onclick condition="$EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !String.IsEqual(Skin.String(CinemaModeFor),movies) + !Integer.IsGreater(ListItem.PercentPlayed,0)">RunScript(script.embuary.scope.helper,action=playcinema,dbid=$INFO[ListItem.DBID],type=$INFO[ListItem.DBType],title='$ESCINFO[ListItem.Label]')</onclick>
+							</item>
+							<item><label>Von vorne</label><visible>[ListItem.IsResumable | [Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)]] + !String.IsEmpty(ListItem.FileNameAndPath)</visible><onclick condition="[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))">RunScript(script.embuary.scope.detailansicht,play-chapter,$INFO[ListItem.Property(id)],0)</onclick><onclick condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">PlayMedia("$ESCINFO[ListItem.FileNameAndPath]",noresume)</onclick></item><item><label>Kapitel</label><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(620).NumItems,0)</visible><onclick>RunScript(script.embuary.scope.detailansicht,chapters,$INFO[ListItem.Property(id)])</onclick></item><item>
+								<visible>!String.IsEmpty(ListItem.DBID) | !String.IsEmpty(ListItem.Property(series_id))</visible>
+								<label>$LOCALIZE[1024]</label>
+								<property name="icon"></property>
+								<onclick condition="!String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) + String.IsEqual(Container.Foldername,ListItem.TVShowTitle)">close</onclick>
+								<onclick condition="!String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) + !String.IsEqual(Container.Foldername,ListItem.TVShowTitle)">RunScript(script.embuary.scope.helper,action=jumptoshow_by_episode,dbid=$INFO[ListItem.DBID])</onclick>
+								<onclick condition="String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)">RunScript(script.embuary.scope.helper,action=goto,path='"plugin://plugin.video.embycon/?media_type=Series&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fShows%2f$INFO[ListItem.Property(series_id)]%2fSeasons%3fuserId%3d%7buserid%7d%26Fields%3d%7bfield_filters%7d%26format%3djson"',target=videos)</onclick>
+							</item>
+							<item>
+								<visible>$EXP[HasMediaServerContext] | $EXP[HasLibraryEditButton] | $EXP[HasEmbyConContext]</visible>
+								<label>$LOCALIZE[31366]</label>
+								<property name="icon"></property>
+								<onclick condition="!$EXP[HasMediaServerContext] + $EXP[HasLibraryEditButton]">SetFocus(4000)</onclick>
+								<onclick condition="$EXP[HasJellyfinContext] | $EXP[HasJellyfinTranscodeContext]">RunScript(special://home/addons/plugin.video.jellyfin/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyContext]">RunScript(special://home/addons/plugin.video.emby/context.py)</onclick>
+								<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+							</item>
+						<item><label>$LOCALIZE[222]</label><onclick>close</onclick></item></content>
+					<ondown condition="[[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(202).NumItems,0) + Integer.IsGreater(Container(621).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">621</ondown><ondown condition="[[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(621).NumItems,0)] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">noop</ondown><ondown condition="[![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]] + ![[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)]">200</ondown><ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(620).NumItems,0)">620</ondown></control>
+					<control type="label"><top>850</top><width>100%</width><height>55</height><label>$INFO[ListItem.PercentPlayed,, % angesehen]</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny><visible>!Integer.IsGreater(ListItem.PlayCount,0) + [Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)]</visible></control><control type="label"><top>850</top><width>100%</width><height>55</height><label>Gesehen</label><font>Reg27</font><textcolor>FF81DB8A</textcolor><aligny>top</aligny><visible>Integer.IsGreater(ListItem.PlayCount,0)</visible></control><control type="label"><top>850</top><width>100%</width><height>55</height><label>Noch nicht gesehen</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor><aligny>top</aligny><visible>!Integer.IsGreater(ListItem.PlayCount,0) + ![Integer.IsGreater(ListItem.PercentPlayed,0) + !Integer.IsGreater(ListItem.PercentPlayed,99)]</visible></control></control></control><control type="group"><width>100%</width><height>525</height><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + String.IsEqual(Window(movieinformation).Property(EmbuaryChapterItem),ListItem.Property(id))</visible><control type="label"><top>34</top><width>100%</width><height>69</height><label>Kapitel</label><font>Reg37</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><left>105</left></control><control type="list" id="620"><left>105</left><top>115</top><width>3630</width><height>373</height><orientation>horizontal</orientation><preloaditems>1</preloaditems><onup>100</onup><onback>100</onback><ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + Integer.IsGreater(Container(202).NumItems,0)">202</ondown>
+						<ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(202).NumItems,0) + Integer.IsGreater(Container(621).NumItems,0)">621</ondown><ondown condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !Integer.IsGreater(Container(202).NumItems,0) + !Integer.IsGreater(Container(621).NumItems,0)">noop</ondown><ondown condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">200</ondown><onclick>RunScript(script.embuary.scope.detailansicht,play-chapter,$INFO[Container(620).ListItem.Property(ChapterItemId)],$INFO[Container(620).ListItem.Property(ChapterTicks)])</onclick><content>plugin://script.embuary.scope.detailansicht/?item_id=$INFO[Window(movieinformation).Property(EmbuaryChapterItem)]</content><itemlayout width="610" height="373"><control type="image"><left>0</left><top>0</top><width>588</width><height>361</height><texture colordiffuse="E8222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture colordiffuse="FF182029">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>100</top><width>538</width><height>92</height><align>center</align><label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>284</top><width>416</width><height>68</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control><control type="label"><left>447</left><top>284</top><width>120</width><height>68</height><align>right</align><label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor></control></itemlayout><focusedlayout width="610" height="373"><control type="image"><left>0</left><top>0</top><width>588</width><height>361</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture colordiffuse="FF182029">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>564</width><height>268</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>100</top><width>538</width><height>92</height><align>center</align><label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor><visible>String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="label"><left>25</left><top>284</top><width>416</width><height>68</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control><control type="label"><left>447</left><top>284</top><width>120</width><height>68</height><align>right</align><label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor></control></focusedlayout></control></control><!-- More from season - native Kodi episode list, identical source to Episode/Slide View -->
+			<include content="CastWidget" condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">
+				<param name="visible" value="true" />
+				<param name="id" value="202" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="621" />
+				<param name="content" value="plugin://plugin.video.embycon/?mode=WIDGET_CONTENT_CAST&amp;id=$INFO[ListItem.Property(id)]" />
+				<param name="use_custom_onclick" value="true" />
+			<param name="headline" value="Besetzung und Mitwirkende" /><param name="sublabel" value="$INFO[ListItem.Label2]" /><param name="force_search" value="true" /></include>
+			<control type="group"><width>100%</width><height>527</height><visible>[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))] + !String.IsEmpty(Window(movieinformation).Property(EmbuaryDetailsSeasonData))</visible><control type="label"><top>34</top><width>100%</width><height>69</height><label>$INFO[Window(movieinformation).Property(EmbuaryDetailsSeasonHeadline)]</label><font>Reg37</font><textcolor>FFF6F6F8</textcolor><aligny>top</aligny><left>105</left></control><control type="list" id="621"><left>105</left><top>115</top><width>3630</width><height>390</height><orientation>horizontal</orientation><preloaditems>1</preloaditems><ondown>noop</ondown><onback>100</onback><onup condition="Integer.IsGreater(Container(202).NumItems,0)">202</onup><onup condition="!Integer.IsGreater(Container(202).NumItems,0)">100</onup><content>plugin://script.embuary.scope.detailansicht/?row=episodes&amp;item_id=$INFO[Window(movieinformation).Property(EmbuaryDetailsEpisodeId)]</content><onclick>RunScript(script.embuary.scope.detailansicht,related-select,episodes,$INFO[Container(621).ListItem.Property(EmbuaryRelatedId)])</onclick><itemlayout width="570" height="390"><control type="image"><left>0</left><top>0</top><width>552</width><height>382</height><texture colordiffuse="E8222C36">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>528</width><height>306</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="image"><left>342</left><top>22</top><width>178</width><height>52</height><texture colordiffuse="F11B272C">common/white.jpg</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(ListItem.Label2) + !String.IsEqual(ListItem.Label2,Gesehen)</visible></control><control type="label"><left>342</left><top>22</top><width>178</width><height>52</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label><font>Reg27</font><textcolor>FF9BE5A3</textcolor><visible>!String.IsEmpty(ListItem.Label2) + !String.IsEqual(ListItem.Label2,Gesehen)</visible></control><control type="group"><left>502</left><top>22</top><width>44</width><height>44</height><visible>String.IsEqual(ListItem.Label2,Gesehen)</visible><control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture><aspectratio>keep</aspectratio></control><control type="label"><left>1</left><top>6</top><width>44</width><height>44</height><align>center</align><aligny>top</aligny><label>﹮</label><font>Material24</font><textcolor>white</textcolor><shadowcolor>text_shadow</shadowcolor></control></control><control type="label"><left>16</left><top>320</top><width>519</width><height>57</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control></itemlayout><focusedlayout width="570" height="390"><control type="image"><left>0</left><top>0</top><width>552</width><height>382</height><texture colordiffuse="FF1B6770">common/white.jpg</texture><aspectratio>stretch</aspectratio></control><control type="image"><left>12</left><top>12</top><width>528</width><height>306</height><texture background="true">$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><visible>!String.IsEmpty(ListItem.Art(thumb))</visible></control><control type="image"><left>342</left><top>22</top><width>178</width><height>52</height><texture colordiffuse="F11B272C">common/white.jpg</texture><aspectratio>stretch</aspectratio><visible>!String.IsEmpty(ListItem.Label2) + !String.IsEqual(ListItem.Label2,Gesehen)</visible></control><control type="label"><left>342</left><top>22</top><width>178</width><height>52</height><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label2]</label><font>Reg27</font><textcolor>FF9BE5A3</textcolor><visible>!String.IsEmpty(ListItem.Label2) + !String.IsEqual(ListItem.Label2,Gesehen)</visible></control><control type="group"><left>502</left><top>22</top><width>44</width><height>44</height><visible>String.IsEqual(ListItem.Label2,Gesehen)</visible><control type="image"><left>0</left><top>0</top><width>44</width><height>44</height><texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture><aspectratio>keep</aspectratio></control><control type="label"><left>1</left><top>6</top><width>44</width><height>44</height><align>center</align><aligny>top</aligny><label>﹮</label><font>Material24</font><textcolor>white</textcolor><shadowcolor>text_shadow</shadowcolor></control></control><control type="label"><left>16</left><top>320</top><width>519</width><height>57</height><label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor></control></focusedlayout></control></control><include content="WideWidget">
+				<param name="visible" value="String.IsEmpty(Container.Pluginname) + !String.IsEmpty(ListItem.TVShowDBID) + [!String.IsEmpty(ListItem.Season) | String.StartsWith(ListItem.Episode,S) | ListItem.Property(IsSpecial)]" />
+				<param name="id" value="200" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="201" />
+				<param name="headline" value="$VAR[InfoDialog_Season_Content_Headline]" />
+				<param name="sublabel" value="$VAR[DurationMinutes]" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="RunScript(script.embuary.scope.helper,action=playitem,item='$ESCINFO[ListItem.Filenameandpath]')" />
+				<param name="sortby" value="episode" />
+				<param name="sortorder" value="ascending" />
+				<param name="icon" value="$VAR[IconEpisodeThumb]" />
+				<param name="content" value="videodb://tvshows/titles/$INFO[ListItem.TVShowDBID]/$INFO[ListItem.Season]/" />
+			</include>
+			<!-- Seasons -->
+			<include content="PosterWidget">
+				<param name="visible" value="!String.StartsWith(ListItem.Path,plugin://plugin.video.embycon)" />
+				<param name="id" value="201" />
+				<param name="onup" value="200" />
+				<param name="ondown" value="202" />
+				<param name="headline" value="$LOCALIZE[31322]" />
+				<param name="sublabel" value="" />
+				<param name="height" value="551" />
+				<param name="sortby" value="season" />
+				<param name="content" value="$VAR[InfoDialog_Season_Content]" />
+			</include>
+			<!-- Cast -->
+			<include content="CastWidget" condition="![[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id))]">
+				<param name="visible" value="!String.IsEmpty(ListItem.Cast)" />
+				<param name="id" value="202" />
+				<param name="onup" value="201" />
+				<param name="ondown" value="noop" />
+				<param name="content" value="$VAR[View_Cast_Content]" />
+				<param name="use_custom_onclick" value="true" />
+			</include>
+			<!-- Media Info -->
+			</control>
+		<!-- header bar -->
+		<include content="HeaderBar">
+			<param name="id">500</param>
+		</include>
+		<!-- side panel -->
+		<include content="SidePanel">
+			<param name="onright">500</param>
+		</include>
+	</include>
+	<!-- tiny -->
+	<include name="TinyInfoLayout">
+		<control type="group">
+			<control type="image">
+				<include>Visible_Fade</include>
+				<include>FullscreenDimensions</include>
+				<texture colordiffuse="background_diffuse">common/white.jpg</texture>
+			</control>
+			<control type="scrollbar" id="3000">
+				<include>HiddenObject</include>
+			</control>
+			<control type="grouplist">
+				<include>Dialog_PopupOpenClose</include>
+				<centerleft>50%</centerleft>
+				<centertop>50%</centertop>
+				<width>800</width>
+				<height max="940">auto</height>
+				<orientation>vertical</orientation>
+				<itemgap>20</itemgap>
+				<align>center</align>
+				<!-- headline -->
+				<control type="label">
+					<centerleft>50%</centerleft>
+					<width>100%</width>
+					<height>26</height>
+					<font>Med28</font>
+					<scroll>false</scroll>
+					<align>center</align>
+					<aligny>top</aligny>
+					<label>$VAR[TinyInfoDialogHeadline]</label>
+				</control>
+				<!-- message -->
+				<control id="1010" type="textbox">
+					<centerleft>50%</centerleft>
+					<width>100%</width>
+					<height max="760">auto</height>
+					<font>PopUpText</font>
+					<autoscroll>false</autoscroll>
+					<align>center</align>
+					<aligny>top</aligny>
+					<pagecontrol>3000</pagecontrol>
+					<label>$VAR[TinyInfoDialogPlot]</label>
+				</control>
+				<!-- Button -->
+				<control type="grouplist" id="100">
+					<height>50</height>
+					<width>100%</width>
+					<orientation>horizontal</orientation>
+					<itemgap>5</itemgap>
+					<align>center</align>
+					<onright>noop</onright>
+					<onleft>noop</onleft>
+					<control type="button" id="102">
+						<include>DarkGreyButton</include>
+						<label>$VAR[VideoInfoButton8]</label>
+						<onup>PageUp(3000)</onup>
+						<ondown>PageDown(3000)</ondown>
+						<onclick condition="!String.IsEmpty(Window(movieinformation).Property(EmpScopeDetailEpisodeId))">SetProperty(EmpScopeEpisodePlayback,$INFO[Window(movieinformation).Property(EmpScopeDetailEpisodeId)],home)</onclick><onclick>SendClick(8)</onclick>
+						<visible>Control.IsVisible(8)</visible>
+						<visible>!String.IsEqual(ListItem.DBType,season)</visible>
+					</control>
+					<control type="button" id="101">
+						<include>DarkGreyButton</include>
+						<label>$LOCALIZE[15067]</label>
+						<onclick>close</onclick>
+						<onup>PageUp(3000)</onup>
+						<ondown>PageDown(3000)</ondown>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<!-- MediaInfo -->
+	<include name="InfoDialogMediaInfo">
+		<control type="group">
+			<height>350</height>
+			<control type="button" id="$PARAM[id]">
+				<include>NoTextures</include>
+				<top>25</top>
+				<left>45</left>
+				<right>70</right>
+				<width>1000</width>
+				<height>87</height>
+				<font>Med23</font>
+				<align>left</align>
+				<aligny>center</aligny>
+				<focusedcolor>$VAR[AccentColor]</focusedcolor>
+				<label>$LOCALIZE[544]</label>
+				<onclick>noop</onclick>
+				<onup>$PARAM[onup]</onup>
+				<ondown>$PARAM[ondown]</ondown>
+				<onback>$PARAM[onback]</onback>
+				<onleft>900</onleft>
+			</control>
+			<control type="grouplist">
+				<left>70</left>
+				<right>70</right>
+				<top>94</top>
+				<itemgap>5</itemgap>
+				<orientation>vertical</orientation>
+				<usecontrolcoords>true</usecontrolcoords>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[21800]:[/B]    $INFO[ListItem.FileName]</label>
+					<visible>!String.IsEmpty(ListItem.FileName)</visible>
+				</control>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[573]:[/B]    $INFO[ListItem.Path]</label>
+					<visible>!String.IsEmpty(ListItem.Path)</visible>
+				</control>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[291]:[/B][UPPERCASE]    $VAR[ListItemResolution]$INFO[ListItem.VideoCodec, ,]$INFO[ListItem.VideoAspect, ,AR][/UPPERCASE]</label>
+					<visible>!String.IsEmpty(ListItem.VideoResolution) + [String.IsEqual(ListItem.StereoscopicMode,mono) | String.IsEmpty(ListItem.StereoscopicMode)]</visible>
+				</control>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[291]:[/B][UPPERCASE]    $VAR[ListItemResolution]$INFO[ListItem.VideoCodec, ,]$INFO[ListItem.VideoAspect, ,AR][/UPPERCASE]$INFO[ListItem.StereoscopicMode,  [UPPERCASE][B]$LOCALIZE[36501]:[/B][/UPPERCASE]  ]</label>
+					<visible>!String.IsEmpty(ListItem.VideoResolution) + !String.IsEqual(ListItem.StereoscopicMode,mono)</visible>
+				</control>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[292]:[/B][UPPERCASE]    $INFO[ListItem.Property(AudioLanguage.1),, ]$INFO[ListItem.Property(AudioChannels.1),,ch ]$INFO[ListItem.Property(AudioCodec.1),, ]$INFO[ListItem.Property(AudioLanguage.2),| , ]$INFO[ListItem.Property(AudioChannels.2),,ch ]$INFO[ListItem.Property(AudioCodec.2),, ]$INFO[ListItem.Property(AudioLanguage.3),| , ]$INFO[ListItem.Property(AudioChannels.3),,ch ]$INFO[ListItem.Property(AudioCodec.3),, ]$INFO[ListItem.Property(AudioLanguage.4),| , ]$INFO[ListItem.Property(AudioChannels.4),,ch ]$INFO[ListItem.Property(AudioCodec.4),, ]$INFO[ListItem.Property(AudioLanguage.5),| , ]$INFO[ListItem.Property(AudioChannels.5),,ch ]$INFO[ListItem.Property(AudioCodec.5),, ]$INFO[ListItem.Property(AudioLanguage.6),| , ]$INFO[ListItem.Property(AudioChannels.6),,ch ]$INFO[ListItem.Property(AudioCodec.6),, ]$INFO[ListItem.Property(AudioLanguage.7),| , ]$INFO[ListItem.Property(AudioChannels.7),,ch ]$INFO[ListItem.Property(AudioCodec.7),, ]$INFO[ListItem.Property(AudioLanguage.8),| , ]$INFO[ListItem.Property(AudioChannels.8),,ch ]$INFO[ListItem.Property(AudioCodec.8),, ]$INFO[ListItem.Property(AudioLanguage.9),| , ]$INFO[ListItem.Property(AudioChannels.9),,ch ]$INFO[ListItem.Property(AudioCodec.9),, ]$INFO[ListItem.Property(AudioLanguage.10),| , ]$INFO[ListItem.Property(AudioChannels.10),,ch ]$INFO[ListItem.Property(AudioCodec.10),, ][/UPPERCASE]</label>
+					<visible>!String.IsEmpty(ListItem.Property(AudioLanguage.1))</visible>
+				</control>
+				<control type="label">
+					<height>30</height>
+					<wrapmultiline>false</wrapmultiline>
+					<font>Reg20</font>
+					<aligny>bottom</aligny>
+					<label>[B]$LOCALIZE[459]:[/B][UPPERCASE]    $INFO[ListItem.Property(SubtitleLanguage.1),, ]$INFO[ListItem.Property(SubtitleLanguage.2),| , ]$INFO[ListItem.Property(SubtitleLanguage.3),| , ]$INFO[ListItem.Property(SubtitleLanguage.4),| , ]$INFO[ListItem.Property(SubtitleLanguage.5),| , ]$INFO[ListItem.Property(SubtitleLanguage.6),| , ]$INFO[ListItem.Property(SubtitleLanguage.7),| , ]$INFO[ListItem.Property(SubtitleLanguage.8),| , ]$INFO[ListItem.Property(SubtitleLanguage.9),| , ]$INFO[ListItem.Property(SubtitleLanguage.10),| , ][/UPPERCASE]</label>
+					<visible>!String.IsEmpty(ListItem.Property(SubtitleLanguage.1))</visible>
+				</control>
+			</control>
+		</control>
+	</include>
+	<!-- Artist -->
+	<include name="ArtistInfoLayout">
+		<!-- Background -->
+		<include>Background</include>
+		<!-- Dialog -->
+		<control type="grouplist" id="500">
+			<include>Window_OpenClose</include>
+			<width>100%</width>
+			<height>100%</height>
+			<orientation>vertical</orientation>
+			<usecontrolcoords>true</usecontrolcoords>
+			<include>ScrollTime</include>
+			<itemgap>-80</itemgap>
+			<pagecontrol>17</pagecontrol>
+			<!-- Meta -->
+			<control type="group">
+				<top>90</top>
+				<width>100%</width>
+				<height>580</height>
+				<control type="group">
+					<!-- Thumb image -->
+					<include>MetaSquareThumb</include>
+					<!-- meta -->
+					<control type="group">
+						<top>-5</top>
+						<left>434</left>
+						<right>70</right>
+						<height>1020</height>
+						<control type="label">
+							<right>440</right>
+							<height>60</height>
+							<label>$INFO[ListItem.Label]</label>
+							<font>Reg37</font>
+							<aligny>top</aligny>
+						</control>
+						<!-- meta -->
+						<control type="group">
+							<top>60</top>
+							<include>MetaArtistInfos</include>
+						</control>
+						<!-- buttons -->
+						<control type="list" id="100">
+							<top>88</top>
+							<height>130</height>
+							<width>100%</width>
+							<orientation>horizontal</orientation>
+							<defaultcontrol always="true">0</defaultcontrol>
+							<onright>noop</onright>
+							<onleft>900</onleft>
+							<ondown>200</ondown>
+							<include>FocusBounce</include>
+							<itemlayout height="130" width="146">
+								<include content="IconMenu">
+									<param name="id" value="100" />
+								</include>
+							</itemlayout>
+							<focusedlayout height="130" width="146">
+								<include content="IconMenu">
+									<param name="id" value="100" />
+									<param name="focused" value="true" />
+								</include>
+							</focusedlayout>
+							<content>
+								<item>
+									<label>$LOCALIZE[208]</label>
+									<property name="icon"></property>
+									<onclick>close</onclick>
+									<onclick>PlayMedia(musicdb://songs/?artistid=$INFO[ListItem.DBID],isdir)</onclick>
+								</item>
+								<item>
+									<visible>!String.IsEmpty(ListItem.Property(Artist_Description))</visible>
+									<label>$LOCALIZE[21821]</label>
+									<property name="icon">囹</property>
+									<onclick>RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.Label]',message='$ESCINFO[ListItem.Property(Artist_Description)]')</onclick>
+								</item>
+								<item>
+									<visible>$EXP[HasMediaServerContext] | $EXP[HasLibraryEditButton] | $EXP[HasEmbyConContext]</visible>
+									<label>$LOCALIZE[31366]</label>
+									<property name="icon"></property>
+									<onclick condition="!$EXP[HasMediaServerContext] + $EXP[HasLibraryEditButton]">SetFocus(4000)</onclick>
+									<onclick condition="$EXP[HasJellyfinContext] | $EXP[HasJellyfinTranscodeContext]">RunScript(special://home/addons/plugin.video.jellyfin/context.py)</onclick>
+									<onclick condition="$EXP[HasEmbyContext]">RunScript(special://home/addons/plugin.video.emby/context.py)</onclick>
+									<onclick condition="$EXP[HasEmbyConContext]">RunPlugin(plugin://plugin.video.embycon?mode=SHOW_MENU&amp;item_id=$INFO[ListItem.Property(id)])</onclick>
+								</item>
+							</content>
+						</control>
+						<!-- genre -->
+						<control type="group">
+							<top>209</top>
+							<include>MetaGenre</include>
+						</control>
+						<control type="textbox">
+							<top>246</top>
+							<width>100%</width>
+							<height max="270">auto</height>
+							<align>justify</align>
+							<aligny>top</aligny>
+							<label>$VAR[ArtistInfoPlot]</label>
+							<font>Light24</font>
+							<autoscroll>false</autoscroll>
+						</control>
+					</control>
+				</control>
+				<!-- logo -->
+				<include>MetaClearlogo</include>
+			</control>
+			<!-- Albums -->
+			<include content="SquareWidget">
+				<param name="visible" value="Window.IsVisible(music)" />
+				<param name="id" value="200" />
+				<param name="onup" value="100" />
+				<param name="ondown" value="201" />
+				<param name="height" value="480" />
+				<param name="mainlabel" value="$INFO[ListItem.Label]" />
+				<param name="sublabel" value="$INFO[ListItem.Label2]" />
+				<param name="headline" value="$LOCALIZE[20396]" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="close" />
+				<param name="onclick2" value="Container.Update($INFO[ListItem.FolderPath])" />
+				<param name="widget_target" value="music" />
+				<param name="content" value="musicdb://artists/$INFO[ListItem.DBID]/" />
+			</include>
+			<include content="SquareWidget">
+				<param name="visible" value="!Window.IsVisible(music)" />
+				<param name="id" value="201" />
+				<param name="onup" value="200" />
+				<param name="height" value="480" />
+				<param name="mainlabel" value="$INFO[ListItem.Label]" />
+				<param name="sublabel" value="$INFO[ListItem.Label2]" />
+				<param name="headline" value="$LOCALIZE[31227]" />
+				<param name="use_custom_onclick" value="true" />
+				<param name="onclick" value="PlayMedia($INFO[ListItem.FolderPath],isdir)" />
+				<param name="onclick2" value="close" />
+				<param name="onclick3" value="ActivateWindow(visualisation)" />
+				<param name="widget_target" value="music" />
+				<param name="content" value="musicdb://artists/$INFO[ListItem.DBID]/" />
+			</include>
+		</control>
+		<!-- header bar -->
+		<include content="HeaderBar">
+			<param name="id">500</param>
+		</include>
+		<!-- side panel -->
+		<include content="SidePanel">
+			<param name="onright">500</param>
+		</include>
+	</include>
+</includes>

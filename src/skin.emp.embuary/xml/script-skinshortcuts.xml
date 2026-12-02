@@ -1,0 +1,643 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<window>
+	<!-- Route the initial focus only after the dialog controls exist.
+	     Skin Shortcuts v2 exposes groupname, while v3 exposes menuname.
+	     System.BuildVersion is only a final fallback if neither property is ready yet. -->
+	<defaultcontrol always="true">9999</defaultcontrol>
+	<include>PropertyIncludes</include>
+	<onunload condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">RunScript(script.skinshortcuts,type=buildxml&amp;mainmenuID=100&amp;group=mainmenu|moviehub|tvshowhub|musichub|customhub|sidepanel)</onunload>
+	<onunload condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">ClearProperty(EmbuarySkinShortcutsPickerActive,home)</onunload>
+	<controls>
+		<!-- Version-safe initial focus router. This control is off-screen but focusable. -->
+		<control type="button" id="9999">
+			<left>-1000</left>
+			<top>-1000</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus condition="!String.IsEmpty(Window.Property(menuname))">SetFocus(100)</onfocus>
+			<onfocus condition="String.IsEmpty(Window.Property(menuname)) + !String.IsEmpty(Window.Property(groupname))">SetFocus(100)</onfocus>
+			<onfocus condition="String.IsEmpty(Window.Property(menuname)) + String.IsEmpty(Window.Property(groupname)) + String.StartsWith(System.BuildVersion,22.)">SetFocus(100)</onfocus>
+			<onfocus condition="String.IsEmpty(Window.Property(menuname)) + String.IsEmpty(Window.Property(groupname)) + !String.StartsWith(System.BuildVersion,22.)">SetFocus(100)</onfocus>
+		</control>
+		<control type="button" id="308">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="305">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="306">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="310">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="311">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="312">
+			<include>HiddenObject</include>
+		</control>
+		<control type="button" id="404">
+			<include>HiddenObject</include>
+		</control>
+		<!-- background -->
+		<include content="DiffuseMask">
+			<param name="color">background_diffuse</param>
+		</include>
+		<!-- dialog -->
+		<control type="grouplist" id="20">
+			<visible>!Window.IsVisible(DialogSelect.xml) + [!String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) | String.IsEmpty(Window(home).Property(skinshortcuts-picker))] + [!String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) | String.IsEmpty(Window(home).Property(EmbuarySkinShortcutsPickerActive))] + [!String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) | [!Window.IsVisible(busydialog) + !Window.IsVisible(busydialognocancel)]] + !Window.IsVisible(filebrowser) + !Window.IsVisible(virtualkeyboard) + !Window.IsVisible(DialogConfirm.xml) + !ControlGroup(4000).HasFocus + String.IsEmpty(Window(home).Property(skipAnimation))</visible>
+			<include>Dialog_PopupOpenClose</include>
+			<include condition="!String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">Visible_PopupOpenClose</include>
+			<!-- Fast v3 handover: hide immediately, but reveal only if no next picker appears within 500 ms. -->
+			<animation type="Visible" reversible="false" condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">
+				<effect type="fade" start="0" end="100" delay="500" time="120"/>
+			</animation>
+			<animation type="Hidden" reversible="false" condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">
+				<effect type="fade" start="100" end="0" time="0"/>
+			</animation>
+			<centertop>50%</centertop>
+			<centerleft>50%</centerleft>
+			<width>900</width>
+			<height max="940">auto</height>
+			<orientation>vertical</orientation>
+			<itemgap>20</itemgap>
+			<align>center</align>
+			<!-- heading -->
+			<control type="group">
+				<height>50</height>
+				<control type="label">
+					<height>48</height>
+					<font>Reg24</font>
+					<aligny>center</aligny>
+					<textoffsetx>5</textoffsetx>
+					<textcolor>text_headline</textcolor>
+					<label>$VAR[SkinshortcutsGroup]</label>
+				</control>
+				<include>GreenBar</include>
+			</control>
+			<!-- list -->
+			<control type="group">
+				<height>770</height>
+				<control type="image">
+					<height>770</height>
+					<texture colordiffuse="panel_background">common/white.jpg</texture>
+					<aspectratio>stretch</aspectratio>
+				</control>
+				<control type="list" id="211">
+					<centerleft>50%</centerleft>
+					<top>10</top>
+					<height>750</height>
+					<onup>6666</onup>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">900</onleft>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">303</onright>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(301)</onleft>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(301)</onright>
+					<ondown>200</ondown>
+					<pagecontrol>60</pagecontrol>
+					<scrolltime>200</scrolltime>
+					<itemlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="75" width="900">
+						<control type="image">
+							<height>75</height>
+							<width>75</width>
+							<left>15</left>
+							<bordersize>5</bordersize>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Icon]</texture>
+							<visible>!String.StartsWith(ListItem.Icon,Default)</visible>
+						</control>
+						<control type="image">
+							<height>75</height>
+							<width>75</width>
+							<left>15</left>
+							<bordersize>5</bordersize>
+							<aspectratio>keep</aspectratio>
+							<texture>$VAR[SkinshortcutsIcon]</texture>
+							<visible>String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)</visible>
+						</control>
+						<control type="label">
+							<right>25</right>
+							<left>105</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>panel_textcolor</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+						<control type="label">
+							<right>25</right>
+							<left>105</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>disabled</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+					</itemlayout>
+					<focusedlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="75" width="900">
+						<control type="image">
+							<width>100%</width>
+							<height>75</height>
+							<texture colordiffuse="panel_focus">common/white.jpg</texture>
+							<visible>[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
+						</control>
+						<control type="image">
+							<height>75</height>
+							<width>75</width>
+							<left>15</left>
+							<bordersize>5</bordersize>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Icon]</texture>
+							<visible>!String.StartsWith(ListItem.Icon,Default)</visible>
+						</control>
+						<control type="image">
+							<height>75</height>
+							<width>75</width>
+							<left>15</left>
+							<bordersize>5</bordersize>
+							<aspectratio>keep</aspectratio>
+							<texture>$VAR[SkinshortcutsIcon]</texture>
+							<visible>String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)</visible>
+						</control>
+						<control type="label">
+							<right>420</right>
+							<left>105</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>panel_textcolor</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+						<control type="label">
+							<right>420</right>
+							<left>105</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>disabled</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+					</focusedlayout>
+					<itemlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="75" width="900">
+						<control type="label">
+							<right>25</right>
+							<left>25</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>panel_textcolor</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+						<control type="label">
+							<right>25</right>
+							<left>25</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>disabled</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+					</itemlayout>
+					<focusedlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="75" width="900">
+						<control type="image">
+							<width>100%</width>
+							<height>75</height>
+							<texture colordiffuse="panel_focus">common/white.jpg</texture>
+							<visible>[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
+						</control>
+						<control type="label">
+							<right>420</right>
+							<left>25</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>panel_textcolor</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+						<control type="label">
+							<right>420</right>
+							<left>25</left>
+							<height>75</height>
+							<aligny>center</aligny>
+							<font>Reg24</font>
+							<textcolor>disabled</textcolor>
+							<label>$VAR[SkinshortcutsLabel]</label>
+							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
+						</control>
+					</focusedlayout>
+					<itemlayout condition="String.IsEmpty(Window.Property(groupname)) + String.IsEmpty(Window.Property(menuname))"/>
+					<focusedlayout condition="String.IsEmpty(Window.Property(groupname)) + String.IsEmpty(Window.Property(menuname))"/>
+				</control>
+				<control type="scrollbar" id="60">
+					<right>0</right>
+					<top>0</top>
+					<bottom>0</bottom>
+					<width>4</width>
+					<orientation>vertical</orientation>
+					<showonepage>false</showonepage>
+					<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
+					<texturesliderbar colordiffuse="scrollbar_slider">common/white.jpg</texturesliderbar>
+				</control>
+				<control type="grouplist" id="100">
+					<visible allowhiddenfocus="true">[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
+					<animation effect="slide" end="0,75" time="0" reversible="false" condition="Container(211).Position(1)">Conditional</animation>
+					<animation effect="slide" end="0,150" time="0" reversible="false" condition="Container(211).Position(2)">Conditional</animation>
+					<animation effect="slide" end="0,225" time="0" reversible="false" condition="Container(211).Position(3)">Conditional</animation>
+					<animation effect="slide" end="0,300" time="0" reversible="false" condition="Container(211).Position(4)">Conditional</animation>
+					<animation effect="slide" end="0,375" time="0" reversible="false" condition="Container(211).Position(5)">Conditional</animation>
+					<animation effect="slide" end="0,450" time="0" reversible="false" condition="Container(211).Position(6)">Conditional</animation>
+					<animation effect="slide" end="0,525" time="0" reversible="false" condition="Container(211).Position(7)">Conditional</animation>
+					<animation effect="slide" end="0,600" time="0" reversible="false" condition="Container(211).Position(8)">Conditional</animation>
+					<animation effect="slide" end="0,675" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
+					<top>10</top>
+					<right>10</right>
+					<width>400</width>
+					<height>75</height>
+					<align>right</align>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">200</onleft>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">200</onright>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">211</onleft>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">211</onright>
+					<onback condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">211</onback>
+					<orientation>horizontal</orientation>
+					<!-- Move up -->
+					<control type="button" id="303">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)</visible>
+					</control>
+					<!-- Move down -->
+					<control type="button" id="304">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)</visible>
+					</control>
+					<!-- Rename -->
+					<control type="button" id="102">
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</visible>
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<onclick condition="String.IsEmpty(Container(211).ListItem.Property(hasVARLabel.type))">SendClick(305)</onclick>
+						<onclick condition="!String.IsEmpty(Container(211).ListItem.Property(hasVARLabel.type))">SetProperty(ShowLabelNotification,1,home)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),allmovies)">Skin.SetString(MovieHubHeadline)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),allshows)">Skin.SetString(TVShowHubHeadline)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),customhub)">Skin.SetString(CustomHubHeadline)</onclick>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_emby)</visible>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_musichub_partymode)</visible>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<control type="button" id="4305">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)</visible>
+						<onclick>SendClick(305)</onclick>
+						<visible>String.IsEmpty(Container(211).ListItem.Property(hasVARLabel.type))</visible>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_emby)</visible>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_musichub_partymode)</visible>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<control type="button" id="4102">
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)</visible>
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>!String.IsEmpty(Container(211).ListItem.Property(hasVARLabel.type))</visible>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_emby)</visible>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_musichub_partymode)</visible>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+						<onclick condition="true">SetProperty(ShowLabelNotification,1,home)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),allmovies)">Skin.SetString(MovieHubHeadline)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),allshows)">Skin.SetString(TVShowHubHeadline)</onclick>
+						<onclick condition="String.IsEqual(Container(211).ListItem.Property(hasVARLabel.type),customhub)">Skin.SetString(CustomHubHeadline)</onclick>
+					</control>
+					<!-- Path -->
+					<control type="button" id="401">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>喇</label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.IsEmpty(Container(211).ListItem.Property(isDefault))</visible>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) | String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<!-- Path extended-->
+					<control type="button" id="307">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>喇</label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</visible>
+						<visible>String.IsEmpty(Container(211).ListItem.Property(isDefault)) + !String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<!-- Thumb -->
+					<control type="button" id="101">
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</visible>
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onclick>SetFocus(4000)</onclick>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.IsEqual(Window.Property(groupname),mainmenu)</visible>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<control type="button" id="4101">
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)</visible>
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onclick>SetFocus(4000)</onclick>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>[String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)]</visible>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+					</control>
+					<control type="button" id="4311">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(skinshortcuts-hasdeleted),true)</visible>
+						<onclick>SendClick(311)</onclick>
+					</control>
+					<control type="button" id="4312">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Container(211).ListItem.Property(isResettable),true)</visible>
+						<onclick>SendClick(312)</onclick>
+					</control>
+					<!-- Hide -->
+					<control type="button" id="313">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>$VAR[SkinshortcutsHideIcon]</label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
+						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) | !String.IsEqual(Container(211).ListItem.Property(skinshortcuts-isRequired),True)</visible>
+					</control>
+					<!-- Delete -->
+					<control type="button" id="302">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label>罹</label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+						<visible>String.IsEmpty(Container(211).ListItem.Property(isDefault))</visible>
+					</control>
+					<!-- Add -->
+					<control type="button" id="301">
+						<height>75</height>
+						<width>50</width>
+						<font>Material26</font>
+						<textcolor>white</textcolor>
+						<focusedcolor>$VAR[AccentColor]</focusedcolor>
+						<selectedcolor>white</selectedcolor>
+						<label></label>
+						<include>NoTextures</include>
+						<textoffsetx>0</textoffsetx>
+						<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label)">Control.Move(211,-1)</onup>
+						<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">Control.Move(211,1)</ondown>
+						<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label)">200</ondown>
+					</control>
+				</control>
+			</control>
+			<!-- Button -->
+			<control type="grouplist" id="200">
+				<height>50</height>
+				<width>100%</width>
+				<orientation>horizontal</orientation>
+				<itemgap>5</itemgap>
+				<align>center</align>
+				<onright>noop</onright>
+				<onleft>noop</onleft>
+				<control type="button" id="201">
+					<include>DarkGreyButton</include>
+					<label>$LOCALIZE[14070]</label>
+					<onclick>close</onclick>
+					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SetFocus(100)</onup>
+					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(301)</onup>
+				</control>
+				<control type="button" id="202">
+					<include>DarkGreyButton</include>
+					<label>$LOCALIZE[31204]</label>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SendClick(308)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),mainmenu)">RunScript(script.skinshortcuts,type=reset&amp;menu=mainmenu)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),group-moviehub)">RunScript(script.skinshortcuts,type=reset&amp;menu=group-moviehub)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),group-tvshowhub)">RunScript(script.skinshortcuts,type=reset&amp;menu=group-tvshowhub)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),group-musichub)">RunScript(script.skinshortcuts,type=reset&amp;menu=group-musichub)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),group-customhub)">RunScript(script.skinshortcuts,type=reset&amp;menu=group-customhub)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),group-sidepanel)">RunScript(script.skinshortcuts,type=reset&amp;menu=group-sidepanel)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">Skin.Reset(MovieHubHeadline)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">Skin.Reset(TVShowHubHeadline)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">Skin.Reset(CustomHubHeadline)</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">close</onclick>
+					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">AlarmClock(restoremenu2,Notification(E.M.P. Scope,$LOCALIZE[31207]),00:01,silent)</onclick>
+					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SetFocus(100)</onup>
+					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(301)</onup>
+				</control>
+			</control>
+		</control>
+		<!-- artwork control -->
+		<control type="group">
+			<include>FullscreenDimensions</include>
+			<include content="DiffuseMask">
+				<param name="visible">ControlGroup(4000).HasFocus</param>
+			</include>
+			<control type="group">
+				<visible>ControlGroup(4000).HasFocus</visible>
+				<include>Visible_PopupOpenClose</include>
+				<centerleft>50%</centerleft>
+				<width>750</width>
+				<centertop>50%</centertop>
+				<height>982</height>
+				<control type="grouplist" id="4000">
+					<defaultcontrol>4002</defaultcontrol>
+					<orientation>vertical</orientation>
+					<height>auto</height>
+					<align>center</align>
+					<itemgap>0</itemgap>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">100</onright>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">100</onleft>
+					<onback condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">100</onback>
+					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(4101)</onright>
+					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(4101)</onleft>
+					<onback condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(4101)</onback>
+					<usecontrolcoords>true</usecontrolcoords>
+					<control type="image" id="4001">
+						<width>100%</width>
+						<height>61</height>
+						<texture border="65,0,65,0" colordiffuse="context_color">dialogs/context/top.png</texture>
+					</control>
+					<control type="button">
+						<enable>false</enable>
+						<include content="ContextButton"/>
+						<label>$LOCALIZE[31206]</label>
+					</control>
+					<control type="button" id="4002">
+						<include content="ContextButton"/>
+						<label>$LOCALIZE[31306]</label>
+						<onclick>SetProperty(skipAnimation,1,home)</onclick>
+						<onclick>AlarmClock(clearSuppressAnimation,ClearProperty(skipAnimation,home),00:01,silent)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SetFocus(100)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(4101)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SendClick(311)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SendClick(306)</onclick>
+					</control>
+					<control type="button" id="4003">
+						<include content="ContextButton"/>
+						<label>$LOCALIZE[31308]</label>
+						<label2>[COLOR $VAR[AccentColor]]$VAR[SkinShortcutsIconAR][/COLOR]</label2>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),keep)]">SetProperty(customProperty,aspectRatio)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),keep)]">SetProperty(customValue,stretch)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),keep)]">SendClick(404)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),stretch)]">SetProperty(customProperty,aspectRatio)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),stretch)]">SetProperty(customValue,scale)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),stretch)]">SendClick(404)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),scale)]">SetProperty(customProperty,aspectRatio)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),scale)]">SetProperty(customValue,keep)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),scale)]">SendClick(404)</onclick>
+					</control>
+					<control type="radiobutton" id="4004">
+						<include content="ContextButton"/>
+						<label>$LOCALIZE[31257]</label>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customProperty,useFakeArt)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customValue,false)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SendClick(404)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [!String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customProperty,useFakeArt)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [!String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customValue,true)</onclick>
+						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [!String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SendClick(404)</onclick>
+						<selected>[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + String.IsEqual(Container(211).ListItem.Property(useFakeArt),true)] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + !String.IsEqual(Container(211).ListItem.Property(useFakeArt),false)]</selected>
+						<visible>!String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_embycon) + !String.StartsWith(Container(211).ListItem.Property(defaultID),embuary_customhub)</visible>
+						<visible>String.Contains(Container(211).ListItem.Property(path),://) | String.StartsWith(Container(211).ListItem.Property(defaultID),embuary)</visible>
+					</control>
+					<control type="image" id="4005">
+						<width>100%</width>
+						<height>61</height>
+						<texture border="65,0,65,0" colordiffuse="context_color">dialogs/context/bottom.png</texture>
+					</control>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

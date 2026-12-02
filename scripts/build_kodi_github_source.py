@@ -1,7 +1,7 @@
 """Build the Kodi HTTPS file source from the verified GitHub release bundle."""
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import shutil
 import sys
 
@@ -47,9 +47,14 @@ def build(bundle_path, site):
         icon_bytes = bundle.read(f"{manifest.split('/')[0]}/{icon}")
         output = site / f"{REPOSITORY_ID}-{root.get('version')}.zip"
         with ZipFile(output, "w", ZIP_DEFLATED) as installer:
-            installer.writestr(f"{REPOSITORY_ID}/addon.xml",
-                               ET.tostring(root, encoding="utf-8", xml_declaration=True))
-            installer.writestr(f"{REPOSITORY_ID}/{icon}", icon_bytes)
+            files = {
+                "addon.xml": ET.tostring(root, encoding="utf-8", xml_declaration=True),
+                icon: icon_bytes,
+            }
+            for name, data in files.items():
+                entry = ZipInfo(f"{REPOSITORY_ID}/{name}")
+                entry.compress_type = ZIP_DEFLATED
+                installer.writestr(entry, data)
 
     index = ET.parse(site / "packages" / "addons.xml").getroot()
     if not any(addon.get("id") == "skin.emp.embuary" for addon in index):

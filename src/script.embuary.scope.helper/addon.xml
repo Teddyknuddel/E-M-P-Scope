@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="script.embuary.scope.helper" name="E.M.P. Scope Helper" version="99.0.16" provider-name="Teddyknuddel">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+        <import addon="script.module.pil" version="1.1.7" />
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.python.pluginsource" library="plugin.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">E.M.P. Scope Helper Script</summary>
+        <description lang="en_GB">Helper script to provide features and functions to the Embuary skin. A full documentation can be found on GitHub: https://github.com/sualfred/script.embuary.helper/wiki</description>
+		<summary lang="de_DE">Embuary-Hilfsskript</summary>
+<description lang="de_DE">Hilfsskript, das Funktionen für den Embuary-Skin bereitstellt.</description>
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <forum>https://forum.kodi.tv/showthread.php?tid=345318</forum>
+        <assets>
+            <icon>resources/icon.png</icon>
+            <fanart>resources/empscope-fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>
