@@ -774,6 +774,10 @@
 		<value condition="!Skin.HasSetting(BlurEnabled)">$VAR[BackgroundSource]</value>
 		<value>$INFO[Window(home).Property(listitem_blurred)]</value>
 	</variable>
+	<variable name="BackgroundThemeTint">
+		<value condition="Window.Is(home) + !Skin.HasSetting(HideBackground) + [[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !String.IsEmpty(Control.GetLabel(100000)) + ![Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))] + ![Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Control.GetLabel(100001))]">e6ffffff</value>
+		<value>ffffffff</value>
+	</variable>
 	<variable name="BackgroundBlurRadius">
 		<value condition="!String.IsEmpty(Skin.String(BlurRadius)) + !String.IsEqual(Skin.String(BlurRadius),2)">$INFO[Skin.String(BlurRadius)]</value>
 		<value>2 ($LOCALIZE[571])</value>
