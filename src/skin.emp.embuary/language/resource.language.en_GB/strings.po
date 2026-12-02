@@ -2529,3 +2529,8 @@ msgstr "Set up EmbyCon"
 msgctxt "#31990"
 msgid "Fanart background opacity"
 msgstr "Fanart background opacity"
+
+
+msgctxt "#31991"
+msgid "Emby movie genres"
+msgstr "Emby movie genres"

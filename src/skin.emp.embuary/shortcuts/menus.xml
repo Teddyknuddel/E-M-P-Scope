@@ -2391,6 +2391,10 @@
         <action>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</action>
         <action>ActivateWindow(1114)</action>
       </shortcut>
+      <shortcut name="embuary-embycon-movie-genres" label="$LOCALIZE[31991]" icon="DefaultShortcut.png" visible="System.HasAddon(plugin.video.embycon)">
+        <action>SetProperty(ListGenres,plugin://script.embuary.scope.detailansicht/?row=genres&amp;item_type=movie,home)</action>
+        <action>ActivateWindow(1114)</action>
+      </shortcut>
       <shortcut name="embuary-embuary-moviehub-recommended" label="$LOCALIZE[31017]" icon="DefaultShortcut.png" visible="Library.HasContent(movies)">
         <action condition="Window.IsVisible(1121)">ClearProperty(RecommendedTag,home)</action>
         <action condition="Window.IsVisible(1121)">SetProperty(RecommendedType,tvshow,home)</action>
