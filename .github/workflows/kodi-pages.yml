@@ -25,11 +25,26 @@ jobs:
       - uses: actions/checkout@v6
       - name: Veröffentlichte ZIP übernehmen und prüfen
         run: |
-          mkdir -p _site
+          curl --fail --location --retry 3 --output release.zip 'https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip'
+          printf '%s  %s\n' 'ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab' 'release.zip' | sha256sum --check
+          python3 scripts/build_kodi_github_source.py release.zip _site
           cp docs/index.html _site/index.html
-          curl --fail --location --retry 3 --output _site/repository.empscope-0.1.22.zip 'https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip'
-          printf '%s  %s\n' 'ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab' '_site/repository.empscope-0.1.22.zip' | sha256sum --check
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - uses: actions/deploy-pages@v4
+      - name: Öffentliche Kodi-Quelle prüfen
+        run: |
+          site='https://teddyknuddel.github.io/E-M-P-Scope/'
+          zip='repository.empscope-0.1.22.zip'
+          for attempt in $(seq 1 12); do
+            if curl -fsSL "${site}${zip}?run=$GITHUB_RUN_ID" -o deployed.zip &&
+               cmp -s "_site/$zip" deployed.zip &&
+               curl -fsSL "${site}packages/addons.xml?run=$GITHUB_RUN_ID" -o deployed.xml &&
+               cmp -s _site/packages/addons.xml deployed.xml; then
+              echo 'Öffentliche Repository-ZIP und Add-on-Katalog geprüft.'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
