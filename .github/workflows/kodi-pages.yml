@@ -29,6 +29,8 @@ jobs:
           printf '%s  %s\n' 'ef1d8bdcb5e05f8d2fefebcf76acd3ef795e0a509683cc2a8c029e6b8f5149ab' 'release.zip' | sha256sum --check
           python3 scripts/build_kodi_github_source.py release.zip _site
           cp docs/index.html _site/index.html
+          mkdir -p _site/kodi
+          cp _site/index.html _site/repository.empscope-0.1.22.zip _site/kodi/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
@@ -38,8 +40,11 @@ jobs:
           site='https://teddyknuddel.github.io/E-M-P-Scope/'
           zip='repository.empscope-0.1.22.zip'
           for attempt in $(seq 1 12); do
-            if curl -fsSL "${site}${zip}?run=$GITHUB_RUN_ID" -o deployed.zip &&
-               cmp -s "_site/$zip" deployed.zip &&
+            if curl -fsSL "${site}kodi/" -o deployed-index.html &&
+               cmp -s _site/kodi/index.html deployed-index.html &&
+               curl -fsSL "${site}kodi/${zip}" -o deployed.zip &&
+               cmp -s "_site/kodi/$zip" deployed.zip &&
+               unzip -p deployed.zip repository.empscope/addon.xml > /dev/null &&
                curl -fsSL "${site}packages/addons.xml?run=$GITHUB_RUN_ID" -o deployed.xml &&
                cmp -s _site/packages/addons.xml deployed.xml; then
               echo 'Öffentliche Repository-ZIP und Add-on-Katalog geprüft.'
