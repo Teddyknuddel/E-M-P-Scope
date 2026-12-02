@@ -58,7 +58,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: kodi-repository
           path: _site
@@ -70,10 +70,10 @@ jobs:
             404) echo 'Erste Bereitstellung mit Versionsprotokoll.' ;;
             *) echo "GitHub Pages antwortet mit HTTP $status"; exit 1 ;;
           esac
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
       - name: Öffentliche Kodi-Dateiquelle prüfen
         run: |
           for attempt in $(seq 1 12); do
