@@ -34,7 +34,7 @@ jobs:
           printf '%s  %s\n' "$SEED_SHA256" "$RUNNER_TEMP/seed.zip" | sha256sum --check
       - name: Repository aus Git-Quellen bauen
         run: python3 scripts/build_empscope_actions.py build "$RUNNER_TEMP/seed.zip" src _site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: kodi-repository
           path: _site/
