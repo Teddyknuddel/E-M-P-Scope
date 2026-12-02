@@ -1,0 +1,23 @@
+name: Kodi 0.1.27 veröffentlichen
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/kodi-release-0127.yml']
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    if: github.event.head_commit.message == 'Start Kodi 0.1.27 publication'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Veröffentlichungsworkflow starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq .object.sha)
+          test "$head" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$GITHUB_SHA" --jq '.parents[0].sha')" = 'f7e4c2961dacd0414d1d21a553b9f40efba9961c'
+          gh workflow run kodi-pages.yml --repo "$GITHUB_REPOSITORY" --ref master -f publish=true
