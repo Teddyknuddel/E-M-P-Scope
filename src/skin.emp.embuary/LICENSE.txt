@@ -1,0 +1,18 @@
+Embuary by Sualfred
+
+Embuary code work and artwork is licensed under
+Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)
+You can find the license details here: <https://creativecommons.org/licenses/by-nc-nd/4.0/>.
+
+Fonts
+Material Design Icons - SIL OFL 1.1 - <http://scripts.sil.org/OFL>
+Noto - SIL OFL 1.1 - <http://scripts.sil.org/OFL>
+
+Embuary Reboot - E.M.P. Scope
+
+This skin is a noncommercial fork of Embuary by Sualfred.
+Teddyknuddel maintains the fork and contributes the 4K adaptations and E.M.P. Scope.
+The original skin license remains CC-BY-NC-ND-4.0. The upstream README documents
+Sualfred's additional permission for public forks and the conditions attached to it.
+
+Original: https://github.com/sualfred/skin.embuary#license

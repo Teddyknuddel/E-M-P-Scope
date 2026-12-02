@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window>
+	<defaultcontrol always="true">5</defaultcontrol>
+	<include>PropertyIncludes</include>
+	<controls>
+		<include content="DiffuseMask">
+			<param name="color">background_diffuse</param>
+			<param name="visible">!Window.IsVisible(sliderdialog)</param>
+		</include>
+		<control type="grouplist">
+			<visible>!Window.IsVisible(DialogSlider.xml) + !Window.IsVisible(selectdialog) + !Window.IsVisible(subtitlesearch)</visible>
+			<visible>![Window.IsVisible(profilesettings) + Window.IsVisible(filebrowser)]</visible>
+			<visible>![Window.IsVisible(osdsubtitlesettings) + Window.IsVisible(filebrowser)]</visible>
+			<include content="Visible_PopupOpenClose"><param name="center" value="1920,1080" /></include>
+			<include content="Dialog_PopupOpenClose"><param name="center" value="1920,1080" /></include>
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>2640</width>
+			<height max="1600">auto</height>
+			<orientation>vertical</orientation>
+			<itemgap>32</itemgap>
+			<align>center</align>
+			<!-- edit -->
+			<control type="group">
+				<height>90</height>
+				<control type="label" id="2">
+					<width>100%</width>
+					<height>82</height>
+					<font>Reg37</font>
+					<aligny>center</aligny>
+					<textoffsetx>28</textoffsetx>
+					<textcolor>text_headline</textcolor>
+				</control>
+				<control type="image"><left>0</left><top>87</top><width>100%</width><height>3</height><texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture><aspectratio>stretch</aspectratio></control></control>
+			<!-- list -->
+			<control type="group">
+				<height>1230</height>
+				<control type="image">
+					<height>1230</height>
+					<texture colordiffuse="panel_background">common/white.jpg</texture>
+					<aspectratio>stretch</aspectratio>
+				<width>100%</width></control>
+				<control type="grouplist" id="5">
+					<top>18</top>
+					<height>1194</height>
+					<onup>12</onup>
+					<onleft>100</onleft>
+					<onright>100</onright>
+					<ondown>100</ondown>
+					<pagecontrol>60</pagecontrol>
+				<left>32</left><width>2552</width></control>
+				<control type="scrollbar" id="60">
+					<right>18</right>
+					<top>0</top>
+					<bottom>0</bottom>
+					<width>10</width>
+					<orientation>vertical</orientation>
+					<showonepage>false</showonepage>
+					<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
+					<texturesliderbar colordiffuse="scrollbar_slider">common/white.jpg</texturesliderbar>
+				</control>
+			</control>
+			<!-- Button -->
+			<control type="grouplist" id="100">
+				<height>90</height>
+				<width>100%</width>
+				<orientation>horizontal</orientation>
+				<itemgap>16</itemgap>
+				<align>center</align>
+				<onright>noop</onright>
+				<onleft>noop</onleft>
+				<control type="button" id="28">
+					<font>Reg37</font><height>90</height><include>DarkGreyButton</include>
+					<label>$LOCALIZE[186]</label>
+					<onup>5</onup>
+				<width>330</width></control>
+				<control type="button" id="29">
+					<font>Reg37</font><height>90</height><include>DarkGreyButton</include>
+					<label>$LOCALIZE[222]</label>
+					<onup>5</onup>
+				<width>330</width></control>
+				<control type="button" id="30">
+					<font>Reg37</font><height>90</height><include>DarkGreyButton</include>
+					<label>$LOCALIZE[409]</label>
+					<onup>5</onup>
+				<width>440</width></control>
+			</control>
+		</control>
+		<!-- Button defaults -->
+		<control type="button" id="7">
+			<font>Reg37</font><include content="DialogSettingsButton"><param name="height" value="90" /></include>
+		</control>
+		<control type="radiobutton" id="8">
+			<radioheight>54</radioheight><radiowidth>54</radiowidth><font>Reg37</font><include content="DialogSettingsButton"><param name="height" value="90" /></include>
+			<textwidth>2150</textwidth>
+		</control>
+		<control type="spincontrolex" id="9">
+			<font>Reg37</font><include content="DialogSettingsButton"><param name="height" value="90" /></include>
+			<textwidth>1680</textwidth>
+		</control>
+		<control type="label" id="2">
+			<visible>false</visible>
+		</control>
+		<control type="label" id="14">
+			<height>90</height>
+			<font>Reg37</font>
+			<textoffsetx>10</textoffsetx>
+			<textcolor>panel_textcolor</textcolor>
+			<aligny>center</aligny>
+		</control>
+		<control type="image" id="11">
+			<description>separator image</description>
+			<texture />
+			<visible>false</visible>
+		</control>
+		<control type="sliderex" id="13">
+			<font>Reg37</font><include content="DialogSettingsButton"><param name="height" value="90" /></include>
+		</control>
+	</controls>
+</window>

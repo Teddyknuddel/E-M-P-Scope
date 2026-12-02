@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<includes>
+	<include name="Genre_View">
+		<control type="group">
+			<include>Visible_OpenClose</include>
+			<control id="51" type="panel">
+				<include>FocusBounce</include>
+				<width>auto</width>
+				<height>2160</height>
+				<onright condition="Control.IsVisible(7000)">SetFocus(7000)</onright>
+				<onright condition="!Control.IsVisible(7000) + Control.IsVisible(17)">17</onright>
+				<onright>noop</onright>
+				<ondown>noop</ondown>
+				<onup>SetFocus(6666)</onup>
+				<onleft>900</onleft>
+				<include>ScrollTime</include>
+				<orientation>vertical</orientation>
+				<preloaditems>4</preloaditems>
+				<defaultcontrol always="true">0</defaultcontrol>
+				<pagecontrol>17</pagecontrol>
+				<onclick>SetProperty(SkipFocusReset,1,home)</onclick>
+				<onclick condition="String.IsEmpty(ListItem.Filenameandpath)">ActivateWindow(videos,$INFO[ListItem.Path],return)</onclick>
+				<onclick condition="!String.IsEmpty(ListItem.Filenameandpath)">ActivateWindow(videos,$INFO[ListItem.Filenameandpath],return)</onclick>
+				<itemlayout width="257" height="445" condition="!String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres)">
+					<control type="group">
+						<left>70.5</left>
+						<top>122</top>
+						<include content="PosterLayout">
+							<param name="mainlabel" value="$PARAM[mainlabel]" />
+							<param name="sublabel" value="$PARAM[sublabel]" />
+							<param name="thumblabel" value="$PARAM[thumblabel]" />
+							<param name="ar" value="$PARAM[ar]" />
+							<param name="focused" value="false" />
+							<param name="id" value="51" />
+						</include>
+					</control>
+				</itemlayout>
+				<itemlayout condition="String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres)" width="470" height="347"><control type="group"><left>70</left><top>122</top><control type="image"><width>442</width><height>252</height><texture colordiffuse="AC263547">common/white.jpg</texture></control><control type="image"><left>4</left><top>4</top><width>434</width><height>244</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Art(thumb)]</texture></control><control type="label"><top>257</top><width>442</width><height>47</height><font>Reg27</font><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control></control></itemlayout><focusedlayout width="257" height="445" condition="!String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres)">
+					<include content="SetPropertyOnFocus">
+						<param name="id" value="51" />
+					</include>
+					<control type="group">
+						<left>70.5</left>
+						<top>122</top>
+						<include content="PosterLayout">
+							<param name="mainlabel" value="$PARAM[mainlabel]" />
+							<param name="sublabel" value="$PARAM[sublabel]" />
+							<param name="thumblabel" value="$PARAM[thumblabel]" />
+							<param name="ar" value="$PARAM[ar]" />
+							<param name="focused" value="true" />
+							<param name="id" value="51" />
+							<param name="visible_forced" value="true" />
+						</include>
+					</control>
+				</focusedlayout>
+				<focusedlayout condition="String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres)" width="470" height="347"><control type="group"><left>70</left><top>122</top><control type="image"><left>-4</left><top>-4</top><width>450</width><height>260</height><texture colordiffuse="FF61C953">common/white.jpg</texture></control><control type="image"><width>442</width><height>252</height><texture colordiffuse="FF18282F">common/white.jpg</texture></control><control type="image"><left>4</left><top>4</top><width>434</width><height>244</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Art(thumb)]</texture></control><control type="label"><top>257</top><width>442</width><height>47</height><font>Med30</font><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><textcolor>FFCBF5C4</textcolor></control></control></focusedlayout><content>$PARAM[content]</content>
+			</control>
+		</control>
+	</include>
+</includes>

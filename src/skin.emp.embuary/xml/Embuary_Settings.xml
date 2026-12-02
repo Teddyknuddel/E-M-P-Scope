@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='utf-8'?>
+<includes>
+	<include name="SettingsEmbuary">
+		<content>
+			<item>
+				<label>$LOCALIZE[128]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,101,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f35c.png</property></item>
+			<item>
+				<label>$LOCALIZE[31331]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,105,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f835.png</property></item>
+			<item>
+				<label>$LOCALIZE[31125]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,102,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f72b.png</property></item>
+			<item>
+				<label>$LOCALIZE[480]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,103,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f266.png</property></item>
+			<item>
+				<label>$LOCALIZE[31330]</label>
+				<label2>魯</label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,104,return)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[31224]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,106,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f425.png</property></item>
+			<item>
+				<label>$LOCALIZE[31276]</label>
+				<label2></label2>
+				<onclick>ActivateWindowAndFocus(skinsettings,107,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f03b.png</property></item>
+			<item>
+				<label>E.M.P Änderungsprotokoll</label>
+				<label2>ﭔ</label2>
+				<onclick>RunScript(script.embuary.scope.helper,action=txtfile,path=special://skin/changelog.txt,header=E.M.P Änderungsprotokoll)</onclick>
+			</item>
+		</content>
+	</include>
+	<include name="SettingsSys">
+		<content>
+			<item>
+				<label>$LOCALIZE[14209]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(SystemSettings)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f493.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(service.coreelec.settings)]</label>
+				<label2></label2>
+				<onclick>RunAddon(service.coreelec.settings)</onclick>
+				<visible>System.HasAddon(service.coreelec.settings)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f43f.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(service.libreelec.settings)]</label>
+				<label2></label2>
+				<onclick>RunAddon(service.libreelec.settings)</onclick>
+				<visible>System.HasAddon(service.libreelec.settings)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f43f.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(service.osmc.settings)]</label>
+				<label2></label2>
+				<onclick>RunAddon(service.osmc.settings)</onclick>
+				<visible>System.HasAddon(service.osmc.settings)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f43f.png</property></item>
+			<item>
+				<label>$LOCALIZE[14208]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(ServiceSettings)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f86f.png</property></item>
+			<item>
+				<label>$LOCALIZE[14201]</label>
+				<label2>寧</label2>
+				<onclick>ActivateWindow(PlayerSettings)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[14212]</label>
+				<label2>ﳝ</label2>
+				<onclick>ActivateWindow(MediaSettings)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[31923]</label>
+				<label2>ﳝ</label2>
+				<onclick>ActivateWindow(MediaSourceBrowser)</onclick>
+				<visible>System.HasAddon(mediaimporter.emby) | System.HasAddon(mediaimporter.plex)</visible>
+			</item>
+			<item>
+				<label>$LOCALIZE[14205]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(PVRSettings)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f7f3.png</property></item>
+			<item>
+				<label>$LOCALIZE[138]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(systeminfo)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f61a.png</property></item>
+			<item>
+				<label>$LOCALIZE[31108]</label>
+				<label2>בֿ</label2>
+				<onclick>ActivateWindow(eventlog)</onclick>
+			</item>
+		</content>
+	</include>
+	<include name="SettingsKodi">
+		<content>
+			<item>
+				<label>$LOCALIZE[14207]</label>
+				<label2>暴</label2>
+				<onclick>ActivateWindow(InterfaceSettings)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[14210]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(Profiles)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f004.png</property></item>
+			<item>
+				<label>$LOCALIZE[10003]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(filemanager)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f214.png</property></item>
+			<item>
+				<label>$LOCALIZE[653]</label>
+				<label2>ﳛ</label2>
+				<onclick>UpdateLibrary(video)</onclick>
+				<onclick>UpdateLibrary(music)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[31299]</label>
+				<label2></label2>
+				<onclick condition="System.HasAddon(script.kodi.windows.update)">RunScript(script.kodi.windows.update)</onclick>
+				<onclick condition="System.HasAddon(script.kodi.android.update)">RunScript(script.kodi.android.update)</onclick>
+				<onclick condition="System.Platform.Windows + !System.HasAddon(script.kodi.windows.update)">InstallAddon(script.kodi.windows.update)</onclick>
+				<onclick condition="System.Platform.Android + !System.HasAddon(script.kodi.android.update)">InstallAddon(script.kodi.android.update)</onclick>
+				<visible>System.Platform.Android | System.Platform.Windows</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f314.png</property></item>
+			<item>
+				<label>$LOCALIZE[31337]</label>
+				<label2></label2>
+				<onclick condition="!System.HasAddon(script.kodi.loguploader)">InstallAddon(script.kodi.loguploader)</onclick>
+				<onclick>RunScript(script.kodi.loguploader)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f552.png</property></item>
+			<item>
+				<label>$LOCALIZE[31190]</label>
+				<label2></label2>
+				<onclick>RunScript(script.embuary.scope.skinbackup)</onclick>
+				<visible>System.HasAddon(script.embuary.scope.skinbackup)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f1da.png</property></item>
+		</content>
+	</include>
+	<include name="SettingsAddons">
+		<content>
+			<item>
+				<label>$LOCALIZE[10040]</label>
+				<label2>不</label2>
+				<onclick>ActivateWindow(addonbrowser,return)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[8]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(ServiceSettings,weather)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f595.png</property></item>
+			<item>
+				<label>$LOCALIZE[31338]</label>
+				<label2>ﵶ</label2>
+				<onclick>ActivateWindow(addonbrowser,addons://running,return)</onclick>
+			</item>
+			<item>
+				<label>$LOCALIZE[39024]</label>
+				<label2></label2>
+				<onclick>ActivateWindow(addonbrowser,addons://dependencies,return)</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f03b.png</property></item>
+			<item>
+				<label>$LOCALIZE[31129]</label>
+				<label2></label2>
+				<onclick>Notification($LOCALIZE[24001],$LOCALIZE[31162])</onclick>
+				<onclick>UpdateAddonRepos</onclick>
+				<onclick>UpdateLocalAddons</onclick>
+			<property name="EmpScopeSettingsIcon">settings-icons/f450.png</property></item>
+		</content>
+	</include>
+	<include name="SettingAddons">
+		<content>
+			<item>
+				<label>$INFO[System.AddonTitle(plugin.video.emby)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(plugin.video.emby)</onclick>
+				<visible>System.HasAddon(plugin.video.emby)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f6b3.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(plugin.video.jellyfin)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(plugin.video.jellyfin)</onclick>
+				<visible>System.HasAddon(plugin.video.jellyfin)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f6b3.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(plugin.video.embycon)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(plugin.video.embycon)</onclick>
+				<visible>System.HasAddon(plugin.video.embycon)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f6b3.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(script.viewmaster)]</label>
+				<label2></label2>
+				<onclick>RunScript(script.viewmaster)</onclick>
+				<visible>System.HasAddon(script.viewmaster)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f56c.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(plugin.video.plexbmc)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(plugin.video.plexbmc)</onclick>
+				<visible>System.HasAddon(plugin.video.plexbmc)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f6b9.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(plugin.video.plexkodiconnect)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(plugin.video.plexkodiconnect)</onclick>
+				<visible>System.HasAddon(plugin.video.plexkodiconnect)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f6b9.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(script.embuary.scope.info)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(script.embuary.scope.info)</onclick>
+				<visible>System.HasAddon(script.embuary.scope.info)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f64e.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(service.upnext)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(service.upnext)</onclick>
+				<visible>System.AddonIsEnabled(service.upnext)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f411.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(script.artistslideshow)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(script.artistslideshow)</onclick>
+				<visible>System.AddonIsEnabled(script.artistslideshow)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f802.png</property></item>
+			<item>
+				<label>$INFO[System.AddonTitle(script.embuary.scope.helper)]</label>
+				<label2></label2>
+				<onclick>Addon.OpenSettings(script.embuary.scope.helper)</onclick>
+				<visible>System.HasAddon(script.embuary.scope.helper)</visible>
+			<property name="EmpScopeSettingsIcon">settings-icons/f494.png</property></item>
+		</content>
+	</include>
+</includes>

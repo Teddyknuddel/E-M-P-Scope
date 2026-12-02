@@ -1,0 +1,8 @@
+Private Version 99.0.13, 2026-11-01
+Basis: private 99.0.12 (Teddyknuddel 2.0.16 plus zwei EmbyCon-ID-Absicherungen).
+Korrektur: kein automatisches ReloadSkin mehr beim Skin-Wechsel.
+Das bisherige Ein-Sekunden-Neuladen konnte den Kodi-Bestaetigungsdialog unterbrechen.
+Bibliotheksauswahl, Tag-Synchronisierung und Widget-Aktualisierung bleiben erhalten.
+Bei fehlenden Widgets nach einem Skin-Wechsel Kodi einmal regulaer neu starten.
+Die hohe Versionsnummer haelt den privaten Updatezweig bei.
+Noch kein Live-Test auf der Ugoos. Original-Credits und GPL-2.0-only gelten weiter.

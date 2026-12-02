@@ -1,0 +1,2496 @@
+# XBMC Media Center language file
+# Addon Name: E.M.P. Scope
+# Addon id: skin.emp.embuary
+# Addon Provider: sualfred
+# Translators:
+msgid ""
+msgstr ""
+"Project-Id-Version: skin.ftv pvr mod\n"
+"Report-Msgid-Bugs-To: http://trac.xbmc.org/\n"
+"POT-Creation-Date: 2026-07-16 00:00+0200\n"
+"PO-Revision-Date: 2016-02-26 13:31+0000\n"
+"Last-Translator: sualfred <su4lfred@gmail.com>\n"
+"Language-Team: Danish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: da_DK\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 1.8.7\n"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31000"
+msgid "Home"
+msgstr "Hjem"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31001"
+msgid "Misc."
+msgstr "Diverse"
+
+#: /xml/MyVideoNav.xml
+msgctxt "#31002"
+msgid "More like this"
+msgstr "Mere som dette"
+
+#: /xml/DialogKeyboard.xml
+msgctxt "#31003"
+msgid "Suggestions"
+msgstr "Forslag"
+
+#: /xml/Embuary_Wide_View_50.xml
+msgctxt "#31004"
+msgid "Wide"
+msgstr "Bred"
+
+#: /xml/Embuary_Square_View_52.xml
+msgctxt "#31005"
+msgid "Square"
+msgstr "Firkantet"
+
+#: /xml/Embuary_Season_View_54.xml
+msgctxt "#31006"
+msgid "Season"
+msgstr "Sæson"
+
+#: /xml/Embuary_Episode_View_55.xml
+msgctxt "#31007"
+msgid "Episode"
+msgstr "Episode"
+
+#: /xml/MyVideoNav.xml
+msgctxt "#31008"
+msgid "Filter-String"
+msgstr "Filtertekst"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31009"
+msgid "Watch again"
+msgstr "Se igen"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31010"
+msgid "Watch now"
+msgstr "Se nu"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31011"
+msgid "Browse TV show"
+msgstr "Gennemse tv-serie"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31012"
+msgid "Next up"
+msgstr "Næste"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31013"
+msgid "Browse season"
+msgstr "Gennemse sæson"
+
+#: /xml/Embuary_Season_View_54.xml
+msgctxt "#31014"
+msgid "Info dialog"
+msgstr "Infodialog"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31015"
+msgid "Holiday themes"
+msgstr "Højtidsmotiver"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31016"
+msgid "Enable widget bounce animation on focus"
+msgstr "Aktivér widgetens hoppeanimation ved fokus"
+
+#: /xml/Custom_1121_TVShowHub.xml
+msgctxt "#31017"
+msgid "Recommended"
+msgstr "Anbefalet"
+
+#: /xml/Custom_1121_TVShowHub.xml
+msgctxt "#31018"
+msgid "Because you watched"
+msgstr "Fordi du så"
+
+#: /xml/MyPVRChannels.xml
+msgctxt "#31019"
+msgid "Show hidden"
+msgstr "Vis skjulte"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31020"
+msgid "Tune in"
+msgstr "Stil ind"
+
+#: /xml/DialogPVRInfo.xml
+msgctxt "#31021"
+msgid "Similar titles"
+msgstr "Lignende titler"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31022"
+msgid "Encrypted channel"
+msgstr "Krypteret kanal"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31023"
+msgid "Recording active"
+msgstr "Optagelse aktiv"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31024"
+msgid "Timer active"
+msgstr "Timer aktiv"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31025"
+msgid "Repeating timer"
+msgstr "Gentagende timer"
+
+#: /xml/Custom_1122_MusicHub.xml
+msgctxt "#31026"
+msgid "All music"
+msgstr "Al musik"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31027"
+msgid "Custom shortcuts"
+msgstr "Brugerdefinerede genveje"
+
+#: /xml/Custom_1120_MovieHub.xml
+msgctxt "#31028"
+msgid "Menu configuration"
+msgstr "Menukonfiguration"
+
+#: /xml/Custom_1122_MusicHub.xml
+msgctxt "#31029"
+msgid "Music library"
+msgstr "Musikbibliotek"
+
+#: /xml/Custom_1124_PVRHub.xml
+msgctxt "#31030"
+msgid "Last tuned channels"
+msgstr "Senest valgte kanaler"
+
+#: /xml/MyPVRRecordings.xml
+msgctxt "#31031"
+msgid "Folder structure"
+msgstr "Mappestruktur"
+
+#: /xml/MyPVRRecordings.xml
+msgctxt "#31032"
+msgid "Show deleted"
+msgstr "Vis slettede"
+
+#: /xml/DialogAddonInfo.xml
+msgctxt "#31033"
+msgid "Creator"
+msgstr "Ophavsmand"
+
+#: /xml/DialogAddonInfo.xml
+msgctxt "#31034"
+msgid "Full description"
+msgstr "Fuld beskrivelse"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31035"
+msgid "Add-on broken"
+msgstr "Tilføjelse defekt"
+
+#: /xml/SettingsCategory.xml
+msgctxt "#31036"
+msgid "Settings mode"
+msgstr "Indstillingsniveau"
+
+#: /xml/VideoOSD.xml
+msgctxt "#31037"
+msgid "Ends at"
+msgstr "Slutter kl."
+
+#: /xml/VideoOSD.xml
+msgctxt "#31038"
+msgid "Timeshift"
+msgstr "Tidsforskydning"
+
+#: /xml/VideoOSD.xml
+msgctxt "#31039"
+msgid "Audio settings"
+msgstr "Lydindstillinger"
+
+#: /xml/VideoOSD.xml
+msgctxt "#31040"
+msgid "Subtitle settings"
+msgstr "Undertekstindstillinger"
+
+#: /xml/VideoOSD.xml
+msgctxt "#31041"
+msgid "Stats for nerds"
+msgstr "Avanceret statistik"
+
+#: /xml/Custom_1124_PVRHub.xml
+msgctxt "#31042"
+msgid "Live TV"
+msgstr "Direkte tv"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31043"
+msgid "Muted"
+msgstr "Lydløs"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31044"
+msgid "Parent folder"
+msgstr "Overordnet mappe"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31045"
+msgid "Memory usage"
+msgstr "Hukommelsesforbrug"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31046"
+msgid "Video decoder"
+msgstr "Videodekoder"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31047"
+msgid "Pixel format"
+msgstr "Pixelformat"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31048"
+msgid "Deinterlacing method"
+msgstr "Metode til deinterlacing"
+
+#: /xml/DialogPlayerProcessInfo.xml
+msgctxt "#31049"
+msgid "Frames per second"
+msgstr "Billeder pr. sekund"
+
+#: /xml/script-globalsearch-main.xml
+msgctxt "#31050"
+msgid "Movies containing the actor"
+msgstr "Film med skuespilleren"
+
+#: /xml/script-globalsearch-main.xml
+msgctxt "#31051"
+msgid "Movies containing the director"
+msgstr "Film af instruktøren"
+
+#: /xml/script-globalsearch-main.xml
+msgctxt "#31052"
+msgid "New search"
+msgstr "Ny søgning"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31053"
+msgid "Once"
+msgstr "Én gang"
+
+#: /xml/MusicOSD.xml
+msgctxt "#31054"
+msgid "Visualisation presets"
+msgstr "Visualiseringsforudindstillinger"
+
+#: /xml/MusicOSD.xml
+msgctxt "#31055"
+msgid "Visualisation settings"
+msgstr "Visualiseringsindstillinger"
+
+#: /xml/MusicOSD.xml
+msgctxt "#31056"
+msgid "Randomise fanart"
+msgstr "Tilfældig fanart"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31057"
+msgid "Number of favourites"
+msgstr "Antal favoritter"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31058"
+msgid "E.M.P. Scope settings"
+msgstr "E.M.P. Scope-indstillinger"
+
+#: /xml/DialogPVRChannelManager.xml
+msgctxt "#31059"
+msgid "Toggle TV / radio"
+msgstr "Skift mellem tv/radio"
+
+#: /xml/SmartPlaylistEditor.xml
+msgctxt "#31060"
+msgid "Rules"
+msgstr "Regler"
+
+#: /xml/SmartPlaylistEditor.xml
+msgctxt "#31061"
+msgid "Set the type and add rules to create a smart playlist. These playlists are dynamic and include all media items from your database which apply to your chosen rules."
+msgstr "Vælg typen, og tilføj regler for at oprette en smart afspilningsliste. Disse lister er dynamiske og indeholder alle medieelementer fra din database, som opfylder de valgte regler."
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31062"
+msgid "Favourite movies"
+msgstr "Favoritfilm"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31063"
+msgid "Kodi favourites"
+msgstr "Kodi-favoritter"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31064"
+msgid "Favourite TV shows"
+msgstr "Favorit-tv-serier"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31065"
+msgid "Favourite episodes"
+msgstr "Favoritepisoder"
+
+#: /xml/MyWeather.xml
+msgctxt "#31066"
+msgid "Location"
+msgstr "Placering"
+
+#: /xml/MyMusicPlaylistEditor.xml
+msgctxt "#31067"
+msgid "Load"
+msgstr "Indlæs"
+
+#: /xml/MyMusicPlaylistEditor.xml
+msgctxt "#31068"
+msgid "Number of tracks in current playlist"
+msgstr "Antal numre i den aktuelle afspilningsliste"
+
+#: /xml/Embuary_Season_View_54.xml
+msgctxt "#31069"
+msgid "Back"
+msgstr "Tilbage"
+
+#: /xml/DialogPVRChannelsOSD.xml
+msgctxt "#31070"
+msgid "Channel group"
+msgstr "Kanalgruppe"
+
+#: /xml/VideoOSD.xml
+msgctxt "#31071"
+msgid "Channel guide"
+msgstr "Kanalguide"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31072"
+msgid "Local search"
+msgstr "Lokal søgning"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31073"
+msgid "EmbyCon: Search for movies"
+msgstr "EmbyCon: Søg efter film"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31074"
+msgid "EmbyCon: Search for TV shows"
+msgstr "EmbyCon: Søg efter tv-serier"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31075"
+msgid "EmbyCon: Search for episodes"
+msgstr "EmbyCon: Søg efter episoder"
+
+#: /xml/Custom_1110_testwindow.xml
+msgctxt "#31076"
+msgid "Stop playback"
+msgstr "Stop afspilning"
+
+#: /xml/script-nextup-notification-PostPlayInfo.xml
+msgctxt "#31077"
+msgid "seconds"
+msgstr "sekunder"
+
+#: /xml/script-nextup-notification-PostPlayInfo.xml
+msgctxt "#31078"
+msgid "Playback starts in"
+msgstr "Afspilning starter om"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31079"
+msgid "Next episode"
+msgstr "Næste episode"
+
+#: /xml/Home.xml
+msgctxt "#31080"
+msgid "Continue watching"
+msgstr "Fortsæt med at se"
+
+#: /xml/Home.xml
+msgctxt "#31081"
+msgid "Recently updated TV shows"
+msgstr "Senest opdaterede tv-serier"
+
+#: /xml/Custom_1124_PVRHub.xml
+msgctxt "#31082"
+msgid "Last tuned radio channels"
+msgstr "Senest valgte radiokanaler"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31083"
+msgid "Widgets"
+msgstr "Widgets"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31084"
+msgid "Show custom shortcuts in Emby nodes"
+msgstr "Vis brugerdefinerede genveje i Emby-noder"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31085"
+msgid "Show EmbyCon source label"
+msgstr "Vis EmbyCon-kildemærkat"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31086"
+msgid "Default widgets"
+msgstr "Standardwidgets"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31087"
+msgid "Show fanarts in the background"
+msgstr "Vis fanart i baggrunden"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31088"
+msgid "Show video playback in the background"
+msgstr "Vis videoafspilning i baggrunden"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31089"
+msgid "minutes"
+msgstr "minutter"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31090"
+msgid "minute"
+msgstr "minut"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31091"
+msgid "Welcome to E.M.P. Scope"
+msgstr "Velkommen til E.M.P. Scope"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31092"
+msgid "This skin is designed to simulate the web gui experience of Emby. In order to get everything running as it should, it's recommended to set the following Kodi options:"
+msgstr "Dette skin er designet til at efterligne oplevelsen i Embys webgrænseflade. For at få alt til at fungere korrekt anbefales det at indstille følgende Kodi-indstillinger:"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31093"
+msgid "OK, do it for me"
+msgstr "OK, gør det for mig"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31094"
+msgid "No, I'll keep my config"
+msgstr "Nej, behold min konfiguration"
+
+#: /xml/Embuary_HeaderBar.xml
+msgctxt "#31095"
+msgid "Pause playback"
+msgstr "Sæt afspilning på pause"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31096"
+msgid "Resume playback"
+msgstr "Genoptag afspilning"
+
+#: /xml/Custom_1120_MovieHub.xml
+msgctxt "#31097"
+msgid "Movies in the Top 250"
+msgstr "Film i Top 250"
+
+#: /xml/Custom_1121_TVShowHub.xml
+msgctxt "#31098"
+msgid "TV shows in the Top 250"
+msgstr "Tv-serier i Top 250"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31099"
+msgid "Widget layout"
+msgstr "Widgetlayout"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31100"
+msgid "Position"
+msgstr "Placering"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31101"
+msgid "Layout"
+msgstr "Layout"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31102"
+msgid "Background settings"
+msgstr "Baggrundsindstillinger"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31103"
+msgid "Widget settings"
+msgstr "Widgetindstillinger"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31104"
+msgid "Use own static background image"
+msgstr "Brug eget statisk baggrundsbillede"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31105"
+msgid "Change background, header and other misc. settings of E.M.P. Scope."
+msgstr "Skift baggrund, sidehoved og andre diverse indstillinger i E.M.P. Scope."
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31106"
+msgid "Configure home & side panel menu items and general widget limitations."
+msgstr "Konfigurer elementer i startmenuen og sidepanelet samt generelle widgetbegrænsninger."
+
+#: /xml/Custom_1111_PositionItemSelector.xml
+msgctxt "#31107"
+msgid "Select content"
+msgstr "Vælg indhold"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31108"
+msgid "Event log"
+msgstr "Hændelseslog"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31109"
+msgid "Header bar"
+msgstr "Overskriftslinje"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31110"
+msgid "Show current temperature (if available)"
+msgstr "Vis aktuel temperatur (hvis tilgængelig)"
+
+#: /xml/Embuary_HeaderBar.xml
+msgctxt "#31111"
+msgid "Change location"
+msgstr "Skift placering"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31112"
+msgid "Kiosk mode"
+msgstr "Kiosktilstand"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31113"
+msgid "Show button to change the EmbyCon user"
+msgstr "Vis knap til at skifte EmbyCon-bruger"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31114"
+msgid "Show update library button"
+msgstr "Vis knap til opdatering af bibliotek"
+
+#: /xml/AddonBrowser.xml
+msgctxt "#31115"
+msgid "Switch to file mode"
+msgstr "Skift til filtilstand"
+
+#: /xml/AddonBrowser.xml
+msgctxt "#31116"
+msgid "Unlock shares"
+msgstr "Lås delinger op"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31117"
+msgid "Replace device name in the header bar"
+msgstr "Erstat enhedsnavnet i overskriftslinjen"
+
+#: /xml/Custom_1121_TVShowHub.xml
+msgctxt "#31118"
+msgid "EmbyCon sources"
+msgstr "EmbyCon-kilder"
+
+#: /xml/DialogPVRChannelsOSD.xml
+msgctxt "#31119"
+msgid "Previous group"
+msgstr "Forrige gruppe"
+
+#: /xml/DialogPVRChannelsOSD.xml
+msgctxt "#31120"
+msgid "Next group"
+msgstr "Næste gruppe"
+
+#: /xml/MusicVisualisation.xml
+msgctxt "#31121"
+msgid "Rewinding"
+msgstr "Spoler tilbage"
+
+#: /xml/MusicVisualisation.xml
+msgctxt "#31122"
+msgid "Forwarding"
+msgstr "Spoler frem"
+
+#: /xml/PlayerControls.xml
+msgctxt "#31123"
+msgid "Show playlist"
+msgstr "Vis afspilningsliste"
+
+#: /xml/Settings.xml
+msgctxt "#31124"
+msgid "LibreELEC"
+msgstr "LibreELEC"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31125"
+msgid "Custom widgets"
+msgstr "Brugerdefinerede widgets"
+
+#: /xml/MyPics.xml
+msgctxt "#31126"
+msgid "Randomise slideshow"
+msgstr "Tilfældig diasshowrækkefølge"
+
+#: /xml/Custom_1112_MainMenuReset.xml
+msgctxt "#31127"
+msgid "Restored default widgets"
+msgstr "Standardwidgets gendannet"
+
+#: /xml/AddonBrowser.xml
+msgctxt "#31128"
+msgid "Hide broken addons"
+msgstr "Skjul defekte tilføjelser"
+
+#: /xml/Custom_1123_AddonHub.xml
+msgctxt "#31129"
+msgid "Update local addons"
+msgstr "Opdater lokale tilføjelser"
+
+#: /xml/script-nextup-notification-StillWatchingInfo.xml
+msgctxt "#31130"
+msgid "Still watching?"
+msgstr "Ser du stadig med?"
+
+#: /xml/Custom_1118_ct.xml
+msgctxt "#31131"
+msgid "Attention"
+msgstr "Bemærk"
+
+#: /xml/Custom_1118_ct.xml
+msgctxt "#31132"
+msgid "It seems that you have one ore more blacklisted plugins installed. This skin has been designed for a legal usage of Kodi and I - and all the other skin contributers - do not want be associated with such tools. Please check the kodi.tv community if you need any assistance to remove them."
+msgstr "Det ser ud til, at du har installeret et eller flere sortlistede plug-ins. Dette skin er udviklet til lovlig brug af Kodi, og hverken jeg eller de øvrige bidragydere ønsker at blive forbundet med sådanne værktøjer. Besøg kodi.tv-fællesskabet, hvis du har brug for hjælp til at fjerne dem."
+
+#: /xml/AddonBrowser.xml
+msgctxt "#31133"
+msgid "Language filter"
+msgstr "Sprogfilter"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31134"
+msgid "Side panel"
+msgstr "Sidepanel"
+
+#: /xml/DialogAddonSettings.xml
+msgctxt "#31135"
+msgid "Restore defaults"
+msgstr "Gendan standarder"
+
+#: /xml/DialogAddonSettings.xml
+msgctxt "#31136"
+msgid "Setting changes are only applied after saving"
+msgstr "Ændringer træder først i kraft efter lagring"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31137"
+msgid "Awards"
+msgstr "Priser"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31138"
+msgid "Retail release"
+msgstr "Kommerciel udgivelse"
+
+#: /xml/DialogAddonSettings.xml
+msgctxt "#31139"
+msgid "Do you want to apply unsaved changes?"
+msgstr "Vil du anvende ændringer, der ikke er gemt?"
+
+#: /xml/DialogAddonSettings.xml
+msgctxt "#31140"
+msgid "Add-on settings not saved"
+msgstr "Indstillinger for tilføjelsen er ikke gemt"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31141"
+msgid "Rumored"
+msgstr "Rygte"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31142"
+msgid "Planned"
+msgstr "Planlagt"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31143"
+msgid "In production"
+msgstr "Under produktion"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31144"
+msgid "Post production"
+msgstr "Efterproduktion"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31145"
+msgid "Released"
+msgstr "Udgivet"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31146"
+msgid "Canceled"
+msgstr "Annulleret"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31147"
+msgid "Returning series"
+msgstr "Fortsættende serie"
+
+#: /xml/DialogSubtitles.xml
+msgctxt "#31148"
+msgid "Available sutbtitles"
+msgstr "Tilgængelige undertekster"
+
+#: /xml/DialogSubtitles.xml
+msgctxt "#31149"
+msgid "Installed subtitle services"
+msgstr "Installerede underteksttjenester"
+
+#: /xml/DialogSubtitles.xml
+msgctxt "#31150"
+msgid "Local subtitles are available for this video."
+msgstr "Der findes lokale undertekster til denne video."
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31151"
+msgid "Nr."
+msgstr "Nr."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31152"
+msgid "Hub shortcuts"
+msgstr "Hubgenveje"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31153"
+msgid "Hide widgets and use fullscreen panel layout for the main menu"
+msgstr "Skjul widgets, og brug et panel i fuld skærm til hovedmenuen"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31154"
+msgid "Next aired"
+msgstr "Næste udsendelse"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31155"
+msgid "Show library item edit buttons in info dialogs"
+msgstr "Vis redigeringsknapper til bibliotekselementer i infodialoger"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31156"
+msgid "No further program information available"
+msgstr "Ingen yderligere programoplysninger tilgængelige"
+
+#: /xml/Custom_1115_Search.xml
+msgctxt "#31157"
+msgid "Persons named"
+msgstr "Personer med navnet"
+
+#: /shortcuts/mainmenu.DATA.xml
+msgctxt "#31158"
+msgid "Custom item"
+msgstr "Brugerdefineret element"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31159"
+msgid "No label"
+msgstr "Ingen mærkat"
+
+#: /shortcuts/moviehub.DATA.xml
+msgctxt "#31160"
+msgid "Movies - EmbyCon"
+msgstr "Film - EmbyCon"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31161"
+msgid "Free receivable channel"
+msgstr "Frit modtagelig kanal"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31162"
+msgid "Searching for updates"
+msgstr "Søger efter opdateringer"
+
+#: /xml/DialogPVRGroupManager.xml
+msgctxt "#31163"
+msgid "Unmapped channels"
+msgstr "Ikke-tilknyttede kanaler"
+
+#: /xml/DialogPVRGroupManager.xml
+msgctxt "#31164"
+msgid "Mapped channels"
+msgstr "Tilknyttede kanaler"
+
+#: /xml/DialogPVRGroupManager.xml
+msgctxt "#31165"
+msgid "Delete group"
+msgstr "Slet gruppe"
+
+#: /xml/DialogPVRGroupManager.xml
+msgctxt "#31166"
+msgid "Add group"
+msgstr "Tilføj gruppe"
+
+#: /xml/DialogPVRGroupManager.xml
+msgctxt "#31167"
+msgid "Rename group"
+msgstr "Omdøb gruppe"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31168"
+msgid "Show music videos button"
+msgstr "Vis knap til musikvideoer"
+
+#: /xml/Custom_1120_MovieHub.xml
+msgctxt "#31169"
+msgid "Collections"
+msgstr "Samlinger"
+
+#: /xml/script-embuary-person.xml
+msgctxt "#31170"
+msgid "Place of birth"
+msgstr "Fødested"
+
+#: /xml/script-embuary-person.xml
+msgctxt "#31171"
+msgid "Age"
+msgstr "Alder"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31172"
+msgid "TV show hub"
+msgstr "Tv-seriehub"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31173"
+msgid "Movie hub"
+msgstr "Filmhub"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31174"
+msgid "Music hub"
+msgstr "Musikhub"
+
+#: /xml/Custom_1145_PlaylistSelect.xml
+msgctxt "#31175"
+msgid "Video playlist"
+msgstr "Videoafspilningsliste"
+
+#: /xml/Custom_1145_PlaylistSelect.xml
+msgctxt "#31176"
+msgid "Music playlist"
+msgstr "Musikafspilningsliste"
+
+#: /xml/MusicOSD.xml
+msgctxt "#31177"
+msgid "Disc art"
+msgstr "Diskgrafik"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31178"
+msgid "Custom menu entries"
+msgstr "Brugerdefinerede menupunkter"
+
+#: /xml/Embuary_HeaderBar.xml
+msgctxt "#31179"
+msgid "All TV shows"
+msgstr "Alle tv-serier"
+
+#: /xml/Embuary_HeaderBar.xml
+msgctxt "#31180"
+msgid "All movies"
+msgstr "Alle film"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31181"
+msgid "Emby node"
+msgstr "Emby-node"
+
+#: /xml/Embuary_TagHubIncludes.xml
+msgctxt "#31182"
+msgid "Recommended TV shows"
+msgstr "Anbefalede tv-serier"
+
+#: /xml/Custom_1130_Emby0Hub.xml
+msgctxt "#31183"
+msgid "Recommended movies"
+msgstr "Anbefalede film"
+
+#: /xml/Custom_1130_Emby0Hub.xml
+msgctxt "#31184"
+msgid "Random movies"
+msgstr "Tilfældige film"
+
+#: /xml/Embuary_TagHubIncludes.xml
+msgctxt "#31185"
+msgid "Random TV shows"
+msgstr "Tilfældige tv-serier"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31186"
+msgid "Emby stream"
+msgstr "Emby-stream"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31187"
+msgid "Home videos & photos"
+msgstr "Hjemmevideoer og fotos"
+
+#: /xml/script-embuary-person.xml
+msgctxt "#31188"
+msgid "Filmography"
+msgstr "Filmografi"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31189"
+msgid "collection"
+msgstr "samling"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31190"
+msgid "Settings backup"
+msgstr "Sikkerhedskopi af indstillinger"
+
+#: /xml/LoginScreen.xml
+msgctxt "#31191"
+msgid "Power options"
+msgstr "Strømindstillinger"
+
+#: /xml/Embuary_Set_View_56.xml
+msgctxt "#31192"
+msgid "Included movies"
+msgstr "Inkluderede film"
+
+#: /xml/Custom_1123_AddonHub.xml
+msgctxt "#31193"
+msgid "Installed add-ons"
+msgstr "Installerede tilføjelser"
+
+#: /xml/Custom_1123_AddonHub.xml
+msgctxt "#31194"
+msgid "Search add-ons"
+msgstr "Søg efter tilføjelser"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31195"
+msgid "Use own background image path"
+msgstr "Brug egen sti til baggrundsbillede"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31196"
+msgid "Ended"
+msgstr "Afsluttet"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31197"
+msgid "Continuing"
+msgstr "Fortsætter"
+
+#: /xml/MyVideoNav.xml
+msgctxt "#31198"
+msgid "Hide labels"
+msgstr "Skjul mærkater"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31199"
+msgid "Slide"
+msgstr "Dias"
+
+#: /extras/skinsettings.xml
+msgctxt "#31200"
+msgid "Custom"
+msgstr "Brugerdefineret"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31201"
+msgid "Select position"
+msgstr "Vælg placering"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31202"
+msgid "Menu positions"
+msgstr "Menupositioner"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31203"
+msgid "Default menu entries"
+msgstr "Standardmenupunkter"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31204"
+msgid "Reset menu to default"
+msgstr "Nulstil menu til standard"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31205"
+msgid "Change menu thumbnails"
+msgstr "Skift menuminiaturer"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31206"
+msgid "Thumbnail options"
+msgstr "Miniatureindstillinger"
+
+#: /xml/Custom_1112_MainMenuReset.xml
+msgctxt "#31207"
+msgid "Restored default main menu configuration"
+msgstr "Standardkonfigurationen for hovedmenuen er gendannet"
+
+#: /xml/Custom_1111_PositionItemSelector.xml
+msgctxt "#31208"
+msgid "EmbyCon node"
+msgstr "EmbyCon-node"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31209"
+msgid "Unwatched movies"
+msgstr "Ikke sete film"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31210"
+msgid "Unwatched TV shows"
+msgstr "Ikke sete tv-serier"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31211"
+msgid "Recently played songs"
+msgstr "Senest afspillede sange"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31212"
+msgid "Favourite artists"
+msgstr "Favoritkunstnere"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31213"
+msgid "Favourite albums"
+msgstr "Favoritalbum"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31214"
+msgid "Favourite songs"
+msgstr "Favoritsange"
+
+#: /xml/Embuary_EmbyConHubIncludes.xml
+msgctxt "#31215"
+msgid "Often played songs"
+msgstr "Ofte afspillede sange"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31216"
+msgid "Reset widget configuration to default"
+msgstr "Nulstil widgetkonfiguration til standard"
+
+#: /xml/Custom_1112_Reset.xml
+msgctxt "#31217"
+msgid "Build default skin configuartion"
+msgstr "Opret standardkonfiguration for skinnet"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31218"
+msgid "Edit current configuration"
+msgstr "Rediger den aktuelle konfiguration"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31219"
+msgid "Horizontal"
+msgstr "Vandret"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31220"
+msgid "Vertical"
+msgstr "Lodret"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31221"
+msgid "Use EPG thumbnails for PVR widgets (if available)"
+msgstr "Brug EPG-miniaturer til PVR-widgets (hvis tilgængelige)"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31222"
+msgid "Support at emby.media"
+msgstr "Support på emby.media"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31223"
+msgid "Configure shortcuts of the power menu."
+msgstr "Konfigurer genvejene i strømmenuen."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31224"
+msgid "Power menu"
+msgstr "Strømmenu"
+
+#: /xml/DialogButtonMenu.xml
+msgctxt "#31225"
+msgid "EmbyCon login"
+msgstr "EmbyCon-login"
+
+#: /xml/DialogButtonMenu.xml
+msgctxt "#31226"
+msgid "Change EmbyCon user"
+msgstr "Skift EmbyCon-bruger"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31227"
+msgid "Play album"
+msgstr "Afspil album"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31228"
+msgid "Search result provider"
+msgstr "Udbyder af søgeresultater"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31229"
+msgid "Create and manage your own widgets source. Please note that each widget has to be manually assigned to the chosen window."
+msgstr "Opret og administrer din egen widgetkilde. Bemærk, at hver widget skal tildeles manuelt til det valgte vindue."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31230"
+msgid "Hide thumbnails of unwatched episodes"
+msgstr "Skjul miniaturer for ikke sete episoder"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31231"
+msgid "Pause video playback while the player info screen is active"
+msgstr "Sæt videoafspilning på pause, mens spillerens informationsskærm er aktiv"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31232"
+msgid "Custom hub"
+msgstr "Brugerdefineret hub"
+
+#: /xml/Custom_1115_Search.xml
+msgctxt "#31233"
+msgid "Movies starring"
+msgstr "Film med"
+
+#: /xml/Custom_1115_Search.xml
+msgctxt "#31234"
+msgid "TV shows starring"
+msgstr "Tv-serier med"
+
+#: /xml/Custom_1115_Search.xml
+msgctxt "#31235"
+msgid "Directed by"
+msgstr "Instrueret af"
+
+#: /xml/Custom_1115_Search.xml
+msgctxt "#31236"
+msgid "Episodes starring"
+msgstr "Episoder med"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31237"
+msgid "Available items starring the chosen actor"
+msgstr "Tilgængelige elementer med den valgte skuespiller"
+
+#: /xml/script-embuary-person.xml
+msgctxt "#31238"
+msgid "Facts"
+msgstr "Fakta"
+
+#: /shortcuts/tvshowhub.DATA.xml
+msgctxt "#31239"
+msgid "TV shows - EmbyCon"
+msgstr "Tv-serier - EmbyCon"
+
+#: /shortcuts/musichub.DATA.xml
+msgctxt "#31240"
+msgid "Artists - EmbyCon"
+msgstr "Kunstnere - EmbyCon"
+
+#: /shortcuts/musichub.DATA.xml
+msgctxt "#31241"
+msgid "Albums - EmbyCon"
+msgstr "Album - EmbyCon"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31242"
+msgid "Repositories"
+msgstr "Arkiver"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31243"
+msgid "Install from zip"
+msgstr "Installer fra ZIP-fil"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31244"
+msgid "Edit menu configuration"
+msgstr "Rediger menukonfiguration"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31245"
+msgid "Edit widget configuration"
+msgstr "Rediger widgetkonfiguration"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31246"
+msgid "Hubs"
+msgstr "Hubs"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31247"
+msgid "Menus & widgets"
+msgstr "Menuer og widgets"
+
+#: /xml/Custom_1110_PositionSelector.xml
+msgctxt "#31248"
+msgid "Reset widgets to default"
+msgstr "Nulstil widgets til standard"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31249"
+msgid "Window configuration"
+msgstr "Vindueskonfiguration"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31250"
+msgid "Automatically switch to full screen when starting playback"
+msgstr "Skift automatisk til fuld skærm, når afspilning starter"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31251"
+msgid "Add-on hub"
+msgstr "Tilføjelseshub"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31252"
+msgid "PVR hub"
+msgstr "PVR-hub"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31253"
+msgid "hub"
+msgstr "hub"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31254"
+msgid "Hide main menu and only show widgets"
+msgstr "Skjul hovedmenuen, og vis kun widgets"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31255"
+msgid "Cinema mode"
+msgstr "Biograftilstand"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31256"
+msgid "On right now"
+msgstr "Vises lige nu"
+
+#: /shortcuts/overrides.xml
+msgctxt "#31257"
+msgid "Try to use an Emby styled artwork"
+msgstr "Forsøg at bruge grafik i Emby-stil"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31258"
+msgid "Special"
+msgstr "Specialepisode"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31259"
+msgid "More from season"
+msgstr "Mere fra sæsonen"
+
+#: /xml/LoginScreen.xml
+msgctxt "#31260"
+msgid "Please login"
+msgstr "Log ind"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31261"
+msgid "Main menu"
+msgstr "Hovedmenu"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31262"
+msgid "Audio books"
+msgstr "Lydbøger"
+
+#: /xml/script-skin_helper_service-ColorPicker.xml
+msgctxt "#31263"
+msgid "Color palette"
+msgstr "Farvepalet"
+
+#: /xml/script-skin_helper_service-ColorPicker.xml
+msgctxt "#31264"
+msgid "Opacity"
+msgstr "Gennemsigtighed"
+
+#: /xml/script-skin_helper_service-ColorPicker.xml
+msgctxt "#31265"
+msgid "Current color"
+msgstr "Aktuel farve"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31266"
+msgid "Custom colors"
+msgstr "Brugerdefinerede farver"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31267"
+msgid "Accent color"
+msgstr "Accentfarve"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31268"
+msgid "Player element color"
+msgstr "Farve på spillerelementer"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31269"
+msgid "Item fallback background color"
+msgstr "Reservebaggrundsfarve for elementer"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31270"
+msgid "Button focused color"
+msgstr "Farve på fokuseret knap"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31271"
+msgid "Background opacity"
+msgstr "Baggrundens gennemsigtighed"
+
+#: /xml/script-skin_helper_service-ColorPicker.xml
+msgctxt "#31272"
+msgid "Set for all"
+msgstr "Indstil for alle"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31273"
+msgid "Required add-ons and dependencies"
+msgstr "Krævede tilføjelser og afhængigheder"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31274"
+msgid "Supported optional add-ons"
+msgstr "Understøttede valgfrie tilføjelser"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31275"
+msgid "List of installed dependencies and supported add-ons. Missing items can be installed from here."
+msgstr "Liste over installerede afhængigheder og understøttede tilføjelser. Manglende elementer kan installeres herfra."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31276"
+msgid "Dependencies & add-ons"
+msgstr "Afhængigheder og tilføjelser"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31277"
+msgid "Hide video OSD while playback is paused"
+msgstr "Skjul video-OSD, mens afspilningen er sat på pause"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31278"
+msgid "Suggestions by genre"
+msgstr "Forslag efter genre"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31279"
+msgid "Library tag hubs"
+msgstr "Hubs baseret på biblioteksmærkater"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31280"
+msgid "Edit TV show widget configuration"
+msgstr "Rediger widgetkonfiguration for tv-serier"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31281"
+msgid "Edit movie widget configuration"
+msgstr "Rediger widgetkonfiguration for film"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31282"
+msgid "EmbyCon nodes"
+msgstr "EmbyCon-noder"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31283"
+msgid "Edit music widget configuration"
+msgstr "Rediger widgetkonfiguration for musik"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31284"
+msgid "No items found"
+msgstr "Ingen elementer fundet"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31285"
+msgid "No channels found"
+msgstr "Ingen kanaler fundet"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31286"
+msgid "Limit items of default widgets"
+msgstr "Begræns elementer i standardwidgets"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31287"
+msgid "More movies directed by"
+msgstr "Flere film instrueret af"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31288"
+msgid "Limit"
+msgstr "Grænse"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31289"
+msgid "not configured yet"
+msgstr "endnu ikke konfigureret"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31290"
+msgid "Config"
+msgstr "Konfiguration"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31291"
+msgid "Spooky suggestions"
+msgstr "Uhyggelige forslag"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31292"
+msgid "Holiday season suggestions"
+msgstr "Forslag til højtiden"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31293"
+msgid "Enable suggestion widgets"
+msgstr "Aktivér forslagwidgets"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31294"
+msgid "Enable startup sound"
+msgstr "Aktivér startlyd"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31295"
+msgid "Enable holiday themes"
+msgstr "Aktivér højtidsmotiver"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31296"
+msgid "Useful links for support, to report issues or if you want to help to translate the skin to your language."
+msgstr "Nyttige links til support, fejlrapportering eller hjælp med at oversætte skinnet til dit sprog."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31297"
+msgid "Support at kodi.tv"
+msgstr "Support på kodi.tv"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31298"
+msgid "Support & translations"
+msgstr "Support og oversættelser"
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31299"
+msgid "Update Kodi"
+msgstr "Opdater Kodi"
+
+#: /xml/Embuary_HomeIncludes.xml
+msgctxt "#31300"
+msgid "My media"
+msgstr "Mine medier"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31301"
+msgid "Latest movies"
+msgstr "Seneste film"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31302"
+msgid "Latest TV shows"
+msgstr "Seneste tv-serier"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31303"
+msgid "Latest albums"
+msgstr "Seneste album"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31304"
+msgid "Search TV guide"
+msgstr "Søg i tv-guiden"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31305"
+msgid "No color set"
+msgstr "Ingen farve valgt"
+
+#: /xml/script-skinshortcuts.xml
+msgctxt "#31306"
+msgid "Replace default thumbnail"
+msgstr "Erstat standardminiature"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31307"
+msgid "More specials"
+msgstr "Flere specialepisoder"
+
+#: /xml/script-skinshortcuts.xml
+msgctxt "#31308"
+msgid "Thumbnail aspect ratio"
+msgstr "Miniaturens billedformat"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31309"
+msgid "scale"
+msgstr "skaler"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31310"
+msgid "stretch"
+msgstr "stræk"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31311"
+msgid "keep"
+msgstr "behold"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31312"
+msgid "Disable 'Skin Helper Service' add-on packages"
+msgstr "Deaktivér tilføjelsespakker fra 'Skin Helper Service'"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31313"
+msgid "Enable 'Skin Helper Service' add-on packages"
+msgstr "Aktivér tilføjelsespakker fra 'Skin Helper Service'"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31314"
+msgid "To prevent speed penalties and issues it's recommended to disable the following add-ons:[CR][CR][COLOR blue]• script.module.metadatautils[CR]• script.skin.helper.service[CR]• script.skin.helper.widgets[CR]• script.skin.helper.backgrounds[/COLOR]"
+msgstr "For at undgå nedsat hastighed og problemer anbefales det at deaktivere følgende tilføjelser:[CR][CR][COLOR blue]• script.module.metadatautils[CR]• script.skin.helper.service[CR]• script.skin.helper.widgets[CR]• script.skin.helper.backgrounds[/COLOR]"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31315"
+msgid "Do you really want to enable them?"
+msgstr "Vil du virkelig aktivere dem?"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31316"
+msgid "Do you really want to disable them?"
+msgstr "Vil du virkelig deaktivere dem?"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31317"
+msgid "Enable channel labeling for EPG thumbnails"
+msgstr "Aktivér kanalmærkater til EPG-miniaturer"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31318"
+msgid "Premiere"
+msgstr "Premiere"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31319"
+msgid "Budget"
+msgstr "Budget"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31320"
+msgid "Revenue"
+msgstr "Indtægt"
+
+#: /xml/script-embuary-video.xml
+msgctxt "#31321"
+msgid "Crew"
+msgstr "Filmhold"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31322"
+msgid "More seasons"
+msgstr "Flere sæsoner"
+
+#: /xml/Embuary_BigList_View_59.xml
+msgctxt "#31323"
+msgid "Shuffle"
+msgstr "Bland"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31324"
+msgid "Intro folder"
+msgstr "Intromappe"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31325"
+msgid "Number of trailers"
+msgstr "Antal trailere"
+
+#: /xml/DialogContextMenu.xml
+msgctxt "#31326"
+msgid "Play with cinema mode"
+msgstr "Afspil med biograftilstand"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31327"
+msgid "Use cinema mode when starting playback via info dialog, play buttons or default widgets"
+msgstr "Brug biograftilstand ved afspilningsstart fra infodialogen, afspilningsknapperne eller standardwidgets"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31328"
+msgid "Enable and disable items of the shutdown menu."
+msgstr "Aktivér eller deaktivér elementer i nedlukningsmenuen."
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31329"
+msgid "Change the behaviour of playback and media actions."
+msgstr "Skift funktionaliteten for afspilning og mediehandlinger."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31330"
+msgid "Playback & media"
+msgstr "Afspilning og medier"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31331"
+msgid "Home and hubs"
+msgstr "Hjem og hubs"
+
+#: /xml/DialogKeyboard.xml
+msgctxt "#31332"
+msgid "The updated hub label will be shown on the next opening of the menu editor"
+msgstr "Den opdaterede hubmærkat vises, næste gang menueditoren åbnes"
+
+#: /xml/Embuary_MetaIncludes.xml
+msgctxt "#31333"
+msgid "Enabled auto updating"
+msgstr "Automatisk opdatering aktiveret"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31334"
+msgid "More available items with"
+msgstr "Flere tilgængelige elementer med"
+
+#: /xml/PlayerControls.xml
+msgctxt "#31335"
+msgid "Eject disc"
+msgstr "Skub disk ud"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31336"
+msgid "Show EPG thumbnail in video OSD (if available)"
+msgstr "Vis EPG-miniature i video-OSD (hvis tilgængelig)"
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31337"
+msgid "Upload Kodi log"
+msgstr "Upload Kodi-log"
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31338"
+msgid "Running services"
+msgstr "Kørende tjenester"
+
+#: /xml/MusicOSD.xml
+msgctxt "#31339"
+msgid "Pan and zoom"
+msgstr "Panorering og zoom"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31340"
+msgid "Use available hubs as target"
+msgstr "Brug tilgængelige hubs som mål"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31341"
+msgid "EPG thumbnail aspect ratio"
+msgstr "EPG-miniaturens billedformat"
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31342"
+msgid "E.M.P. Scope changelog"
+msgstr "E.M.P. Scope-ændringslog"
+
+#: /xml/DialogAddonInfo.xml
+msgctxt "#31343"
+msgid "Add-on news"
+msgstr "Nyheder om tilføjelser"
+
+#: /xml/Embuary_Includes.xml
+msgctxt "#31344"
+msgid "Force default icon"
+msgstr "Gennemtving standardikon"
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31345"
+msgid "Skin dependencies"
+msgstr "Skin-afhængigheder"
+
+#: /xml/DialogPVRChannelsOSD.xml
+msgctxt "#31346"
+msgid "On now"
+msgstr "Vises nu"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31347"
+msgid "Use mini EPG for channels OSD"
+msgstr "Brug mini-EPG til kanal-OSD"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31348"
+msgid "very dark"
+msgstr "meget mørk"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31349"
+msgid "darker"
+msgstr "mørkere"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31350"
+msgid "dark"
+msgstr "mørk"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31351"
+msgid "bright"
+msgstr "lys"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31352"
+msgid "brighter"
+msgstr "lysere"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31353"
+msgid "very bright"
+msgstr "meget lys"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31354"
+msgid "Blur background images"
+msgstr "Slør baggrundsbilleder"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31355"
+msgid "This feature is very expensive and should not be enabled on slow devices like a Raspberry Pi. It will also require some storage space on your drive, because each fanart is going to be processed and stored separately as blurred image in the Kodi userdata folder."
+msgstr "Denne funktion kræver mange ressourcer og bør ikke aktiveres på langsomme enheder som en Raspberry Pi. Den kræver også lagerplads, fordi hvert fanartbillede behandles og gemmes separat som et sløret billede i Kodis userdata-mappe."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31356"
+msgid "Translate on transifex.com"
+msgstr "Oversæt på transifex.com"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31357"
+msgid "Live long and prosper"
+msgstr "Lev længe og med fremgang"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31358"
+msgid "Enable cinema mode for"
+msgstr "Aktivér biograftilstand for"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31359"
+msgid "Disable mouse and touch control"
+msgstr "Deaktivér mus- og berøringsstyring"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31360"
+msgid "Hide parent folder items"
+msgstr "Skjul elementer for overordnet mappe"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31361"
+msgid "Always select the first unwatched season/episode"
+msgstr "Vælg altid den første ikke sete sæson eller episode"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31362"
+msgid "Set the E.M.P. Scope UI navigation sounds"
+msgstr "Indstil navigationslyde til E.M.P. Scope-brugerfladen"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31363"
+msgid "Please keep in mind that these settings are global and will be valid for all installed skins. But don't panic, all settings can be reverted in the Kodi settings."
+msgstr "Husk, at disse indstillinger er globale og gælder for alle installerede skins. Men bare rolig: Alle indstillinger kan tilbageføres i Kodi-indstillingerne."
+
+#: /xml/DialogPVRInfo.xml
+msgctxt "#31364"
+msgid "Timer"
+msgstr "Timer"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31365"
+msgid "Stop"
+msgstr "Stop"
+
+#: /xml/Embuary_InfoDialog.xml
+msgctxt "#31366"
+msgid "More"
+msgstr "Mere"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31367"
+msgid "Show channel groups in the PVR hub"
+msgstr "Vis kanalgrupper i PVR-hubben"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31368"
+msgid "Blurring strength"
+msgstr "Sløringsstyrke"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31369"
+msgid "Intro"
+msgstr "Intro"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31370"
+msgid "Show Emby based Rotten Tomatoes ratings (uses user ratings)"
+msgstr "Vis Emby-baserede Rotten Tomatoes-bedømmelser (bruger brugerbedømmelser)"
+
+#: /xml/Embuary_MetaIncludes.xml
+msgctxt "#31371"
+msgid "Created by"
+msgstr "Oprettet af"
+
+#: /xml/script-embuary-person.xml
+msgctxt "#31372"
+msgid "Known for"
+msgstr "Kendt for"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31373"
+msgid "male"
+msgstr "mand"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31374"
+msgid "female"
+msgstr "kvinde"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31375"
+msgid "Configure menu and widget items of the hubs."
+msgstr "Konfigurer menu- og widgetelementer i hubs."
+
+#: /xml/Embuary_Settings.xml
+msgctxt "#31376"
+msgid "Home & side panel"
+msgstr "Hjem og sidepanel"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31377"
+msgid "Use main menu entries in the side panel"
+msgstr "Brug hovedmenupunkter i sidepanelet"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31378"
+msgid "Search themoviedb.org"
+msgstr "Søg på themoviedb.org"
+
+#: /xml/Embuary_Widgets.xml
+msgctxt "#31379"
+msgid "Search database"
+msgstr "Søg i databasen"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31380"
+msgid "items in database"
+msgstr "elementer i databasen"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31381"
+msgid "item in database"
+msgstr "element i databasen"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31382"
+msgid "Guest stars"
+msgstr "Gæstestjerner"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31383"
+msgid "Now playing in theaters"
+msgstr "Vises nu i biograferne"
+
+#: /xml/Embuary_WidgetTemplates.xml
+msgctxt "#31384"
+msgid "New movies coming soon"
+msgstr "Nye film kommer snart"
+
+#: /xml/Embuary_MetaIncludes.xml
+msgctxt "#31385"
+msgid "Added"
+msgstr "Tilføjet"
+
+#: /xml/Embuary_MetaIncludes.xml
+msgctxt "#31386"
+msgid "Updated"
+msgstr "Opdateret"
+
+#: /xml/Custom_1112_Reset.xml
+msgctxt "#31387"
+msgid "Movie genres"
+msgstr "Filmgenrer"
+
+#: /xml/Custom_1112_Reset.xml
+msgctxt "#31388"
+msgid "TV show genres"
+msgstr "Tv-seriegenrer"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31389"
+msgid "Mixed hub"
+msgstr "Blandet hub"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31390"
+msgid "Library tag"
+msgstr "Biblioteksmærkat"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31391"
+msgid "Setup"
+msgstr "Opsætning"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31392"
+msgid "Rerun skin setup"
+msgstr "Kør skinopsætning igen"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31393"
+msgid "Library tag based hubs"
+msgstr "Hubs baseret på biblioteksmærkater"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31394"
+msgid "not recommended"
+msgstr "anbefales ikke"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31395"
+msgid "Auto populate hubs based on library tags?"
+msgstr "Udfyld hubs automatisk ud fra biblioteksmærkater?"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31396"
+msgid "Turn off auto whitelisting"
+msgstr "Slå automatisk hvidlistning fra"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31397"
+msgid "Toggle enabled tags"
+msgstr "Skift aktiverede mærkater"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31398"
+msgid "A unique feature of E.M.P. Scope is the auto generation of hubs based on existing library tags in your database (e.g. 'kids content', 'HDR videos', 'documentaries')."
+msgstr "En unik funktion i E.M.P. Scope er automatisk oprettelse af hubs ud fra eksisterende biblioteksmærkater i din database (f.eks. 'børneindhold', 'HDR-videoer' og 'dokumentarer')."
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31399"
+msgid "Since every setup is different and some people only want to have hubs for a few available tags, you can disable the ones you don't want to have populated at any time. By default future and new tags will be whitelisted automatically."
+msgstr "Da hver opsætning er forskellig, og nogle kun ønsker hubs for få af de tilgængelige mærkater, kan du til enhver tid deaktivere dem, du ikke ønsker udfyldt. Som standard tilføjes fremtidige og nye mærkater automatisk til hvidlisten."
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31400"
+msgid "Found tags"
+msgstr "Fundne mærkater"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31401"
+msgid "Enabled tags"
+msgstr "Aktiverede mærkater"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31402"
+msgid "To get the best out-of-box experience the skin will automatically populate shipped widgets for database items like 'in progress episodes', 'recently added movies' or suggestions based on the items you have watched."
+msgstr "For at give den bedste oplevelse fra starten udfylder skinnet automatisk de medfølgende widgets med databaseelementer som 'igangværende episoder', 'senest tilføjede film' eller forslag baseret på det, du har set."
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31403"
+msgid "Important"
+msgstr "Vigtigt"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31404"
+msgid "For existing E.M.P. Scope installations, this step must be performed to get everything working due to a recent update. Configured custom widgets are not removed and only need to be reassigned."
+msgstr "På eksisterende E.M.P. Scope-installationer skal dette trin udføres, for at alt fungerer efter en nylig opdatering. Konfigurerede brugerdefinerede widgets fjernes ikke og skal kun tildeles igen."
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31405"
+msgid "Apply shipped widgets and default configuration?"
+msgstr "Anvend medfølgende widgets og standardkonfiguration?"
+
+#: /xml/Embuary_SkinSettings.xml
+msgctxt "#31406"
+msgid "Edit mixed library widget configuration"
+msgstr "Rediger widgetkonfiguration for blandet bibliotek"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31407"
+msgid "Movie watchlist"
+msgstr "Filmliste"
+
+#: /xml/DialogFavourites.xml
+msgctxt "#31408"
+msgid "TV show watchlist"
+msgstr "Tv-serieliste"
+
+#: /xml/Embuary_Set_View_56.xml
+msgctxt "#31409"
+msgid "Favourite"
+msgstr "Favorit"
+
+#: /xml/Embuary_MetaIncludes.xml
+msgctxt "#31410"
+msgid "Disabled auto updating"
+msgstr "Automatisk opdatering deaktiveret"
+
+#: /xml/Custom_1119_StartUp.xml
+msgctxt "#31411"
+msgid "OK, add found to whitelist"
+msgstr "OK, føj de fundne til hvidlisten"
+
+#: /xml/DialogButtonMenu.xml
+msgctxt "#31412"
+msgid "Restart Kodi"
+msgstr "Genstart Kodi"
+
+#: /xml/Embuary_Variables.xml
+msgctxt "#31413"
+msgid "Media importer"
+msgstr "Medieimportør"
+
+#: /xml/DialogMediaImportInfo.xml
+msgctxt "#31414"
+msgid "Sync options"
+msgstr "Synkroniseringsindstillinger"
+
+#: /xml/DialogMediaImportInfo.xml
+msgctxt "#31415"
+msgid "Provider"
+msgstr "Udbyder"
+
+#: /xml/DialogMediaImportInfo.xml
+msgctxt "#31416"
+msgid "Media type"
+msgstr "Medietype"
+
+msgctxt "#31500"
+msgid "Display mode"
+msgstr "Visningstilstand"
+
+msgctxt "#31501"
+msgid "Video mode"
+msgstr "Videotilstand"
+
+msgctxt "#31502"
+msgid "Color space"
+msgstr "Farverum"
+
+msgctxt "#31503"
+msgid "Mb/s"
+msgstr "Mb/s"
+
+msgctxt "#31504"
+msgid "Bit depth"
+msgstr "Bitdybde"
+
+msgctxt "#31505"
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgctxt "#31506"
+msgid "VS10 engine"
+msgstr "VS10-motor"
+
+msgctxt "#31507"
+msgid "More"
+msgstr "Mere"
+
+msgctxt "#31508"
+msgid "Video queue"
+msgstr "Videokø"
+
+msgctxt "#31509"
+msgid "Video queue data"
+msgstr "Data for videokø"
+
+msgctxt "#31510"
+msgid "Audio queue"
+msgstr "Lydkø"
+
+msgctxt "#31511"
+msgid "Audio queue data"
+msgstr "Data for lydkø"
+
+msgctxt "#31512"
+msgid "Kb/s"
+msgstr "Kb/s"
+
+msgctxt "#31513"
+msgid "Playback progress"
+msgstr "Afspilningsforløb"
+
+msgctxt "#31514"
+msgid "Processor"
+msgstr "Processor"
+
+msgctxt "#31515"
+msgid "Version"
+msgstr "Version"
+
+msgctxt "#31516"
+msgid "Profile"
+msgstr "Profil"
+
+msgctxt "#31517"
+msgid "Level"
+msgstr "Niveau"
+
+msgctxt "#31518"
+msgid "RPU"
+msgstr "RPU"
+
+msgctxt "#31519"
+msgid "Base Layer"
+msgstr "Basislag"
+
+msgctxt "#31520"
+msgid "Enhancement Layer"
+msgstr "Forbedringslag"
+
+msgctxt "#31521"
+msgid "Enhancement Layer Type"
+msgstr "Type af forbedringslag"
+
+msgctxt "#31522"
+msgid "Metadata"
+msgstr "Metadata"
+
+msgctxt "#31523"
+msgid "Pixel format"
+msgstr "Pixelformat"
+
+msgctxt "#31524"
+msgid "Aspect ratio"
+msgstr "Billedformat"
+
+msgctxt "#31525"
+msgid "HDR10 MDL"
+msgstr "HDR10 MDL"
+
+msgctxt "#31526"
+msgid "HDR10 MaxCLL/FALL"
+msgstr "HDR10 MaxCLL/FALL"
+
+msgctxt "#31527"
+msgid "Media source"
+msgstr "Mediekilde"
+
+msgctxt "#31528"
+msgid "Unknown"
+msgstr "Ukendt"
+
+msgctxt "#31529"
+msgid "On"
+msgstr "Til"
+
+msgctxt "#31530"
+msgid "Off"
+msgstr "Fra"
+
+msgctxt "#31531"
+msgid "Deinterlacing"
+msgstr "Deinterlacing"
+
+msgctxt "#31532"
+msgid "Player cache"
+msgstr "Afspillercache"
+
+msgctxt "#31533"
+msgid "N/A"
+msgstr "Ikke tilgængelig"
+
+msgctxt "#31534"
+msgid "Memory usage"
+msgstr "Hukommelsesforbrug"
+
+msgctxt "#31535"
+msgid "Bit depth"
+msgstr "Bitdybde"
+
+msgctxt "#31536"
+msgid "AML FPS"
+msgstr "AML FPS"
+
+msgctxt "#31537"
+msgid "DV Configuration"
+msgstr "DV-konfiguration"
+
+msgctxt "#31538"
+msgid "DV Levels Metadata"
+msgstr "Metadata for DV-niveauer"
+
+msgctxt "#31539"
+msgid "HDR Static Metadata"
+msgstr "Statiske HDR-metadata"
+
+msgctxt "#31540"
+msgid "cd/m²"
+msgstr "cd/m²"
+
+msgctxt "#31541"
+msgid "RPU MDL"
+msgstr "RPU MDL"
+
+msgctxt "#31542"
+msgid "RPU MaxCLL/FALL"
+msgstr "RPU MaxCLL/FALL"
+
+msgctxt "#31543"
+msgid "FLL MIN / MAX / Ø"
+msgstr "FLL MIN / MAX / Ø"
+
+msgctxt "#31544"
+msgid "PQ  MIN / MAX / Ø"
+msgstr "PQ MIN / MAX / Ø"
+
+msgctxt "#31545"
+msgid "12-bit"
+msgstr "12-bit"
+
+msgctxt "#31546"
+msgid "Codec"
+msgstr "Codec"
+
+msgctxt "#31547"
+msgid "Bitrate"
+msgstr "Bitrate"
+
+msgctxt "#31548"
+msgid "VS10 status"
+msgstr "VS10-status"
+
+msgctxt "#31551"
+msgid "Sample rate"
+msgstr "Samplingsfrekvens"
+
+msgctxt "#31552"
+msgid "Audio language"
+msgstr "Lydsprog"
+
+msgctxt "#31553"
+msgid "Subtitle language"
+msgstr "Undertekstsprog"
+
+msgctxt "#31554"
+msgid "Video"
+msgstr "Video"
+
+msgctxt "#31555"
+msgid "System"
+msgstr "System"
+
+msgctxt "#31556"
+msgid "Audio"
+msgstr "Lyd"
+
+msgctxt "#31557"
+msgid "Top left"
+msgstr "Øverst til venstre"
+
+msgctxt "#31558"
+msgid "Top center"
+msgstr "Øverst i midten"
+
+msgctxt "#31559"
+msgid "Top right"
+msgstr "Øverst til højre"
+
+msgctxt "#31560"
+msgid "Position of the codec logos in the OSD"
+msgstr "Placering af codec-logoer i OSD"
+
+msgctxt "#31561"
+msgid "Position of the codec logos in the PlayerProcessInfo"
+msgstr "Placering af codec-logoer i PlayerProcessInfo"
+
+msgctxt "#31562"
+msgid "Show codec logos when video starts"
+msgstr "Vis codec-logoer, når videoen starter"
+
+msgctxt "#31563"
+msgid "Codec logos"
+msgstr "Codec-logoer"
+
+msgctxt "#31564"
+msgid "Original"
+msgstr "Original"
+
+msgctxt "#31565"
+msgid "VS10 mode"
+msgstr "VS10-tilstand"
+
+msgctxt "#31566"
+msgid "Coloured title lines in PlayerProcessInfo"
+msgstr "Farvede titellinjer i PlayerProcessInfo"
+
+msgctxt "#31567"
+msgid "L5 Active Offsets"
+msgstr "Aktive L5-forskydninger"
+
+msgctxt "#31568"
+msgid "Version"
+msgstr "Version"
+
+msgctxt "#31569"
+msgid "Bit depth"
+msgstr "Bitdybde"
+
+msgctxt "#31570"
+msgid "EOTF & Gamut"
+msgstr "EOTF og farverum"
+
+msgctxt "#31571"
+msgid "Duration of the codec logos when video starts"
+msgstr "Varighed af codec-logoer, når videoen starter"
+
+msgctxt "#31572"
+msgid "Standard"
+msgstr "Standard"
+
+msgctxt "#31575"
+msgid "second"
+msgstr "sekund"
+
+msgctxt "#31576"
+msgid "seconds"
+msgstr "sekunder"
+
+msgctxt "#31900"
+msgid "Next Episode"
+msgstr "Næste episode"
+
+msgctxt "#31901"
+msgid "Previous Episode"
+msgstr "Forrige episode"
+
+msgctxt "#31902"
+msgid "Codec Logo Style"
+msgstr "Stil for codec-logoer"
+
+msgctxt "#31903"
+msgid "Codec Logo Size"
+msgstr "Størrelse på codec-logoer"
+
+msgctxt "#31904"
+msgid "Show Codec Logo Background"
+msgstr "Vis baggrund for codec-logoer"
+
+msgctxt "#31905"
+msgid "Codec Logo Flag-Style"
+msgstr "Flagstil for codec-logoer"
+
+msgctxt "#31906"
+msgid "Favourites View:"
+msgstr "Favoritvisning:"
+
+msgctxt "#31907"
+msgid "vertical"
+msgstr "lodret"
+
+msgctxt "#31908"
+msgid "horizontal"
+msgstr "vandret"
+
+msgctxt "#31909"
+msgid "Select Favourites Category"
+msgstr "Vælg favoritkategori"
+
+msgctxt "#31910"
+msgid "Play"
+msgstr "Afspil"
+
+msgctxt "#31911"
+msgid "Remove from Favourites"
+msgstr "Fjern fra favoritter"
+
+msgctxt "#31912"
+msgid "Cancel"
+msgstr "Annuller"
+
+msgctxt "#31913"
+msgid "Favourite removed"
+msgstr "Favorit fjernet"
+
+msgctxt "#31914"
+msgid "No favourites found"
+msgstr "Ingen favoritter fundet"
+
+msgctxt "#31915"
+msgid "No recognisable favourites found"
+msgstr "Ingen genkendelige favoritter fundet"
+
+msgctxt "#31916"
+msgid "Select action"
+msgstr "Vælg handling"
+
+msgctxt "#31917"
+msgid "standard"
+msgstr "standard"
+
+msgctxt "#31918"
+msgid "Show Logo Separator"
+msgstr "Vis logoadskiller"
+
+msgctxt "#31919"
+msgid "Collection"
+msgstr "Samling"
+
+msgctxt "#31920"
+msgid "Show Codec Info Overlay"
+msgstr "Vis overlay med codec-oplysninger"
+
+msgctxt "#31921"
+msgid "External search"
+msgstr "Ekstern søgning"
+
+msgctxt "#31922"
+msgid "Open add-on"
+msgstr "Åbn tilføjelse"
+
+msgctxt "#31923"
+msgid "Media importer settings"
+msgstr "Indstillinger for medieimportør"
+
+msgctxt "#31924"
+msgid "Search externally"
+msgstr "Søg eksternt"
