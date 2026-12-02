@@ -2406,7 +2406,7 @@
 			<property name="labelID">135</property>
 			<property name="defaultID">embuary_moviehub_genres</property>
 			<property name="isDefault">true</property>
-			<visible>[Library.HasContent(movies)] + String.IsEqual(Container(100).ListItem.Property(submenuVisibility),moviehub)</visible>
+			<visible>[Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))] + String.IsEqual(Container(100).ListItem.Property(submenuVisibility),moviehub)</visible>
 			<onclick>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</onclick>
 			<property name="path">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>
 			<property name="list">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>
@@ -3620,7 +3620,7 @@
 			<property name="labelID">135</property>
 			<property name="defaultID">embuary_moviehub_genres</property>
 			<property name="isDefault">true</property>
-			<visible>Library.HasContent(movies)</visible>
+			<visible>Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))</visible>
 			<onclick>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</onclick>
 			<property name="path">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>
 			<property name="list">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>
@@ -3758,7 +3758,7 @@
 			<property name="labelID">135</property>
 			<property name="defaultID">embuary_moviehub_genres</property>
 			<property name="isDefault">true</property>
-			<visible>[Library.HasContent(movies)] + String.IsEqual(Window(10000).Property(submenuVisibility),moviehub)</visible>
+			<visible>[Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))] + String.IsEqual(Window(10000).Property(submenuVisibility),moviehub)</visible>
 			<onclick>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</onclick>
 			<property name="path">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>
 			<property name="list">SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</property>

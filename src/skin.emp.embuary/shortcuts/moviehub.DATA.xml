@@ -34,7 +34,7 @@
 		<icon/>
 		<thumb/>
 		<action>movies_genre</action>
-		<visible>Library.HasContent(movies)</visible>
+		<visible>Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))</visible>
 	</shortcut>
 	<shortcut>
 		<defaultID>embuary_moviehub_recommended</defaultID>

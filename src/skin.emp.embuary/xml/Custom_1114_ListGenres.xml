@@ -14,7 +14,7 @@
 		<!-- Genres -->
 		<control type="group" id="70">
 			<include content="Genre_View">
-				<param name="content" value="$INFO[Window(home).Property(ListGenres)]"/>
+				<param name="content" value="$VAR[GenreListSource]"/>
 			</include>
 		</control>
 		<!-- scrollbar -->

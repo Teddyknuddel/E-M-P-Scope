@@ -1664,7 +1664,7 @@
       <label>$LOCALIZE[135]</label>
       <action>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</action>
       <action>ActivateWindow(1114)</action>
-      <visible>Library.HasContent(movies)</visible>
+      <visible>Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))</visible>
       <property name="isDefault">true</property>
       <property name="defaultID">embuary_moviehub_genres</property>
       <property name="group">moviehub</property>
@@ -2387,7 +2387,7 @@
       <shortcut name="embuary-embuary-moviehub-unwatched" label="$LOCALIZE[31209]" icon="DefaultShortcut.png" visible="Library.HasContent(movies)">
         <action>ActivateWindow(videos,special://skin/playlists/video/UnwatchedMovies.xsp,return)</action>
       </shortcut>
-      <shortcut name="embuary-embuary-moviehub-genres" label="$LOCALIZE[135]" icon="DefaultShortcut.png" visible="Library.HasContent(movies)">
+      <shortcut name="embuary-embuary-moviehub-genres" label="$LOCALIZE[135]" icon="DefaultShortcut.png" visible="Library.HasContent(movies) | !String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))">
         <action>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</action>
         <action>ActivateWindow(1114)</action>
       </shortcut>
