@@ -52,6 +52,9 @@
 
 	<expression name="BlurVignette">[Skin.HasSetting(BlurEnabled) + !String.IsEmpty(Window(home).Property(listitem_blurred)) + ![[Player.HasVideo | Player.HasGame] + !Skin.HasSetting(HideBackgroundPlayback)]]</expression>
 
+	<expression name="HomeFanart">Window.Is(home) + !Skin.HasSetting(HideBackground) + [[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !String.IsEmpty(Control.GetLabel(100000)) + ![Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))] + ![Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Control.GetLabel(100001))]</expression>
+	<expression name="CustomHomeFanart">[$EXP[HomeFanart] + !String.IsEmpty(Skin.String(HomeFanartOverlay))]</expression>
+
 	<expression name="IsDefaultSkin">[String.StartsWith(Skin.CurrentColourTheme,Classic)]</expression>
 
 	<expression name="IsHDR">[[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,video)] + [String.Contains(ListItem.Label,(HDR)) | String.Contains(ListItem.Filename,.HDR.) | String.Contains(ListItem.Filename,-HDR-) | String.Contains(ListItem.Filename,- HDR -) | String.Contains(ListItem.Filename,(HDR))]]</expression>

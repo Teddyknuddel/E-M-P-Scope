@@ -775,7 +775,7 @@
 		<value>$INFO[Window(home).Property(listitem_blurred)]</value>
 	</variable>
 	<variable name="BackgroundThemeTint">
-		<value condition="Window.Is(home) + !Skin.HasSetting(HideBackground) + [[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !String.IsEmpty(Control.GetLabel(100000)) + ![Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))] + ![Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Control.GetLabel(100001))]">e6ffffff</value>
+		<value condition="$EXP[HomeFanart]">e6ffffff</value>
 		<value>ffffffff</value>
 	</variable>
 	<variable name="BackgroundBlurRadius">

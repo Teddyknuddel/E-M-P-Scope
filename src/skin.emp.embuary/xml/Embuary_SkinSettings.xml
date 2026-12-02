@@ -559,6 +559,12 @@
 			<label2>[COLOR $VAR[AccentColor]]$VAR[BackgroundOpacity][/COLOR]</label2>
 			<enable>!Skin.HasSetting(HideBackground) | !Skin.HasSetting(HideBackgroundPlayback) | [Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))] | [Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Skin.String(RandomBackgroundImage))]</enable>
 		</control>
+		<control type="button" id="$PARAM[id]20">
+			<include>SettingsButton</include>
+			<onclick>RunScript(special://skin/scripts/script.fanart_opacity.py)</onclick>
+			<label>$LOCALIZE[31990]</label>
+			<enable>!Skin.HasSetting(HideBackground)</enable>
+		</control>
 		<control type="radiobutton" id="$PARAM[id]18">
 			<include>SettingsButton</include>
 			<onclick>Skin.ToggleSetting(BlurEnabled)</onclick>
