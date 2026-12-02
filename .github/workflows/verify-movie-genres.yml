@@ -1,0 +1,26 @@
+name: Film-Genre-Menü prüfen
+on:
+  push:
+    branches: [actions-build]
+    paths: ['.github/workflows/verify-movie-genres.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          skin = Path('src/skin.emp.embuary')
+          for name in ('shortcuts/moviehub.DATA.xml', 'shortcuts/menus.xml', 'xml/script-skinshortcuts-includes.xml', 'xml/Includes.xml', 'xml/Embuary_Variables.xml', 'xml/Custom_1114_ListGenres.xml', 'xml/Embuary_Genre_View.xml'):
+              ET.parse(skin / name)
+          print("Genre shortcut XML parsed successfully.")
+          PY
