@@ -1,0 +1,31 @@
+name: Kodi-Dateiquelle bereitstellen
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kodi-pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v6
+      - name: Veröffentlichte ZIP übernehmen und prüfen
+        run: |
+          mkdir -p _site
+          cp docs/index.html _site/index.html
+          curl --fail --location --retry 3 --output _site/repository.empscope-0.1.22.zip 'https://github.com/Teddyknuddel/E-M-P-Scope/releases/download/v0.1.22/repository.empscope-0.1.22.zip'
+          printf '%s  %s\n' '1591c98abcffdbfb567e2f37079e74dbf2ff55ea20ba5e444b3ee1b8259aca45' '_site/repository.empscope-0.1.22.zip' | sha256sum --check
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
