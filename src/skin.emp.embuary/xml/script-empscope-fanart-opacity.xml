@@ -36,7 +36,7 @@
 				<texture colordiffuse="scrollbar_background">common/white.jpg</texture>
 			</control>
 			<control type="slider" id="11">
-				<description>Home fanart opacity</description>
+				<description>Fanart background opacity</description>
 				<left>60</left>
 				<top>106</top>
 				<width>640</width>

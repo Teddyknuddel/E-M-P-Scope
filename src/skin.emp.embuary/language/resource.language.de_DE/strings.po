@@ -2570,3 +2570,8 @@ msgstr "EmbyCon installieren"
 msgctxt "#31966"
 msgid "Set up EmbyCon"
 msgstr "EmbyCon einrichten"
+
+
+msgctxt "#31990"
+msgid "Fanart background opacity"
+msgstr "Deckkraft der Fanart-Hintergründe"

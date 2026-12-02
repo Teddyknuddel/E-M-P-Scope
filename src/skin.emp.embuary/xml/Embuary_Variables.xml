@@ -774,6 +774,10 @@
 		<value condition="!Skin.HasSetting(BlurEnabled)">$VAR[BackgroundSource]</value>
 		<value>$INFO[Window(home).Property(listitem_blurred)]</value>
 	</variable>
+	<variable name="FanartTint">
+		<value condition="$EXP[HasCustomFanartOpacity]">$INFO[Skin.String(FanartOpacityTint)]</value>
+		<value>ffffffff</value>
+	</variable>
 	<variable name="BackgroundThemeTint">
 		<value condition="$EXP[HomeFanart]">e6ffffff</value>
 		<value>ffffffff</value>
