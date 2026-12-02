@@ -2,6 +2,10 @@ name: Kodi-Dateiquelle bereitstellen
 
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/kodi-pages.yml'
 
 permissions:
   contents: read
