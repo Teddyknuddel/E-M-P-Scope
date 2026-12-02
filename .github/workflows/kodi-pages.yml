@@ -2,7 +2,7 @@ name: Kodi-Repository bauen und veröffentlichen
 
 on:
   push:
-    branches: [master, actions-build, 'test/fanart-transparenz']
+    branches: [master, actions-build]
   pull_request:
     branches: [master]
   workflow_dispatch:
@@ -38,14 +38,6 @@ jobs:
         with:
           name: kodi-repository
           path: _site/
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Skin-ZIP für den Test bereitstellen
-        uses: actions/upload-artifact@v6
-        with:
-          name: fanart-test-skin
-          path: _site/packages/skin.emp.embuary/skin.emp.embuary-0.1.23.zip
           if-no-files-found: error
           retention-days: 7
 
