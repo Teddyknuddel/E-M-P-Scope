@@ -252,6 +252,7 @@
 				<control type="image">
 					<include>FullscreenDimensions</include>
 					<texture>special://skin/extras/themes/$VAR[SkinTheme]/background.jpg</texture>
+					<colordiffuse>$VAR[BackgroundThemeTint]</colordiffuse>
 					<animation effect="fade" start="100" end="90" time="0" condition="String.IsEqual(Skin.String(BackgroundOpacity),darkest)">Conditional</animation>
 					<animation effect="fade" start="100" end="80" time="0" condition="String.IsEqual(Skin.String(BackgroundOpacity),darker) | String.IsEmpty(Skin.String(BackgroundOpacity))">Conditional</animation>
 					<animation effect="fade" start="100" end="70" time="0" condition="String.IsEqual(Skin.String(BackgroundOpacity),dark)">Conditional</animation>
