@@ -34,7 +34,7 @@
 			<control type="button" id="30">
 				<include>DarkGreyButton</include>
 				<centerleft>50%</centerleft><top>1340</top><width>300</width><height>88</height>
-				<label>$LOCALIZE[14070]</label>
+				<label>$LOCALIZE[186]</label>
 				<onclick>close</onclick>
 				<onup>PageUp(21)</onup><ondown>PageDown(21)</ondown>
 				<onright condition="Control.IsVisible(21)">21</onright>

@@ -56,29 +56,35 @@ def coreelec():
                for line in release.splitlines() if line.startswith("ID="))
 
 
-def hdr_label(stream, show_dv_details):
+def hdr_label(stream, show_dv_layers):
     hint = " ".join(str(stream.get(key) or "") for key in
-                    ("ExtendedVideoType", "ExtendedVideoSubType", "VideoRangeType", "Hdrtype", "DisplayTitle"))
-    profile = str(stream.get("DoviProfile") or stream.get("DvProfile") or "")
+                    ("ExtendedVideoType", "ExtendedVideoSubType", "ExtendedVideoSubTypeDescription",
+                     "VideoRange", "VideoRangeType", "Hdrtype", "DisplayTitle"))
+    profile = str(stream.get("DoviProfile") or stream.get("DvProfile") or "").strip()
+    subtype = re.search(r"\bdoviprofile(\d)(\d)\b", hint, re.IGNORECASE)
+    if subtype:
+        profile = f"{subtype[1]}.{subtype[2]}"
+    elif not re.fullmatch(r"\d+(?:\.\d+)?", profile):
+        match = re.search(r"\b(?:dolby\s*vision|dovi|dv)\s*(?:profile|profil|p)?\s*(\d+(?:\.\d+)?)\b",
+                          hint, re.IGNORECASE)
+        profile = match[1] if match else ""
     if profile or re.search(r"dolby\s*vision|dovi|\bdv\b", hint, re.IGNORECASE):
-        if show_dv_details:
-            match = re.search(r"doviprofile(\d)(\d)|(?:dolby\s*vision|dovi|\bdv)\s*(?:profile|profil|p)?\s*(\d)(?:\.(\d))?",
-                              hint, re.IGNORECASE)
-            if match:
-                major = match[1] or match[3]
-                minor = match[2] or match[4]
-                profile = f"{major}.{minor}" if minor else major
+        if profile:
+            label = f"Dolby Vision {profile}"
+            if not show_dv_layers or profile.split(".")[0] != "7":
+                return label
             layers = {value.upper() for value in re.findall(r"\b(?:FEL|MEL)\b", hint, re.IGNORECASE)}
-            if profile and re.fullmatch(r"\d(?:\.\d)?", profile):
-                layer = f" {next(iter(layers))}" if len(layers) == 1 and profile.split(".")[0] == "7" else ""
-                return f"Dolby Vision {profile}{layer}"
+            return f"{label} {next(iter(layers))}" if len(layers) == 1 else label
         return "Dolby Vision"
-    if re.search(r"hdr10(?:\+|plus)", hint, re.IGNORECASE):
+    if re.search(r"\bhdr\s*10\s*(?:\+|plus)", hint, re.IGNORECASE):
         return "HDR10+"
-    if re.search(r"hdr10", hint, re.IGNORECASE):
+    if re.search(r"\bhdr\s*10\b", hint, re.IGNORECASE):
         return "HDR10"
-    if re.search(r"hyperloggamma|\bhlg\b", hint, re.IGNORECASE):
+    transfer = str(stream.get("ColorTransfer") or "").lower().strip()
+    if transfer in ("arib-std-b67", "hlg") or re.search(r"hyper\s*log\s*gamma|\bhlg\b", hint, re.IGNORECASE):
         return "HLG"
+    if transfer in ("smpte2084", "pq"):
+        return "HDR (PQ)"
     if re.search(r"\bhdr\b", hint, re.IGNORECASE):
         return "HDR"
     return "SDR" if re.search(r"\bsdr\b", hint, re.IGNORECASE) else ""
@@ -96,7 +102,7 @@ def values_line(*values):
     return "  ·  ".join(text(value) for value in values if value)
 
 
-def video_line(stream, show_dv_details):
+def video_line(stream):
     width, height = stream.get("Width"), stream.get("Height")
     fps = stream.get("RealFrameRate") or stream.get("AverageFrameRate")
     depth = stream.get("BitDepth")
@@ -104,12 +110,12 @@ def video_line(stream, show_dv_details):
         str(stream.get("Codec") or "").upper(),
         f"{width} × {height}" if width and height else "",
         f"{fps:.3f}".rstrip("0").rstrip(".") + " fps" if isinstance(fps, (int, float)) and fps > 0 else "",
-        f"{depth} bit" if depth else "", hdr_label(stream, show_dv_details),
+        f"{depth} bit" if depth else "",
         stream.get("AspectRatio") or stream.get("Aspect"), stream.get("ColorSpace"), rate(stream.get("BitRate")),
     )
 
 
-def render_report(item, show_dv_details, german):
+def render_report(item, show_dv_layers, german):
     file_label, subtitle, track, channels, default, forced = (
         ("DATEI", "UNTERTITEL", "Spur", "Kanäle", "Standard", "Erzwungen") if german else
         ("FILE", "SUBTITLES", "Track", "channels", "Default", "Forced"))
@@ -123,7 +129,11 @@ def render_report(item, show_dv_details, german):
         for stream in source.get("MediaStreams") or item.get("MediaStreams") or []:
             kind = str(stream.get("Type") or "").lower()
             if kind == "video":
-                line = video_line(stream, show_dv_details)
+                line = video_line(stream)
+                dynamic_range = hdr_label(stream, show_dv_layers)
+                if dynamic_range:
+                    range_label = "Dynamikumfang" if german else "Dynamic range"
+                    line = "\n".join(filter(None, (line, values_line(range_label, dynamic_range))))
             elif kind in ("audio", "subtitle"):
                 index = stream.get("Index")
                 count = stream.get("Channels")
