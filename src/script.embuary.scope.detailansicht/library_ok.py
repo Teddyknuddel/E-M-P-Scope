@@ -1,8 +1,6 @@
-import json
-
 from details import COLLECTION_VIEW, is_embuary_4k, replace_atomic
 
-KEYMAP = b"""<keymap>
+PREVIOUS_KEYMAP = b"""<keymap>
   <Videos>
     <keyboard>
       <return>RunScript(script.embuary.scope.detailansicht,library-ok)</return>
@@ -14,6 +12,18 @@ KEYMAP = b"""<keymap>
   </Videos>
 </keymap>
 """
+KEYMAP = PREVIOUS_KEYMAP.replace(
+    b"    </remote>\n",
+    b"""    </remote>
+    <mouse>
+      <leftclick>RunScript(script.embuary.scope.detailansicht,library-ok)</leftclick>
+      <doubleclick id="0">RunScript(script.embuary.scope.detailansicht,library-ok)</doubleclick>
+    </mouse>
+    <joystick profile="game.controller.default">
+      <a>RunScript(script.embuary.scope.detailansicht,library-ok)</a>
+    </joystick>
+""",
+)
 
 VIDEO_WINDOW = 10025
 VIDEO_SELECT_ACTION = "myvideos.selectaction"
@@ -24,17 +34,41 @@ VIDEO_FOCUS = "[" + " | ".join(f"Control.HasFocus({number})" for number in range
 def set_library_keymap(directory, enabled):
     path = directory / "empscope-detailansicht-library-ok.xml"
     if path.exists():
-        if path.read_bytes() != KEYMAP:
+        existing = path.read_bytes()
+        if existing not in (PREVIOUS_KEYMAP, KEYMAP):
             raise ValueError("Die Tastenzuordnung wurde manuell geändert und bleibt erhalten.")
         if not enabled:
             path.unlink()
             return True
-        return False
+        if existing == KEYMAP:
+            return False
     if not enabled:
         return False
     directory.mkdir(parents=True, exist_ok=True)
     replace_atomic(path, KEYMAP)
     return True
+
+
+VIDEO_TYPES = {"movie", "episode", "musicvideo"}
+EMBYCON_PLAY = "plugin://plugin.video.embycon/"
+
+
+def is_video_selection(xbmc):
+    if xbmc.getCondVisibility("ListItem.IsParentFolder"):
+        return False
+    media_type = xbmc.getInfoLabel("ListItem.DBType").casefold()
+    item_type = xbmc.getInfoLabel("ListItem.Property(ItemType)").casefold()
+    if media_type in VIDEO_TYPES or item_type in VIDEO_TYPES:
+        return True
+    if xbmc.getCondVisibility("ListItem.IsFolder"):
+        return False
+    path = xbmc.getInfoLabel("ListItem.FileNameAndPath").casefold()
+    if path.startswith(EMBYCON_PLAY) and "mode=play" in path:
+        return True
+    return bool(path) and (
+        media_type == "video"
+        or xbmc.getCondVisibility("Container.Content(files) | ListItem.Property(IsPlayable)")
+    )
 
 
 def library_action(xbmc, xbmcgui):
@@ -44,22 +78,6 @@ def library_action(xbmc, xbmcgui):
         is_embuary_4k(xbmc.getSkinDir())
         and xbmcgui.getCurrentWindowDialogId() == 9999
         and xbmc.getCondVisibility(VIDEO_FOCUS)
-        and not xbmc.getCondVisibility("ListItem.IsFolder")
-        and any(
-            xbmc.getInfoLabel(label).lower().startswith("plugin://plugin.video.embycon")
-            for label in ("ListItem.Path", "ListItem.FolderPath", "ListItem.FileNameAndPath",
-                          "Container.FolderPath")
-        )
-        and bool(xbmc.getInfoLabel("ListItem.Property(id)"))
-        and any(
-            xbmc.getInfoLabel(label).casefold() == "episode"
-            for label in ("ListItem.DBType", "ListItem.Property(ItemType)")
-        )
+        and is_video_selection(xbmc)
     )
-    if selected_video:
-        response = xbmc.executeJSONRPC(json.dumps({
-            "jsonrpc": "2.0", "id": 1, "method": "Settings.GetSettingValue",
-            "params": {"setting": VIDEO_SELECT_ACTION},
-        }))
-        selected_video = json.loads(response).get("result", {}).get("value") == SHOW_INFORMATION
     xbmc.executebuiltin("Action(Info)" if selected_video else "Action(Select)")

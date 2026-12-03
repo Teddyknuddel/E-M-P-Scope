@@ -56,6 +56,7 @@
 	<expression name="FocusedVideoBrowser">Window.Is(videos) + ![Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml)]</expression>
 	<!-- WidgetCallTemplate uses IDs 200-230 and the video browser uses views 50-61. -->
 	<expression name="FocusedFanartItem">!ListItem.IsParentFolder + [[$EXP[FocusedWidgetWindow] + [Control.HasFocus(101) | [Integer.IsGreater(System.CurrentControlID,199) + !Integer.IsGreater(System.CurrentControlID,230)]]] | [$EXP[FocusedVideoBrowser] + Integer.IsGreater(System.CurrentControlID,49) + !Integer.IsGreater(System.CurrentControlID,61)]]</expression>
+	<expression name="WidgetVideoDetails">!ListItem.IsParentFolder + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,musicvideo) | String.IsEqual(ListItem.Property(ItemType),Movie) | String.IsEqual(ListItem.Property(ItemType),Episode) | [!ListItem.IsFolder + String.StartsWith(ListItem.FilenameAndPath,plugin://plugin.video.embycon/) + String.Contains(ListItem.FilenameAndPath,mode=PLAY)]]</expression>
 	<expression name="HomeFanart">Window.Is(home) + $EXP[FocusedFanartItem] + !Skin.HasSetting(HideBackground) + $EXP[ShowBackgroundImage]</expression>
 	<expression name="ShowBackgroundImage">[[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !Window.Is(tvguide) + !String.IsEmpty(Control.GetLabel(100000))</expression>
 	<expression name="HasCustomFanartOpacity">!String.IsEmpty(Skin.String(FanartOpacityTint))</expression>
