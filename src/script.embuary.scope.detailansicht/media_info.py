@@ -129,11 +129,9 @@ def render_report(item, show_dv_layers, german):
         for stream in source.get("MediaStreams") or item.get("MediaStreams") or []:
             kind = str(stream.get("Type") or "").lower()
             if kind == "video":
-                line = video_line(stream)
+                details = video_line(stream)
                 dynamic_range = hdr_label(stream, show_dv_layers)
-                if dynamic_range:
-                    range_label = "Dynamikumfang" if german else "Dynamic range"
-                    line = "\n".join(filter(None, (line, values_line(range_label, dynamic_range))))
+                line = "\n".join(filter(None, (details, dynamic_range)))
             elif kind in ("audio", "subtitle"):
                 index = stream.get("Index")
                 count = stream.get("Channels")
