@@ -2512,7 +2512,7 @@
         <action>ActivateWindow(1115)</action>
       </shortcut>
       <shortcut name="embuary-favourites" label="1036" icon="defaultfavourites.png">
-        <action>ActivateWindow(favourites)</action>
+        <action>ActivateWindow(favouritesbrowser)</action>
       </shortcut>
     </group>
     <shortcut name="legacy-embuary-helper" label="E.M.P. Scope Helper" icon="DefaultFolder.png" path="plugin://script.embuary.scope.helper/" browse="videos"/>
@@ -2587,7 +2587,7 @@
       </shortcut>
     </group>
     <shortcut name="legacy-1036" label="1036" icon="defaultfavourites.png">
-      <action>ActivateWindow(favourites)</action>
+      <action>ActivateWindow(favouritesbrowser)</action>
     </shortcut>
   </groupings>
   <icons>

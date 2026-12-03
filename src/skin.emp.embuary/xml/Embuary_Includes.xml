@@ -1067,7 +1067,6 @@
 			<onfocus condition="Window.IsVisible(myvideonav.xml) + !String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">ClearProperty(EmbuaryHDRFallback.Debug,home)</onfocus>
 
 			<!-- Run HDR DB fallback lookup for movie items -->
-			<onfocus condition="Window.IsVisible(myvideonav.xml) + String.IsEqual(Container($PARAM[id]).ListItem.DBType,movie)">RunScript(special://skin/scripts/script.hdr_fallback_lookup.py)</onfocus>
 		</control>
 	</include>
 	<include name="PropertyIncludes">

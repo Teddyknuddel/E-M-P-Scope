@@ -25,7 +25,7 @@ def toggle_favourites_view():
 
     # Optional: Direkt zu MyFavourites.xml wechseln, falls Standard gewählt wird
     if new_view == "standard":
-        xbmc.executebuiltin('ActivateWindow(MyFavourites.xml)')
+        xbmc.executebuiltin('ActivateWindow(favouritesbrowser)')
 
 if __name__ == '__main__':
     toggle_favourites_view()
