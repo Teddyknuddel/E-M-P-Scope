@@ -105,6 +105,7 @@
 					<onright>SetProperty(BounceRight,1,home)</onright>
 					<onright>noop</onright>
 					<onleft>900</onleft>
+					<onclick condition="!$PARAM[use_custom_onclick] + $EXP[WidgetVideoDetails]">Action(Info)</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick2]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick3]</onclick>
@@ -226,7 +227,8 @@
 					<onright>SetProperty(BounceRight,1,home)</onright>
 					<onright>noop</onright>
 					<onleft>900</onleft>
-					<onclick condition="!$PARAM[use_custom_onclick] + [[!Window.IsMedia + !$EXP[InfoDialogActive]] | Window.IsVisible(1115)] + $EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !Integer.IsGreater(ListItem.PercentPlayed,0) + [[String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(Skin.String(CinemaModeFor),movies)] | [String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(Skin.String(CinemaModeFor),episodes)]]">RunScript(script.embuary.scope.helper,action=playcinema)</onclick>
+
+					<onclick condition="!$PARAM[use_custom_onclick] + $EXP[WidgetVideoDetails]">Action(Info)</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick2]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick3]</onclick>
@@ -351,7 +353,8 @@
 					<onright>noop</onright>
 					<onleft>900</onleft>
 					<oninfo condition="String.IsEqual(ListItem.DBType,set) + !String.IsEmpty(Container(2001).ListItem.Label)">RunScript(script.embuary.scope.helper,action=textviewer,header='$ESCINFO[ListItem.Title]',message='$ESCVAR[ListViewPlot]')</oninfo>
-					<onclick condition="!$PARAM[use_custom_onclick] + [[!Window.IsMedia + !$EXP[InfoDialogActive]] | Window.IsVisible(1115)] + $EXP[ForceCinemaMode] + !String.IsEmpty(ListItem.DBID) + !Integer.IsGreater(ListItem.PercentPlayed,0) + [[String.IsEqual(ListItem.DBType,episode) + !String.IsEqual(Skin.String(CinemaModeFor),movies)] | [String.IsEqual(ListItem.DBType,movie) + !String.IsEqual(Skin.String(CinemaModeFor),episodes)]]">RunScript(script.embuary.scope.helper,action=playcinema)</onclick>
+
+					<onclick condition="!$PARAM[use_custom_onclick] + $EXP[WidgetVideoDetails]">Action(Info)</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick2]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick3]</onclick>
@@ -644,6 +647,7 @@
 					<onright>SetProperty(BounceRight,1,home)</onright>
 					<onright>noop</onright>
 					<onleft>900</onleft>
+					<onclick condition="!$PARAM[use_custom_onclick] + $EXP[WidgetVideoDetails]">Action(Info)</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick2]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick3]</onclick>
