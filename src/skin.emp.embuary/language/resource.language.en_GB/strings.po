@@ -2539,3 +2539,8 @@ msgstr "Emby movie genres"
 msgctxt "#31992"
 msgid "Media Info"
 msgstr "Media Info"
+
+
+msgctxt "#31993"
+msgid "Emby TV show genres"
+msgstr "Emby TV show genres"

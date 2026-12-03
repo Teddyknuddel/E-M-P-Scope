@@ -63,6 +63,11 @@
 		<action>ActivateWindow(1114)</action>
 	</override>
 
+	<override action="embycon_tvshow_genres">
+		<action>SetProperty(ListGenres,plugin://script.embuary.scope.detailansicht/?row=genres&amp;item_type=tvshow,home)</action>
+		<action>ActivateWindow(1114)</action>
+	</override>
+
 	<override action="movies_genre">
 		<action>SetProperty(ListGenres,plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie,home)</action>
 		<action>ActivateWindow(1114)</action>
@@ -821,6 +826,7 @@
 
 	<groupings>
 		<shortcut label="31991" icon="DefaultShortcut.png" condition="System.HasAddon(plugin.video.embycon)">embycon_movie_genres</shortcut>
+		<shortcut label="31993" icon="DefaultShortcut.png" condition="System.HasAddon(plugin.video.embycon)">embycon_tvshow_genres</shortcut>
 		<shortcut label="E.M.P. Scope Helper" icon="DefaultFolder.png">||BROWSE||script.embuary.scope.helper</shortcut>
 
 		<node label="559">
