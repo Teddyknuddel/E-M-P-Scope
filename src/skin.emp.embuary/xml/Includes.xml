@@ -52,9 +52,11 @@
 
 	<expression name="BlurVignette">[Skin.HasSetting(BlurEnabled) + !String.IsEmpty(Window(home).Property(listitem_blurred)) + ![[Player.HasVideo | Player.HasGame] + !Skin.HasSetting(HideBackgroundPlayback)]]</expression>
 
-	<!-- Home widgets use control IDs 200-230 in WidgetCallTemplate. -->
-	<expression name="HomeWidgetFocus">Window.Is(home) + [Control.HasFocus(101) | [Integer.IsGreater(System.CurrentControlID,199) + !Integer.IsGreater(System.CurrentControlID,230)]]</expression>
-	<expression name="HomeFanart">$EXP[HomeWidgetFocus] + !Skin.HasSetting(HideBackground) + $EXP[ShowBackgroundImage]</expression>
+	<expression name="FocusedWidgetWindow">[Window.Is(home) | Window.Is(1120) | Window.Is(1121) | [[Window.Is(1130) | Window.Is(1131)] + [String.IsEqual(Control.GetLabel(198),movies) | String.IsEqual(Control.GetLabel(198),tvshows) | String.IsEqual(Control.GetLabel(198),mixed)]]]</expression>
+	<expression name="FocusedVideoBrowser">Window.Is(videos) + ![Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml)]</expression>
+	<!-- WidgetCallTemplate uses IDs 200-230 and the video browser uses views 50-61. -->
+	<expression name="FocusedFanartItem">!ListItem.IsParentFolder + [[$EXP[FocusedWidgetWindow] + [Control.HasFocus(101) | [Integer.IsGreater(System.CurrentControlID,199) + !Integer.IsGreater(System.CurrentControlID,230)]]] | [$EXP[FocusedVideoBrowser] + Integer.IsGreater(System.CurrentControlID,49) + !Integer.IsGreater(System.CurrentControlID,61)]]</expression>
+	<expression name="HomeFanart">Window.Is(home) + $EXP[FocusedFanartItem] + !Skin.HasSetting(HideBackground) + $EXP[ShowBackgroundImage]</expression>
 	<expression name="ShowBackgroundImage">[[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !Window.Is(tvguide) + !String.IsEmpty(Control.GetLabel(100000))</expression>
 	<expression name="HasCustomFanartOpacity">!String.IsEmpty(Skin.String(FanartOpacityTint))</expression>
 	<expression name="CustomFanartBackground">[$EXP[ShowBackgroundImage] + $EXP[HasCustomFanartOpacity]]</expression>
