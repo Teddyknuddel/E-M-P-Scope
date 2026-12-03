@@ -11,10 +11,29 @@ from first_run import EMBYCON, EMBYCON_REPOSITORY, open_embycon
 
 
 def install_embycon_repository():
-    if not xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON_REPOSITORY})"):
-        action = "EnableAddon" if xbmc.getCondVisibility(f"System.HasAddon({EMBYCON_REPOSITORY})") else "InstallAddon"
-        xbmc.executebuiltin(f"{action}({EMBYCON_REPOSITORY})", True)
-    return xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON_REPOSITORY})")
+    enabled = f"System.AddonIsEnabled({EMBYCON_REPOSITORY})"
+    if xbmc.getCondVisibility(enabled):
+        return True
+
+    installed = f"System.HasAddon({EMBYCON_REPOSITORY})"
+    action = "EnableAddon" if xbmc.getCondVisibility(installed) else "InstallAddon"
+    xbmc.executebuiltin(f"{action}({EMBYCON_REPOSITORY})", True)
+    if xbmc.getCondVisibility(enabled):
+        return True
+    if xbmc.getCondVisibility(installed) or xbmc.Monitor().abortRequested():
+        return False
+
+    open_zip = xbmcgui.Dialog().yesno(
+        "EmbyCon Addons",
+        "Laden Sie repository.embycon.zip von https://faush01.github.io/embycon_kodi_repo/ "
+        "auf ein Laufwerk, das Kodi erreichen kann. Wählen Sie die ZIP-Datei in Kodi aus und "
+        "öffnen Sie danach den Einrichtungsdialog erneut.",
+        nolabel="Später",
+        yeslabel="ZIP-Auswahl öffnen",
+    )
+    if open_zip:
+        xbmc.executebuiltin("InstallFromZip", True)
+    return xbmc.getCondVisibility(enabled)
 
 
 def wait_for_embycon():
