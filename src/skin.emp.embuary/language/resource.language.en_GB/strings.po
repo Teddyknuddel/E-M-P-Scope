@@ -2534,3 +2534,8 @@ msgstr "Fanart background opacity"
 msgctxt "#31991"
 msgid "Emby movie genres"
 msgstr "Emby movie genres"
+
+
+msgctxt "#31992"
+msgid "Media Info"
+msgstr "Media Info"

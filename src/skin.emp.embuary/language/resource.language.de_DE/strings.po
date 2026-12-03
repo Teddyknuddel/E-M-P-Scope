@@ -2580,3 +2580,8 @@ msgstr "Deckkraft der Fanart-Hintergründe"
 msgctxt "#31991"
 msgid "Emby movie genres"
 msgstr "Filmgenres (Emby)"
+
+
+msgctxt "#31992"
+msgid "Media Info"
+msgstr "Media Info"

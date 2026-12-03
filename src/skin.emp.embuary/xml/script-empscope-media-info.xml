@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">30</defaultcontrol>
+	<include>PropertyIncludes</include>
+	<controls>
+		<include content="DiffuseMask">
+			<param name="color">background_diffuse</param>
+		</include>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>2400</width>
+			<height>1500</height>
+			<control type="image">
+				<texture colordiffuse="F9182530">common/white.jpg</texture>
+			</control>
+			<control type="label" id="10">
+				<left>96</left><top>64</top><right>96</right><height>84</height>
+				<font>Reg37</font><textcolor>white</textcolor><scroll>true</scroll>
+			</control>
+			<control type="image">
+				<left>96</left><top>160</top><right>96</right><height>2</height>
+				<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
+			</control>
+			<control type="textbox" id="20">
+				<left>96</left><top>214</top><right>154</right><height>1070</height>
+				<font>Reg30</font><textcolor>white</textcolor>
+				<align>left</align><aligny>top</aligny><pagecontrol>21</pagecontrol>
+			</control>
+			<control type="scrollbar" id="21">
+				<top>214</top><right>96</right><width>14</width><height>1070</height>
+				<onleft>30</onleft><onright>30</onright>
+			</control>
+			<control type="button" id="30">
+				<include>DarkGreyButton</include>
+				<centerleft>50%</centerleft><top>1340</top><width>300</width><height>88</height>
+				<label>$LOCALIZE[14070]</label>
+				<onclick>close</onclick>
+				<onup>PageUp(21)</onup><ondown>PageDown(21)</ondown>
+				<onright condition="Control.IsVisible(21)">21</onright>
+			</control>
+		</control>
+	</controls>
+</window>
