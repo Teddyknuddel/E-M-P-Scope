@@ -180,6 +180,18 @@ def play_chapter(item_id, ticks):
     xbmc.executebuiltin(f"PlayMedia({chapter_play_url(item_id, ticks)})")
 
 
+def show_extras(item_id):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
+        return
+    query = urlencode({
+        "url": f"{{server}}/emby/Users/{{userid}}/Items/{item_id}/SpecialFeatures",
+        "mode": "GET_CONTENT",
+        "media_type": "Videos",
+    })
+    xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
+    xbmc.executebuiltin(f"ActivateWindow(Videos,plugin://plugin.video.embycon/?{query},return)")
+
+
 def related_target(kind, item_id):
     if kind == "collections":
         url = embycon_content_url("Movies", "Users/{userid}/Items", ParentId=item_id,
