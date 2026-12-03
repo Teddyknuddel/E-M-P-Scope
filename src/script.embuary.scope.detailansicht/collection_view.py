@@ -5,7 +5,9 @@ import xbmc
 import xbmcgui
 
 from episode_playback import EpisodePlayback
-from first_run import configure_library_keymap, configure_video_action, update_embycon_setup
+from first_run import (
+    NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, update_embycon_setup,
+)
 from details import COLLECTION_MARKER, COLLECTION_VIEW, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
 
@@ -32,6 +34,7 @@ def run():
     attempts = 0
     episode_player = EpisodePlayback(home)
     library_keymap_checked = False
+    home_reloaded = False
     while not monitor.abortRequested():
         episode_player.update()
         if xbmc.getSkinDir() == "skin.emp.embuary":
@@ -40,6 +43,12 @@ def run():
                 configure_library_keymap()
                 library_keymap_checked = True
             update_embycon_setup(home)
+            if (not home_reloaded and home.getProperty(READY)
+                    and xbmc.getCondVisibility("Window.IsActive(home)")
+                    and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG
+                    and not episode_player.isPlaying()):
+                home_reloaded = True
+                xbmc.executebuiltin("ReloadSkin()", True)
         if xbmc.getCondVisibility("Window.IsActive(videos)") and video_window.getProperty(COLLECTION_VIEW_READY):
             path = xbmc.getInfoLabel("Container.FolderPath")
             if path != previous_path:
