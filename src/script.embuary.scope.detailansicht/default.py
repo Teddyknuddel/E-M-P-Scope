@@ -96,6 +96,10 @@ if __name__ == "__main__":
         from media_info import show_media_info
 
         show_media_info(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] == "show-extras":
+        from collection import show_extras
+
+        show_extras(sys.argv[2])
     elif len(sys.argv) == 4 and sys.argv[1] == "play-chapter":
         from collection import play_chapter
 

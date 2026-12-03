@@ -1,3 +1,5 @@
+from urllib.parse import parse_qs, urlsplit
+
 from details import COLLECTION_VIEW, is_embuary_4k, replace_atomic
 
 PREVIOUS_KEYMAP = b"""<keymap>
@@ -71,6 +73,25 @@ def is_video_selection(xbmc):
     )
 
 
+def is_embycon_extra(xbmc):
+    if xbmc.getCondVisibility("ListItem.IsFolder | ListItem.IsParentFolder"):
+        return False
+
+    item_path = xbmc.getInfoLabel("ListItem.FileNameAndPath")
+    folder_path = xbmc.getInfoLabel("Container.FolderPath")
+    if not (item_path.casefold().startswith(EMBYCON_PLAY)
+            and folder_path.casefold().startswith(EMBYCON_PLAY)):
+        return False
+
+    item = parse_qs(urlsplit(item_path).query)
+    folder = parse_qs(urlsplit(folder_path).query)
+    return (
+        item.get("mode") == ["PLAY"]
+        and folder.get("mode") == ["GET_CONTENT"]
+        and folder.get("url", [""])[0].split("?", 1)[0].rstrip("/").casefold().endswith("/specialfeatures")
+    )
+
+
 def library_action(xbmc, xbmcgui):
     if xbmcgui.getCurrentWindowId() != VIDEO_WINDOW:
         return
@@ -78,6 +99,7 @@ def library_action(xbmc, xbmcgui):
         is_embuary_4k(xbmc.getSkinDir())
         and xbmcgui.getCurrentWindowDialogId() == 9999
         and xbmc.getCondVisibility(VIDEO_FOCUS)
+        and not is_embycon_extra(xbmc)
         and is_video_selection(xbmc)
     )
     xbmc.executebuiltin("Action(Info)" if selected_video else "Action(Select)")
