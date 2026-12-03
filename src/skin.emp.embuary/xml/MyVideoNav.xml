@@ -9,6 +9,13 @@
 	</include>
 	<onunload>AlarmClock(SkipFocusReset,ClearProperty(SkipFocusReset,home),00:01,silent)</onunload>
 	<controls>
+		<!-- Availability of the poster view, independent of the selected view. -->
+		<control type="label" id="6099">
+			<left>-10</left>
+			<width>1</width>
+			<height>1</height>
+			<visible>$EXP[MovieViewVisible]</visible>
+		</control>
 		<!-- hidden -->
 		<control type="button" id="2">
 			<include>HiddenObject</include>

@@ -212,6 +212,10 @@
 	<expression name="MovieViewVisible">[
     		[
         		Container.Content(movies) |
+					Container.Content(episodes) |
+					Container.Content(seasons) |
+					Container.Content(videos) |
+					Container.Content(files) |
         		Container.Content(tvshows) |
         		Container.Content(sets) |
         		Container.Content(actors) |
@@ -220,11 +224,6 @@
         		[[String.StartsWith(Container.Folderpath,pvr://channels/tv) | String.StartsWith(Container.Folderpath,pvr://recordings/tv)] + String.IsEqual(Skin.String(EPGar),2to3)] |
         		[String.StartsWith(Container.FolderPath,plugin://plugin.video.jellyfin) + !String.Contains(Container.FolderPath,/music)]
     		]
-    			+ [!String.Contains(Container.Folderpath,setid) | Container.Content(movies)]
-    			+ ![String.Contains(Container.FolderPath,BoxSet) + !String.Contains(Container.FolderPath,CollapseBoxSet) + Container.Content(movies)]
-    			+ !String.IsEqual(Container.Content,episodes)
-    			+ !String.IsEqual(Container.Content,seasons)
-    			+ !String.Contains(Container.FolderPath,/season)
     			+ !String.IsEqual(Container.Content,music)
     			+ !String.IsEqual(Container.Content,songs)
     			+ !String.IsEqual(Container.Content,albums)

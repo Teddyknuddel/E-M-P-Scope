@@ -1,14 +1,17 @@
 import re
-from urllib.parse import parse_qs, urlsplit
+from contextlib import closing
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 import xbmc
 import xbmcgui
+import xbmcvfs
 
 from episode_playback import EpisodePlayback
 from first_run import (
     NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, update_embycon_setup,
 )
-from details import COLLECTION_MARKER, COLLECTION_VIEW, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
+from details import COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
 
 def is_collection_folder(path):
@@ -26,18 +29,58 @@ def is_collection_folder(path):
     return marked or (media_type == "boxset" and query.get("mode") == ["GET_CONTENT"])
 
 
+POSTER_VIEW = 60
+POSTER_VIEW_AVAILABLE = 6099
+VIDEO_WINDOW = 10025
+
+
+def stored_view_paths(path):
+    if "://" in path:
+        parts = urlsplit(path)
+        if parts.path and not parts.path.endswith("/"):
+            normalized = urlunsplit(parts._replace(path=parts.path + "/"))
+            return path, normalized
+    elif not path.endswith(("/", "\\")):
+        separator = "\\" if re.match(r"[A-Za-z]:|\\\\", path) else "/"
+        return path, path + separator
+    return path, path
+
+
+def has_saved_view(path, skin):
+    # Read Kodi's view database to distinguish a user choice from its default.
+    # Kodi itself writes the setting via Container.SetViewMode.
+    try:
+        import sqlite3
+
+        directory = Path(xbmcvfs.translatePath("special://database"))
+        databases = [p for p in directory.glob("ViewModes*.db") if p.stem[9:].isdigit()]
+        if not databases:
+            return None
+        database = max(databases, key=lambda p: int(p.stem[9:]))
+        with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=0.1)) as db:
+            return db.execute(
+                "SELECT 1 FROM view WHERE window = ? AND path IN (?, ?) AND skin IN (?, '') LIMIT 1",
+                (VIDEO_WINDOW, *stored_view_paths(path), skin),
+            ).fetchone() is not None
+    except (ImportError, OSError, ValueError):
+        return None
+    except sqlite3.Error:
+        return None
+
+
 def run():
     monitor = xbmc.Monitor()
     home = xbmcgui.Window(10000)
     video_window = xbmcgui.Window(10025)
     previous_path = ""
-    attempts = 0
+    checked_path = ""
     episode_player = EpisodePlayback(home)
     library_keymap_checked = False
     home_reloaded = False
     while not monitor.abortRequested():
         episode_player.update()
-        if xbmc.getSkinDir() == "skin.emp.embuary":
+        skin = xbmc.getSkinDir()
+        if skin == "skin.emp.embuary":
             configure_video_action()
             if not library_keymap_checked:
                 configure_library_keymap()
@@ -49,22 +92,26 @@ def run():
                     and not episode_player.isPlaying()):
                 home_reloaded = True
                 xbmc.executebuiltin("ReloadSkin()", True)
-        if xbmc.getCondVisibility("Window.IsActive(videos)") and video_window.getProperty(COLLECTION_VIEW_READY):
+        if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
+                and video_window.getProperty(COLLECTION_VIEW_READY)):
             path = xbmc.getInfoLabel("Container.FolderPath")
             if path != previous_path:
                 previous_path = path
-                attempts = 0
+                checked_path = ""
                 if is_collection_folder(path):
                     video_window.setProperty(COLLECTION_VIEW_ACTIVE, path)
                 else:
                     video_window.clearProperty(COLLECTION_VIEW_ACTIVE)
-            if (path and video_window.getProperty(COLLECTION_VIEW_ACTIVE) == path and attempts < 5
-                    and not xbmc.getCondVisibility(f"Control.IsVisible({COLLECTION_VIEW})")):
-                xbmc.executebuiltin(f"Container.SetViewMode({COLLECTION_VIEW})", True)
-                attempts += 1
+            elif (path and path != checked_path
+                  and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG
+                  and xbmc.getCondVisibility(f"Control.IsVisible({POSTER_VIEW_AVAILABLE})")):
+                saved = has_saved_view(path, skin)
+                if saved is not None:
+                    checked_path = path
+                if saved is False and not xbmc.getCondVisibility(f"Control.IsVisible({POSTER_VIEW})"):
+                    xbmc.executebuiltin(f"Container.SetViewMode({POSTER_VIEW})", True)
         else:
-            previous_path = ""
-            attempts = 0
+            previous_path = checked_path = ""
         if monitor.waitForAbort(0.5):
             break
 
