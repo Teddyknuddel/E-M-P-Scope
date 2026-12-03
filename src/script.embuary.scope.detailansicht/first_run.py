@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from time import time_ns
 
 import xbmc
 import xbmcaddon
@@ -10,6 +11,7 @@ from library_ok import SHOW_INFORMATION, VIDEO_SELECT_ACTION, set_library_keymap
 
 
 EMBYCON = "plugin.video.embycon"
+EMBYCON_REPOSITORY = "repository.embycon"
 LOGIN_PENDING = "EmpScopeEmbyConLoginPending"
 VIDEO_ACTION_SET = "EmpScopeVideoActionSet"
 READY = "EmpScopeEmbyConReady"
@@ -78,4 +80,6 @@ def update_embycon_setup(home):
         if restart:
             xbmc.executebuiltin("RestartApp()")
             return
-    home.setProperty(READY, "true")
+    if not home.getProperty(READY):
+        home.setProperty(READY, "true")
+        home.setProperty("EmbuaryWidgetUpdate", str(time_ns()))

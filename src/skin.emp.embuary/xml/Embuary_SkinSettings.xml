@@ -1128,6 +1128,9 @@
     			<label>$LOCALIZE[31312]</label>
 		</control>
 
-	<control type="button" id="$PARAM[id]89"><include>SettingsButton</include><label>$LOCALIZE[31965]</label><visible>!System.HasAddon(plugin.video.embycon)</visible><onclick>RunScript(script.embuary.scope.detailansicht,install-embycon)</onclick></control><control type="button" id="$PARAM[id]90"><include>SettingsButton</include><label>$LOCALIZE[31966]</label><visible>System.AddonIsEnabled(plugin.video.embycon) + !$EXP[EmpScopeEmbyConReady]</visible><onclick>RunScript(script.embuary.scope.detailansicht,open-embycon)</onclick></control></include>
+		<control type="button" id="$PARAM[id]89"><include>SettingsButton</include><label>$LOCALIZE[31965]</label><visible>!System.AddonIsEnabled(plugin.video.embycon)</visible><onclick>RunScript(script.embuary.scope.detailansicht,install-embycon)</onclick></control>
+		<control type="button" id="$PARAM[id]90"><include>SettingsButton</include><label>$LOCALIZE[31966]</label><visible>System.AddonIsEnabled(plugin.video.embycon) + !$EXP[EmpScopeEmbyConReady]</visible><onclick>RunScript(script.embuary.scope.detailansicht,open-embycon)</onclick></control>
+		<control type="button" id="$PARAM[id]91"><include>SettingsButton</include><label>EmbyCon Addons</label><visible>System.AddonIsEnabled(plugin.video.embycon)</visible><onclick>RunScript(script.embuary.scope.detailansicht,install-embycon-repository)</onclick></control>
+	</include>
 
 </includes>

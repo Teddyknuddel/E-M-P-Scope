@@ -16,6 +16,10 @@ SKIN_ID = "skin.emp.embuary"
 HELPER_PREFIX = "script.embuary.scope."
 ADDON_ID = re.compile(r"[A-Za-z0-9._-]+")
 VERSION = re.compile(r"[0-9]+(?:\.[0-9]+)*")
+EMBYCON = "plugin.video.embycon"
+EMBYCON_REPOSITORY = "repository.embycon"
+EMBYCON_BOOTSTRAP = "repository.embycon-0.0.2.zip"
+EMBYCON_BOOTSTRAP_SHA256 = "4df77089f080ef90b82374303870ede863715dbc6c811b9c8e3cdd3fd4e5e5be"
 
 
 def sources_manifest(folder):
@@ -67,6 +71,25 @@ def version_tuple(version):
     return tuple(int(part) for part in version.split("."))
 
 
+def add_embycon_repository(catalog, packages):
+    source = Path(__file__).resolve().parents[1] / "vendor" / EMBYCON_BOOTSTRAP
+    data = source.read_bytes()
+    if hashlib.sha256(data).hexdigest() != EMBYCON_BOOTSTRAP_SHA256:
+        raise ValueError("Unexpected EmbyCon repository bootstrap checksum")
+    target = packages / EMBYCON_REPOSITORY
+    assets = target / "resources"
+    assets.mkdir(parents=True, exist_ok=True)
+    with ZipFile(BytesIO(data)) as archive:
+        manifest = ET.fromstring(archive.read(f"{EMBYCON_REPOSITORY}/addon.xml"))
+        if manifest.get("id") != EMBYCON_REPOSITORY:
+            raise ValueError("Unexpected EmbyCon repository add-on ID")
+        for name in ("icon.png", "fanart.jpg"):
+            (assets / name).write_bytes(archive.read(f"{EMBYCON_REPOSITORY}/resources/{name}"))
+    (target / EMBYCON_BOOTSTRAP).write_bytes(data)
+    catalog.remove(catalog.find(f"./addon[@id='{EMBYCON}']"))
+    catalog.append(manifest)
+
+
 def build_site(bundle, src, site):
     if not (src / SKIN_ID / "addon.xml").is_file():
         raise ValueError("The E.M.P. Scope sources must be checked in")
@@ -75,6 +98,7 @@ def build_site(bundle, src, site):
     build_seed(bundle, site)
     packages = site / "packages"
     catalog = ET.parse(packages / "addons.xml").getroot()
+    add_embycon_repository(catalog, packages)
     known = {addon.get("id"): addon for addon in catalog}
     fingerprints = {}
 

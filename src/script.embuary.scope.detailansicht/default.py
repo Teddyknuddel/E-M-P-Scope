@@ -1,3 +1,4 @@
+import json
 import sys
 
 import xbmc
@@ -6,12 +7,53 @@ import xbmcgui
 from library_ok import library_action
 
 
-from first_run import open_embycon
+from first_run import EMBYCON, EMBYCON_REPOSITORY, open_embycon
+
+
+def install_embycon_repository():
+    if not xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON_REPOSITORY})"):
+        action = "EnableAddon" if xbmc.getCondVisibility(f"System.HasAddon({EMBYCON_REPOSITORY})") else "InstallAddon"
+        xbmc.executebuiltin(f"{action}({EMBYCON_REPOSITORY})", True)
+    return xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON_REPOSITORY})")
+
+
+def wait_for_embycon():
+    request = json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "Addons.GetAddons",
+        "params": {"type": "xbmc.python.pluginsource", "installed": False},
+    })
+    monitor = xbmc.Monitor()
+    for _ in range(24):
+        addons = json.loads(xbmc.executeJSONRPC(request)).get("result", {}).get("addons", [])
+        if any(addon.get("addonid") == EMBYCON for addon in addons):
+            return True
+        if monitor.waitForAbort(0.5):
+            break
+    return False
+
+
+def browse_embycon_repository():
+    xbmc.executebuiltin(f"ActivateWindow(AddonBrowser,addons://{EMBYCON_REPOSITORY}/,return)")
 
 
 def install_embycon(startup_window=None):
-    xbmc.executebuiltin("InstallAddon(plugin.video.embycon)", True)
-    if xbmc.getCondVisibility("System.AddonIsEnabled(plugin.video.embycon)"):
+    if not install_embycon_repository():
+        if startup_window is not None:
+            xbmc.executebuiltin("SetFocus(401)")
+        return
+    if xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON})"):
+        open_embycon(startup_window)
+        return
+    if xbmc.getCondVisibility(f"System.HasAddon({EMBYCON})"):
+        xbmc.executebuiltin(f"EnableAddon({EMBYCON})", True)
+    else:
+        xbmc.executebuiltin("UpdateAddonRepos", True)
+        if wait_for_embycon():
+            xbmc.executebuiltin(f"InstallAddon({EMBYCON})", True)
+        elif not xbmc.Monitor().abortRequested():
+            browse_embycon_repository()
+            return
+    if xbmc.getCondVisibility(f"System.AddonIsEnabled({EMBYCON})"):
         open_embycon(startup_window)
     elif startup_window is not None:
         xbmc.executebuiltin("SetFocus(401)")
@@ -24,6 +66,9 @@ if __name__ == "__main__":
         open_directory(int(sys.argv[1]), sys.argv[2])
     elif sys.argv[1:2] == ["install-embycon"]:
         install_embycon(next(iter(sys.argv[2:]), None))
+    elif sys.argv[1:] == ["install-embycon-repository"]:
+        if install_embycon_repository():
+            browse_embycon_repository()
     elif sys.argv[1:] == ["open-embycon"]:
         open_embycon()
     elif sys.argv[1:] == ["library-ok"]:
