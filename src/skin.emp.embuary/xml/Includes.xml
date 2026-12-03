@@ -52,7 +52,9 @@
 
 	<expression name="BlurVignette">[Skin.HasSetting(BlurEnabled) + !String.IsEmpty(Window(home).Property(listitem_blurred)) + ![[Player.HasVideo | Player.HasGame] + !Skin.HasSetting(HideBackgroundPlayback)]]</expression>
 
-	<expression name="HomeFanart">Window.Is(home) + !Skin.HasSetting(HideBackground) + [[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !String.IsEmpty(Control.GetLabel(100000)) + ![Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))] + ![Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Control.GetLabel(100001))]</expression>
+	<!-- Home widgets use control IDs 200-230 in WidgetCallTemplate. -->
+	<expression name="HomeWidgetFocus">Window.Is(home) + [Control.HasFocus(101) | [Integer.IsGreater(System.CurrentControlID,199) + !Integer.IsGreater(System.CurrentControlID,230)]]</expression>
+	<expression name="HomeFanart">$EXP[HomeWidgetFocus] + !Skin.HasSetting(HideBackground) + $EXP[ShowBackgroundImage]</expression>
 	<expression name="ShowBackgroundImage">[[!Player.HasVideo + !Player.HasGame] | Skin.HasSetting(HideBackgroundPlayback)] + !Window.Is(tvguide) + !String.IsEmpty(Control.GetLabel(100000))</expression>
 	<expression name="HasCustomFanartOpacity">!String.IsEmpty(Skin.String(FanartOpacityTint))</expression>
 	<expression name="CustomFanartBackground">[$EXP[ShowBackgroundImage] + $EXP[HasCustomFanartOpacity]]</expression>
@@ -120,7 +122,7 @@
 
 	<expression name="HolidayTheme4">false</expression>
 
-	<expression name="HideBackground">[Window.IsVisible(eventlog) | Window.IsVisible(settings.xml) | Window.IsVisible(settingscategory.xml) | Window.IsVisible(1114) | Window.IsVisible(systeminfo) | Window.IsVisible(skinsettings) | Window.IsVisible(addonsettings) | Window.IsVisible(filemanager) | Window.IsVisible(profiles) | Window.IsVisible(weather) | Window.IsVisible(pvrguideinfo)]</expression>
+	<expression name="HideBackground">[Window.IsVisible(eventlog) | Window.IsVisible(settings.xml) | Window.IsVisible(settingscategory.xml) | Window.IsVisible(1114) | Window.IsVisible(systeminfo) | Window.IsVisible(skinsettings) | Window.IsVisible(addonbrowser) | Window.IsVisible(1123) | Window.IsVisible(programs) | Window.IsVisible(addoninformation) | Window.IsVisible(addonsettings) | Window.IsVisible(filemanager) | Window.IsVisible(profiles) | Window.IsVisible(weather) | Window.IsVisible(pvrguideinfo)]</expression>
 
 	<expression name="InfoDialogActive">[Window.IsVisible(musicinformation) | Window.IsVisible(movieinformation) | Window.IsVisible(addoninformation) | Window.IsVisible(pvrguideinfo) | Window.IsVisible(pvrrecordinginfo) | Window.IsVisible(fullscreeninfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(1115) | Window.IsVisible(subtitlesearch) | Window.IsVisible(favourites)]</expression>
 
