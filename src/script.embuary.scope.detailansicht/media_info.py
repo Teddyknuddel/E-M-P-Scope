@@ -59,18 +59,18 @@ def coreelec():
 def hdr_label(stream, show_dv_details):
     hint = " ".join(str(stream.get(key) or "") for key in
                     ("ExtendedVideoType", "ExtendedVideoSubType", "VideoRangeType", "Hdrtype", "DisplayTitle"))
-    if re.search(r"dolby\s*vision|dovi|\bdv\b", hint, re.IGNORECASE):
+    profile = str(stream.get("DoviProfile") or stream.get("DvProfile") or "")
+    if profile or re.search(r"dolby\s*vision|dovi|\bdv\b", hint, re.IGNORECASE):
         if show_dv_details:
             match = re.search(r"doviprofile(\d)(\d)|(?:dolby\s*vision|dovi|\bdv)\s*(?:profile|profil|p)?\s*(\d)(?:\.(\d))?",
                               hint, re.IGNORECASE)
-            profile = str(stream.get("DoviProfile") or stream.get("DvProfile") or "")
             if match:
                 major = match[1] or match[3]
                 minor = match[2] or match[4]
                 profile = f"{major}.{minor}" if minor else major
-            explicit_layer = re.search(r"\b(FEL|MEL)\b", hint, re.IGNORECASE)
+            layers = {value.upper() for value in re.findall(r"\b(?:FEL|MEL)\b", hint, re.IGNORECASE)}
             if profile and re.fullmatch(r"\d(?:\.\d)?", profile):
-                layer = f" {explicit_layer[1].upper()}" if explicit_layer and profile.split(".")[0] == "7" else ""
+                layer = f" {next(iter(layers))}" if len(layers) == 1 and profile.split(".")[0] == "7" else ""
                 return f"Dolby Vision {profile}{layer}"
         return "Dolby Vision"
     if re.search(r"hdr10(?:\+|plus)", hint, re.IGNORECASE):
