@@ -83,3 +83,27 @@ def update_embycon_setup(home):
     if not home.getProperty(READY):
         home.setProperty(READY, "true")
         home.setProperty("EmbuaryWidgetUpdate", str(time_ns()))
+
+
+def refresh_startup_widgets(home, *, embycon):
+    refresh_properties = {
+        "W_NextUp": "EmpScopeNextUpRefresh",
+        "W_EmbyCon_NextUp": "EmpScopeNextUpRefresh",
+        "W_NewEpisodes": "EmpScopeNewSeriesRefresh",
+        "W_EmbyCon_NewEpisodes": "EmpScopeNewSeriesRefresh",
+        "W_InProgressMedia": "EmpScopeInProgressRefresh",
+        "W_EmbyCon_InProgressMedia": "EmpScopeInProgressRefresh",
+    }
+    pending = set()
+    for position in range(1, 32):
+        widget = xbmc.getInfoLabel(f"Skin.String(home_widget_pos_{position})")
+        property_name = refresh_properties.get(widget)
+        if not property_name or widget.startswith("W_EmbyCon_") != embycon:
+            continue
+        control = 199 + position
+        if not xbmc.getCondVisibility(
+            f"Integer.IsGreater(Container({control}).NumItems,0) | Container({control}).IsUpdating"
+        ):
+            pending.add(property_name)
+    for property_name in pending:
+        home.setProperty(property_name, str(time_ns()))
