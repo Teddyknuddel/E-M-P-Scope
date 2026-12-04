@@ -17,8 +17,8 @@ import xbmcvfs
 
 TICKS_PER_SECOND = 10_000_000
 IMAGE_WIDTH = 384
-EXTRACTION_BUDGET = 180
 CHAPTER_TIMEOUT = 20
+SMB_CHAPTER_TIMEOUT = 30
 
 
 def ffmpeg_path():
@@ -170,12 +170,20 @@ def fill_chapter_images(path, chapters, runtime, *, on_progress=None, keep_gener
             if image:
                 continue
             end = chapters[index + 1][0] if index + 1 < len(chapters) else runtime
-            available = (end - ticks) / TICKS_PER_SECOND if end is not None else 5
+            available = (end - ticks) / TICKS_PER_SECOND if end is not None else 12
             if available < 0.75:
-                continue
-            offset = min(1.0, available / 4)
-            start = ticks / TICKS_PER_SECOND + offset
-            duration = min(4.0, available - offset)
+                if index + 1 < len(chapters) or ticks < 2 * TICKS_PER_SECOND:
+                    continue
+                # A final marker can sit at EOF; sample just before it.
+                boundary = min(ticks, end) / TICKS_PER_SECOND
+                if boundary < 2:
+                    continue
+                start = boundary - 2
+                duration = 1.5
+            else:
+                offset = min(1.0, available / 4)
+                start = ticks / TICKS_PER_SECOND + offset
+                duration = min(10.0, available - offset)
             key = hashlib.sha256(f"{identity}\0{ticks}\0{end}".encode()).hexdigest()
             destination = directory / f"{key}.jpg"
             if destination.is_file():
@@ -186,14 +194,13 @@ def fill_chapter_images(path, chapters, runtime, *, on_progress=None, keep_gener
         if on_progress:
             on_progress(result)
         if executable and pending and keep_generating():
-            deadline = monotonic() + EXTRACTION_BUDGET
+            timeout = SMB_CHAPTER_TIMEOUT if path.startswith("smb://") else CHAPTER_TIMEOUT
             with video_input(path) as source:
                 for index, start, duration, destination in pending:
-                    remaining = deadline - monotonic()
-                    if remaining <= 0 or not keep_generating():
+                    if not keep_generating():
                         break
-                    image = extract_image(executable, source, start, duration,
-                                          min(CHAPTER_TIMEOUT, remaining), keep_generating)
+                    image = extract_image(executable, source, start, duration, timeout,
+                                          keep_generating)
                     if image:
                         save_image(destination, image)
                         ticks, name, _ = result[index]
