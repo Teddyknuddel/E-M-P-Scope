@@ -43,7 +43,10 @@ jobs:
 
   publish:
     name: Kodi-Dateiquelle und Release veröffentlichen
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master'
+    if: >-
+      github.ref == 'refs/heads/master' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.publish) ||
+       (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Publish E.M.P. Scope 0.1.43 via Kodi repository')))
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -52,6 +55,7 @@ jobs:
     permissions:
       contents: write
       pages: write
+      actions: read
       id-token: write
     environment: github-pages
     steps:
@@ -73,7 +77,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Auf die Bereitstellung des Pages-Artefakts warten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\").id" | grep -q '[0-9]'; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "GitHub Pages artifact metadata is not available."
+          exit 1
       - uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Öffentliche Kodi-Dateiquelle prüfen
         run: |
           for attempt in $(seq 1 12); do
