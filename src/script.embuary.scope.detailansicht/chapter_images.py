@@ -11,12 +11,14 @@ from threading import Thread
 from time import monotonic
 from uuid import uuid4
 
+import xbmc
 import xbmcvfs
 
 
 TICKS_PER_SECOND = 10_000_000
 IMAGE_WIDTH = 384
-EXTRACTION_BUDGET = 15
+EXTRACTION_BUDGET = 180
+CHAPTER_TIMEOUT = 20
 
 
 def ffmpeg_path():
@@ -95,7 +97,7 @@ def video_input(path):
             thread.join()
 
 
-def extract_image(executable, source, start, duration, timeout):
+def extract_image(executable, source, start, duration, timeout, keep_generating):
     video_filter = (
         f"fps=2,scale={IMAGE_WIDTH}:-2,format=yuv420p,"
         "blackframe=amount=0:threshold=24,"
@@ -108,14 +110,34 @@ def extract_image(executable, source, start, duration, timeout):
         "-vf", video_filter, "-frames:v", "1", "-threads", "1", "-f", "image2pipe",
         "-c:v", "mjpeg", "-q:v", "4", "pipe:1",
     ]
+    deadline = monotonic() + timeout
     try:
-        result = subprocess.run(
-            command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=timeout,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), check=True,
-        )
-    except (OSError, subprocess.SubprocessError):
+        with subprocess.Popen(
+            command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        ) as process:
+            try:
+                while keep_generating():
+                    remaining = deadline - monotonic()
+                    if remaining <= 0:
+                        xbmc.log("E.M.P. Scope: FFmpeg-Kapitelbild hat das Zeitlimit erreicht",
+                                 xbmc.LOGDEBUG)
+                        return b""
+                    try:
+                        image, _ = process.communicate(timeout=min(remaining, 0.25))
+                    except subprocess.TimeoutExpired:
+                        continue
+                    if process.returncode:
+                        return b""
+                    break
+                else:
+                    return b""
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.communicate()
+    except OSError:
         return b""
-    image = result.stdout
     return image if image.startswith(b"\xff\xd8") and image.endswith(b"\xff\xd9") else b""
 
 
@@ -131,10 +153,11 @@ def save_image(destination, image):
             path.unlink(missing_ok=True)
 
 
-def fill_chapter_images(path, chapters, runtime):
-    executable = ffmpeg_path()
-    if not executable:
-        return chapters
+def fill_chapter_images(path, chapters, runtime, *, on_progress=None, keep_generating=None,
+                        capture=True):
+    keep_generating = keep_generating or (lambda: True)
+    executable = ffmpeg_path() if capture else None
+    result = list(chapters)
     directory = Path(xbmcvfs.translatePath(
         "special://profile/addon_data/script.embuary.scope.detailansicht/chapters"
     ))
@@ -142,7 +165,6 @@ def fill_chapter_images(path, chapters, runtime):
         directory.mkdir(parents=True, exist_ok=True)
         stat = xbmcvfs.Stat(path)
         identity = f"{path}\0{stat.st_size()}\0{stat.st_mtime()}"
-        result = list(chapters)
         pending = []
         for index, (ticks, name, image) in enumerate(chapters):
             if image:
@@ -161,18 +183,23 @@ def fill_chapter_images(path, chapters, runtime):
             else:
                 pending.append((index, start, duration, destination))
 
-        if pending:
+        if on_progress:
+            on_progress(result)
+        if executable and pending and keep_generating():
             deadline = monotonic() + EXTRACTION_BUDGET
             with video_input(path) as source:
                 for index, start, duration, destination in pending:
                     remaining = deadline - monotonic()
-                    if remaining <= 0:
+                    if remaining <= 0 or not keep_generating():
                         break
-                    image = extract_image(executable, source, start, duration, min(5, remaining))
+                    image = extract_image(executable, source, start, duration,
+                                          min(CHAPTER_TIMEOUT, remaining), keep_generating)
                     if image:
                         save_image(destination, image)
                         ticks, name, _ = result[index]
                         result[index] = (ticks, name, str(destination))
-        return result
+                        if on_progress:
+                            on_progress(result)
     except (OSError, RuntimeError):
-        return chapters
+        pass
+    return result
