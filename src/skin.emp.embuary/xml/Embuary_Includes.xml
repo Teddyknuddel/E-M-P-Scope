@@ -1428,9 +1428,8 @@
 			<control type="radiobutton" id="$PARAM[id]12">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31199]</label>
-				<onclick condition="!Skin.HasSetting(ViewEpisodeToggle)">Skin.ToggleSetting(ViewEpisodeToggle)</onclick>
 				<onclick>Container.SetViewMode(55)</onclick>
-				<selected>Control.IsVisible(55) + Skin.HasSetting(ViewEpisodeToggle)</selected>
+				<selected>Control.IsVisible(55)</selected>
 				<visible>$EXP[EpisodeViewVisible]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]13">
@@ -1457,9 +1456,8 @@
 			<control type="radiobutton" id="$PARAM[id]16">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[537]</label>
-				<onclick condition="Skin.HasSetting(ViewEpisodeToggle) + !Window.IsVisible(MyPVRRecordings.xml) + !Window.IsVisible(tvchannels)">Skin.ToggleSetting(ViewEpisodeToggle)</onclick>
 				<onclick>Container.SetViewMode(59)</onclick>
-				<selected>Control.IsVisible(59) + [!Skin.HasSetting(ViewEpisodeToggle) | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(tvchannels)]</selected>
+				<selected>Control.IsVisible(59)</selected>
 				<visible>$EXP[EpisodeViewVisible] | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(tvchannels)</visible>
 			</control>
 		</definition>
