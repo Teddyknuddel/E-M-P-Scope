@@ -85,12 +85,14 @@ def update_embycon_setup(home):
         home.setProperty("EmbuaryWidgetUpdate", str(time_ns()))
 
 
-def refresh_startup_series_widgets(home):
+def refresh_startup_widgets(home):
     refresh_properties = {
         "W_NextUp": "EmpScopeNextUpRefresh",
         "W_EmbyCon_NextUp": "EmpScopeNextUpRefresh",
         "W_NewEpisodes": "EmpScopeNewSeriesRefresh",
         "W_EmbyCon_NewEpisodes": "EmpScopeNewSeriesRefresh",
+        "W_InProgressMedia": "EmpScopeInProgressRefresh",
+        "W_EmbyCon_InProgressMedia": "EmpScopeInProgressRefresh",
     }
     embycon_ready = bool(home.getProperty(READY))
     pending = set()

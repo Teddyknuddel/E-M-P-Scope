@@ -10,7 +10,7 @@ import xbmcvfs
 
 from episode_playback import EpisodePlayback
 from first_run import (
-    NO_MODAL_DIALOG, configure_library_keymap, configure_video_action, refresh_startup_series_widgets,
+    NO_MODAL_DIALOG, configure_library_keymap, configure_video_action, refresh_startup_widgets,
     update_embycon_setup,
 )
 from details import COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
@@ -92,7 +92,7 @@ def run():
             if (next_widget_retry is not None and monotonic() >= next_widget_retry
                     and xbmc.getCondVisibility("Window.IsActive(home)")
                     and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG):
-                refresh_startup_series_widgets(home)
+                refresh_startup_widgets(home)
                 delay = next(widget_retry_delays, None)
                 next_widget_retry = monotonic() + delay if delay is not None else None
         if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
