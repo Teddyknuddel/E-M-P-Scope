@@ -8,6 +8,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 import xbmc
 import xbmcaddon
 import xbmcgui
+import xbmcvfs
 
 from details import COLLECTION_MARKER, COLLECTION_VIEW, is_embuary_4k
 
@@ -129,14 +130,52 @@ def find_season(server, user_id, token, episode_id, opener=None, *, include_post
     return cards, headline, poster
 
 
+def chapter_file_path(item, server, user_id, token, item_id, opener):
+    sources = item.get("MediaSources") or []
+    if len(sources) > 1:
+        # The detail view does not yet know which version the user will play.
+        return ""
+    if len(sources) == 1:
+        path = accessible_chapter_path(sources[0].get("Path"))
+        if path:
+            return path
+
+    params = urlencode({"UserId": user_id})
+    request = Request(f"{server}/emby/Items/{item_id}/PlaybackInfo?{params}",
+                      headers={"X-Emby-Token": token})
+    try:
+        with opener.open(request, timeout=4) as response:
+            sources = json.load(response).get("MediaSources") or []
+    except (OSError, ValueError):
+        return ""
+    if len(sources) != 1:
+        return ""
+    return accessible_chapter_path(sources[0].get("Path"))
+
+
+def accessible_chapter_path(value):
+    path = (value or "").strip().replace("\\", "/")
+    if path.startswith("//"):
+        path = "smb://" + path[2:]
+    if not (path.startswith(("/", "smb://")) or re.match(r"[A-Za-z]:/", path)):
+        return ""
+    if xbmcvfs.exists(path):
+        return path
+    return ""
+
+
 def find_chapters(server, user_id, token, item_id, opener=None):
-    item = fetch_item(server, user_id, token, item_id, opener or build_opener(NoRedirect()), "Chapters")
+    opener = opener or build_opener(NoRedirect())
+    item = fetch_item(server, user_id, token, item_id, opener, "Chapters,MediaSources")
     chapters = []
+    native_path = None
+    chapter_number = 0
     for position, chapter in enumerate(item.get("Chapters") or []):
+        if chapter.get("MarkerType") not in (None, "", "Chapter", 0):
+            continue
+        chapter_number += 1
         ticks = chapter.get("StartPositionTicks")
         if type(ticks) is not int or ticks < 0:
-            continue
-        if chapter.get("MarkerType") not in (None, "", "Chapter", 0):
             continue
         index = chapter.get("ChapterIndex", position)
         name = (chapter.get("Name") or "").strip() or f"Kapitel {len(chapters) + 1}"
@@ -145,9 +184,13 @@ def find_chapters(server, user_id, token, item_id, opener=None):
         if type(index) is int and index >= 0 and tag:
             params = urlencode({"Tag": tag, "MaxWidth": 380})
             image_url = f"{server}/emby/Items/{item_id}/Images/Chapter/{index}?{params}"
+        else:
+            if native_path is None:
+                native_path = chapter_file_path(item, server, user_id, token, item_id, opener)
+            if native_path:
+                image_url = f"chapter://{native_path}/{chapter_number}"
         chapters.append((ticks, name, image_url))
     return sorted(chapters, key=lambda chapter: chapter[0])
-
 
 def choose_chapter(dialog, item_id, chapters):
     if not chapters:
