@@ -1,4 +1,3 @@
-import ctypes
 import os
 import sys
 from pathlib import Path
@@ -9,13 +8,12 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from first_run import NO_MODAL_DIALOG, READY, startup_widget_positions
+from first_run import NO_MODAL_DIALOG, READY
 
 
 SKIN_ID = "skin.emp.embuary"
 DETAILS_ID = "script.embuary.scope.detailansicht"
 WATCHED_ADDONS = (SKIN_ID, DETAILS_ID, "script.embuary.scope.helper", "plugin.video.embycon")
-RECOVERY_WIDGETS = {"W_NextUp", "W_EmbyCon_NextUp", "W_NewEpisodes", "W_EmbyCon_NewEpisodes"}
 BUSY_WINDOWS = (
     "Window.IsVisible(progressdialog) | Window.IsVisible(extendedprogressdialog) | "
     "Window.IsVisible(busydialog) | Window.IsVisible(busydialognocancel) | "
@@ -26,6 +24,7 @@ BUSY_WINDOWS = (
 def kodi_process():
     """Return a stable process ID and age, including across Python service restarts."""
     if sys.platform == "win32":
+        import ctypes
         from ctypes import wintypes
 
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -66,7 +65,7 @@ def claim_kodi_session():
         except OSError:
             pass
 
-    if 0 <= age < 45:
+    if 0 <= age < 120:
         return time() - age
     return None
 
@@ -90,17 +89,22 @@ class StartupReload:
     def __init__(self, monitor, home):
         self.monitor = monitor
         self.home = home
-        self.ready_at = None
+        self.home_since = None
         self.expires = None
         try:
             self.boot_started = claim_kodi_session()
             if self.boot_started is not None:
                 self.addons = installed_addons()
                 if all(modified < self.boot_started for _, _, modified in self.addons):
-                    self.expires = monotonic() + 150
-        except (OSError, ValueError, RuntimeError, IndexError, AttributeError):
-            xbmc.log("E.M.P. Scope: Startseiten-Neuladen konnte nicht sicher vorbereitet werden",
-                     xbmc.LOGDEBUG)
+                    self.expires = monotonic() + 180
+                    xbmc.log("E.M.P. Scope: Automatisches Neuladen nach Kodi-Kaltstart vorgemerkt",
+                             xbmc.LOGINFO)
+                else:
+                    xbmc.log("E.M.P. Scope: Neuladen übersprungen, Add-on-Installation im Kodi-Prozess",
+                             xbmc.LOGINFO)
+        except (OSError, ValueError, RuntimeError, IndexError, AttributeError, ImportError):
+            xbmc.log("E.M.P. Scope: Kodi-Kaltstart konnte nicht sicher erkannt werden",
+                     xbmc.LOGWARNING)
 
     def update(self, skin, player):
         if self.expires is None:
@@ -109,37 +113,26 @@ class StartupReload:
         now = monotonic()
         if now >= self.expires:
             self.expires = None
+            xbmc.log("E.M.P. Scope: Kein sicherer Zeitpunkt zum Neuladen beim Kodi-Start",
+                     xbmc.LOGINFO)
             return
-        if (skin != SKIN_ID or not xbmc.getCondVisibility("Window.IsActive(home)")
+
+        if (skin != SKIN_ID or xbmcgui.getCurrentWindowId() != 10000
                 or xbmcgui.getCurrentWindowDialogId() != NO_MODAL_DIALOG
                 or xbmc.getCondVisibility(BUSY_WINDOWS) or player.isPlaying()
                 or xbmc.getCondVisibility("Skin.HasSetting(EmpScopeEmbyConLoginPending)")):
-            self.ready_at = None
+            self.home_since = None
             return
 
-        controls = []
-        for position, widget in startup_widget_positions():
-            if widget not in RECOVERY_WIDGETS:
-                continue
-            needs_embycon = widget.startswith("W_EmbyCon_") or (
-                widget == "W_NextUp" and not xbmc.getCondVisibility("Library.HasContent(tvshows)")
-            )
-            if needs_embycon and not self.home.getProperty(READY):
-                self.ready_at = None
-                return
-            controls.append(199 + position)
-        if not controls:
+        if self.home_since is None:
+            self.home_since = now
             return
-        if all(xbmc.getCondVisibility(f"Integer.IsGreater(Container({control}).NumItems,0)")
-               for control in controls):
-            self.expires = None
-            return
-        if self.ready_at is None:
-            self.ready_at = now
-            return
-        if (now - self.ready_at < 20 or not xbmc.getCondVisibility("System.IdleTime(5)")
-                or any(xbmc.getCondVisibility(f"Container({control}).IsUpdating")
-                       for control in controls)):
+
+        # A stuck widget can stay "updating" until a full skin refresh.
+        # Wait on the main window and connection instead of those widget states.
+        delay = 12 if (self.home.getProperty(READY)
+                       or not xbmc.getCondVisibility("System.AddonIsEnabled(plugin.video.embycon)")) else 40
+        if now - self.home_since < delay:
             return
 
         self.expires = None

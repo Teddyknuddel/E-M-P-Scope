@@ -1,18 +1,14 @@
 import json
 import re
 from datetime import timedelta
-from time import monotonic
 from urllib.error import URLError
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from uuid import uuid4
 
 import xbmc
 import xbmcaddon
 import xbmcgui
-import xbmcvfs
 
-from chapter_images import fill_chapter_images
 from details import COLLECTION_MARKER, COLLECTION_VIEW, is_embuary_4k
 
 
@@ -133,44 +129,9 @@ def find_season(server, user_id, token, episode_id, opener=None, *, include_post
     return cards, headline, poster
 
 
-def chapter_file_path(item, server, user_id, token, item_id, opener):
-    sources = item.get("MediaSources") or []
-    if len(sources) > 1:
-        # The detail view does not yet know which version the user will play.
-        return ""
-    if len(sources) == 1:
-        path = accessible_chapter_path(sources[0].get("Path"))
-        if path:
-            return path
-
-    params = urlencode({"UserId": user_id})
-    request = Request(f"{server}/emby/Items/{item_id}/PlaybackInfo?{params}",
-                      headers={"X-Emby-Token": token})
-    try:
-        with opener.open(request, timeout=4) as response:
-            sources = json.load(response).get("MediaSources") or []
-    except (OSError, ValueError):
-        return ""
-    if len(sources) != 1:
-        return ""
-    return accessible_chapter_path(sources[0].get("Path"))
-
-
-def accessible_chapter_path(value):
-    path = (value or "").strip().replace("\\", "/")
-    if path.startswith("//"):
-        path = "smb://" + path[2:]
-    if not (path.startswith(("/", "smb://")) or re.match(r"[A-Za-z]:/", path)):
-        return ""
-    if xbmcvfs.exists(path):
-        return path
-    return ""
-
-
-def find_chapters(server, user_id, token, item_id, opener=None, *, on_progress=None,
-                  keep_generating=None, capture=True):
+def find_chapters(server, user_id, token, item_id, opener=None):
     opener = opener or build_opener(NoRedirect())
-    item = fetch_item(server, user_id, token, item_id, opener, "Chapters,MediaSources")
+    item = fetch_item(server, user_id, token, item_id, opener, "Chapters")
     chapters = []
     for position, chapter in enumerate(item.get("Chapters") or []):
         if chapter.get("MarkerType") not in (None, "", "Chapter", 0):
@@ -187,15 +148,7 @@ def find_chapters(server, user_id, token, item_id, opener=None, *, on_progress=N
             image_url = f"{server}/emby/Items/{item_id}/Images/Chapter/{index}?{params}"
         chapters.append((ticks, name, image_url))
 
-    chapters.sort(key=lambda chapter: chapter[0])
-    if any(not image for _, _, image in chapters):
-        path = chapter_file_path(item, server, user_id, token, item_id, opener)
-        if path:
-            runtime = item.get("RunTimeTicks")
-            return fill_chapter_images(path, chapters, runtime if type(runtime) is int else None,
-                                       on_progress=on_progress, keep_generating=keep_generating,
-                                       capture=capture)
-    return chapters
+    return sorted(chapters, key=lambda chapter: chapter[0])
 
 
 def choose_chapter(dialog, item_id, chapters):
@@ -354,53 +307,6 @@ def emby_session():
     return server, user_id, token
 
 
-def show_chapter_row(session, item_id):
-    dialog = xbmcgui.Window(12003)
-    home = xbmcgui.Window(10000)
-    monitor = xbmc.Monitor()
-    player = xbmc.Player()
-    token = uuid4().hex
-    home.setProperty("EmbuaryChapterWorker", token)
-    last_refresh = 0
-
-    def keep_generating():
-        return (home.getProperty("EmbuaryChapterWorker") == token
-                and not monitor.abortRequested() and not player.isPlayingVideo())
-
-    def is_current():
-        return (home.getProperty("EmbuaryChapterWorker") == token
-                and xbmc.getCondVisibility("Window.IsVisible(movieinformation)")
-                and xbmc.getInfoLabel("ListItem.Property(id)") == item_id)
-
-    def publish(chapters, force=False):
-        nonlocal last_refresh
-        if not chapters or not is_current():
-            return
-        data = json.dumps(chapters)
-        current_item = dialog.getProperty("EmbuaryChapterItem") == item_id
-        if current_item:
-            if dialog.getProperty("EmbuaryChapterData") == data:
-                return
-            if (xbmc.getCondVisibility("Control.HasFocus(620)")
-                    or (not force and monotonic() - last_refresh < 15)):
-                return
-            # The existing skin uses this property in the chapter directory URL.
-            dialog.clearProperty("EmbuaryChapterItem")
-            monitor.waitForAbort(0.25)
-            if not is_current():
-                return
-        dialog.setProperty("EmbuaryChapterData", data)
-        dialog.setProperty("EmbuaryChapterItem", item_id)
-        last_refresh = monotonic()
-
-    try:
-        result = find_chapters(*session, item_id, on_progress=publish, keep_generating=keep_generating)
-        publish(result, force=True)
-    finally:
-        if home.getProperty("EmbuaryChapterWorker") == token:
-            home.clearProperty("EmbuaryChapterWorker")
-
-
 def show_metadata(action, item_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
         return
@@ -415,12 +321,11 @@ def show_metadata(action, item_id):
             return
         if action == "collection":
             result = collection_cards(*session, item_id)
-        elif action == "chapter-row":
-            show_chapter_row(session, item_id)
-            return
-        elif dialog:
-            choose_chapter(dialog, item_id, find_chapters(*session, item_id, capture=False))
-            return
+        elif action in ("chapters", "chapter-row"):
+            result = find_chapters(*session, item_id)
+            if dialog:
+                choose_chapter(dialog, item_id, result)
+                return
         else:
             result = find_season(*session, item_id,
                                  include_poster=not xbmc.getInfoLabel("ListItem.Art(season.poster)"))
@@ -436,12 +341,16 @@ def show_metadata(action, item_id):
         return
     current_id = xbmc.getInfoLabel("ListItem.Property(id)")
     if (not xbmc.getCondVisibility("Window.IsVisible(movieinformation)")
-            or (current_id and current_id != item_id)):
+            or (current_id and current_id != item_id)
+            or (action == "chapter-row" and current_id != item_id)):
         return
     window = xbmcgui.Window(12003)
     if action == "collection":
         window.setProperty("EmbuaryDetailsCollectionData", json.dumps(result))
         window.setProperty("EmbuaryDetailsMovieId", item_id)
+    elif action == "chapter-row":
+        window.setProperty("EmbuaryChapterData", json.dumps(result))
+        window.setProperty("EmbuaryChapterItem", item_id)
     else:
         cards, headline, poster = result
         window.setProperty("EmbuaryDetailsSeasonHeadline", headline)
