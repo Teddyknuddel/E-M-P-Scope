@@ -31,9 +31,40 @@ def is_collection_folder(path):
     return marked or (media_type == "boxset" and query.get("mode") == ["GET_CONTENT"])
 
 
+BIG_LIST_VIEW = 59
 POSTER_VIEW = 60
 POSTER_VIEW_AVAILABLE = 6099
 VIDEO_WINDOW = 10025
+
+
+def is_season_episode_folder(path):
+    try:
+        folder = urlsplit(path)
+        if folder.scheme == "videodb" and folder.netloc == "tvshows":
+            return re.fullmatch(r"/titles/[0-9]+/[0-9]+/?", folder.path) is not None
+        if folder.scheme != "plugin" or folder.netloc != "plugin.video.embycon":
+            return False
+        query = parse_qs(folder.query)
+        if query.get("mode") != ["GET_CONTENT"]:
+            return False
+        media_type = query.get("media_type", [""])[0].casefold()
+        if media_type in ("season", "series"):
+            # EmbyCon can flatten a series into a list of episodes.
+            return True
+        source = urlsplit(query.get("url", [""])[0])
+        return (source.path.casefold().endswith("/episodes")
+                and any(key.casefold() == "seasonid" for key in parse_qs(source.query)))
+    except ValueError:
+        return False
+
+
+def default_view(path):
+    if (xbmc.getCondVisibility("Container.Content(episodes)")
+            and is_season_episode_folder(path)):
+        return BIG_LIST_VIEW
+    if xbmc.getCondVisibility(f"Control.IsVisible({POSTER_VIEW_AVAILABLE})"):
+        return POSTER_VIEW
+    return None
 
 
 def stored_view_paths(path):
@@ -112,13 +143,14 @@ def run():
                 else:
                     video_window.clearProperty(COLLECTION_VIEW_ACTIVE)
             elif (path and path != checked_path
-                  and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG
-                  and xbmc.getCondVisibility(f"Control.IsVisible({POSTER_VIEW_AVAILABLE})")):
-                saved = has_saved_view(path, skin)
-                if saved is not None:
-                    checked_path = path
-                if saved is False and not xbmc.getCondVisibility(f"Control.IsVisible({POSTER_VIEW})"):
-                    xbmc.executebuiltin(f"Container.SetViewMode({POSTER_VIEW})", True)
+                  and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG):
+                view = default_view(path)
+                if view is not None:
+                    saved = has_saved_view(path, skin)
+                    if saved is not None:
+                        checked_path = path
+                    if saved is False and not xbmc.getCondVisibility(f"Control.IsVisible({view})"):
+                        xbmc.executebuiltin(f"Container.SetViewMode({view})", True)
         else:
             previous_path = checked_path = ""
         if monitor.waitForAbort(0.5):

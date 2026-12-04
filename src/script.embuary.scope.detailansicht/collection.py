@@ -10,6 +10,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from chapter_images import fill_chapter_images
 from details import COLLECTION_MARKER, COLLECTION_VIEW, is_embuary_4k
 
 
@@ -168,12 +169,9 @@ def find_chapters(server, user_id, token, item_id, opener=None):
     opener = opener or build_opener(NoRedirect())
     item = fetch_item(server, user_id, token, item_id, opener, "Chapters,MediaSources")
     chapters = []
-    native_path = None
-    chapter_number = 0
     for position, chapter in enumerate(item.get("Chapters") or []):
         if chapter.get("MarkerType") not in (None, "", "Chapter", 0):
             continue
-        chapter_number += 1
         ticks = chapter.get("StartPositionTicks")
         if type(ticks) is not int or ticks < 0:
             continue
@@ -184,13 +182,16 @@ def find_chapters(server, user_id, token, item_id, opener=None):
         if type(index) is int and index >= 0 and tag:
             params = urlencode({"Tag": tag, "MaxWidth": 380})
             image_url = f"{server}/emby/Items/{item_id}/Images/Chapter/{index}?{params}"
-        else:
-            if native_path is None:
-                native_path = chapter_file_path(item, server, user_id, token, item_id, opener)
-            if native_path:
-                image_url = f"chapter://{native_path}/{chapter_number}"
         chapters.append((ticks, name, image_url))
-    return sorted(chapters, key=lambda chapter: chapter[0])
+
+    chapters.sort(key=lambda chapter: chapter[0])
+    if any(not image for _, _, image in chapters):
+        path = chapter_file_path(item, server, user_id, token, item_id, opener)
+        if path:
+            runtime = item.get("RunTimeTicks")
+            return fill_chapter_images(path, chapters, runtime if type(runtime) is int else None)
+    return chapters
+
 
 def choose_chapter(dialog, item_id, chapters):
     if not chapters:
