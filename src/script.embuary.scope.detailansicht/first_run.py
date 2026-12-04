@@ -85,6 +85,11 @@ def update_embycon_setup(home):
         home.setProperty("EmbuaryWidgetUpdate", str(time_ns()))
 
 
+def startup_widget_positions():
+    for position in range(1, 32):
+        yield position, xbmc.getInfoLabel(f"Skin.String(home_widget_pos_{position})")
+
+
 def refresh_startup_widgets(home, *, embycon):
     refresh_properties = {
         # The Home.NextUp override consumes the common reload property.
@@ -97,8 +102,7 @@ def refresh_startup_widgets(home, *, embycon):
     }
     pending = set()
     updating = set()
-    for position in range(1, 32):
-        widget = xbmc.getInfoLabel(f"Skin.String(home_widget_pos_{position})")
+    for position, widget in startup_widget_positions():
         property_name = refresh_properties.get(widget)
         if not property_name:
             continue

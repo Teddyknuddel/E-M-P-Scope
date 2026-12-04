@@ -9,6 +9,7 @@ import xbmcgui
 import xbmcvfs
 
 from episode_playback import EpisodePlayback
+from startup_reload import StartupReload
 from first_run import (
     NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, refresh_startup_widgets,
     update_embycon_setup,
@@ -108,6 +109,7 @@ def run():
     previous_path = ""
     checked_path = ""
     episode_player = EpisodePlayback(home)
+    startup_reload = StartupReload(monitor, home)
     library_keymap_checked = False
     widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
@@ -139,6 +141,7 @@ def run():
                             next_widget_retry[embycon] = (
                                 now + delay if delay is not None else float("inf")
                             )
+        startup_reload.update(skin, episode_player)
         if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
                 and video_window.getProperty(COLLECTION_VIEW_READY)):
             path = xbmc.getInfoLabel("Container.FolderPath")
