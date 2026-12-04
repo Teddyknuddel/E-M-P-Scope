@@ -578,7 +578,7 @@
 	</include>
 	<!-- NextUp -->
 	<include name="W_NextUp">
-		<param name="content" default="plugin://script.embuary.scope.helper/?info=getnextup&amp;reload=$INFO[Window(home).Property(EmbuaryWidgetUpdate)]" />
+		<param name="content" default="plugin://script.embuary.scope.helper/?info=getnextup&amp;reload=$INFO[Window(home).Property(EmbuaryWidgetUpdate)]$INFO[Window(home).Property(EmpScopeNextUpRefresh)]" />
 		<definition>
 			<include content="WideWidget">
 				<param name="id" value="$PARAM[id]" />
@@ -648,7 +648,7 @@
 			<param name="sublabel" value="$VAR[MediaSublabel]" />
 			<param name="widget_target" value="videos" />
 			<param name="limit" value="$VAR[WideWidgetLimit]" />
-			<param name="content" value="plugin://script.embuary.scope.helper/?info=getnewshows&amp;reload=$INFO[Window(home).Property(EmbuaryWidgetUpdate)]" />
+			<param name="content" value="plugin://script.embuary.scope.helper/?info=getnewshows&amp;reload=$INFO[Window(home).Property(EmbuaryWidgetUpdate)]$INFO[Window(home).Property(EmpScopeNewSeriesRefresh)]" />
 		</include>
 	</include>
 	<include name="W_EmbyCon_NewEpisodes">

@@ -1,6 +1,7 @@
 import re
 from contextlib import closing
 from pathlib import Path
+from time import monotonic
 from urllib.parse import parse_qs, urlsplit, urlunsplit
 
 import xbmc
@@ -9,7 +10,8 @@ import xbmcvfs
 
 from episode_playback import EpisodePlayback
 from first_run import (
-    NO_MODAL_DIALOG, configure_library_keymap, configure_video_action, update_embycon_setup,
+    NO_MODAL_DIALOG, configure_library_keymap, configure_video_action, refresh_startup_series_widgets,
+    update_embycon_setup,
 )
 from details import COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
@@ -76,6 +78,8 @@ def run():
     checked_path = ""
     episode_player = EpisodePlayback(home)
     library_keymap_checked = False
+    widget_retry_delays = iter((4, 8, 16))
+    next_widget_retry = monotonic() + next(widget_retry_delays)
     while not monitor.abortRequested():
         episode_player.update()
         skin = xbmc.getSkinDir()
@@ -85,6 +89,12 @@ def run():
                 configure_library_keymap()
                 library_keymap_checked = True
             update_embycon_setup(home)
+            if (next_widget_retry is not None and monotonic() >= next_widget_retry
+                    and xbmc.getCondVisibility("Window.IsActive(home)")
+                    and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG):
+                refresh_startup_series_widgets(home)
+                delay = next(widget_retry_delays, None)
+                next_widget_retry = monotonic() + delay if delay is not None else None
         if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
                 and video_window.getProperty(COLLECTION_VIEW_READY)):
             path = xbmc.getInfoLabel("Container.FolderPath")
