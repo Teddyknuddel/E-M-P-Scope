@@ -87,7 +87,8 @@ def update_embycon_setup(home):
 
 def refresh_startup_widgets(home, *, embycon):
     refresh_properties = {
-        "W_NextUp": "EmpScopeNextUpRefresh",
+        # The Home.NextUp override consumes the common reload property.
+        "W_NextUp": "EmbuaryWidgetUpdate",
         "W_EmbyCon_NextUp": "EmpScopeNextUpRefresh",
         "W_NewEpisodes": "EmpScopeNewSeriesRefresh",
         "W_EmbyCon_NewEpisodes": "EmpScopeNewSeriesRefresh",
@@ -95,15 +96,23 @@ def refresh_startup_widgets(home, *, embycon):
         "W_EmbyCon_InProgressMedia": "EmpScopeInProgressRefresh",
     }
     pending = set()
+    updating = set()
     for position in range(1, 32):
         widget = xbmc.getInfoLabel(f"Skin.String(home_widget_pos_{position})")
         property_name = refresh_properties.get(widget)
-        if not property_name or widget.startswith("W_EmbyCon_") != embycon:
+        if not property_name:
+            continue
+        uses_embycon = widget.startswith("W_EmbyCon_") or (
+            widget == "W_NextUp" and not xbmc.getCondVisibility("Library.HasContent(tvshows)")
+        )
+        if uses_embycon != embycon:
             continue
         control = 199 + position
-        if not xbmc.getCondVisibility(
-            f"Integer.IsGreater(Container({control}).NumItems,0) | Container({control}).IsUpdating"
-        ):
+        if xbmc.getCondVisibility(f"Container({control}).IsUpdating"):
+            updating.add(property_name)
+        elif not xbmc.getCondVisibility(f"Integer.IsGreater(Container({control}).NumItems,0)"):
             pending.add(property_name)
-    for property_name in pending:
-        home.setProperty(property_name, str(time_ns()))
+
+    for name in pending - updating:
+        home.setProperty(name, str(time_ns()))
+    return bool(pending - updating), bool(updating)

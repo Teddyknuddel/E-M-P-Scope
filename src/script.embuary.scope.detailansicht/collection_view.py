@@ -109,7 +109,7 @@ def run():
     checked_path = ""
     episode_player = EpisodePlayback(home)
     library_keymap_checked = False
-    widget_retry_delays = {embycon: iter((4, 8, 16, 32)) for embycon in (False, True)}
+    widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
     while not monitor.abortRequested():
         episode_player.update()
@@ -125,13 +125,20 @@ def run():
                 now = monotonic()
                 for embycon, delays in widget_retry_delays.items():
                     if embycon and not home.getProperty(READY):
+                        next_widget_retry.pop(True, None)
                         continue
                     if embycon not in next_widget_retry:
-                        next_widget_retry[embycon] = now + next(delays)
+                        next_widget_retry[embycon] = now + 2
                     elif now >= next_widget_retry[embycon]:
-                        refresh_startup_widgets(home, embycon=embycon)
-                        delay = next(delays, None)
-                        next_widget_retry[embycon] = now + delay if delay is not None else float("inf")
+                        refreshed, updating = refresh_startup_widgets(home, embycon=embycon)
+                        if updating and not refreshed:
+                            # Wait for the in-flight listing without using a retry.
+                            next_widget_retry[embycon] = now + 2
+                        else:
+                            delay = next(delays, None)
+                            next_widget_retry[embycon] = (
+                                now + delay if delay is not None else float("inf")
+                            )
         if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
                 and video_window.getProperty(COLLECTION_VIEW_READY)):
             path = xbmc.getInfoLabel("Container.FolderPath")
