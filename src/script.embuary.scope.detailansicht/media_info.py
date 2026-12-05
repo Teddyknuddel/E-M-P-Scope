@@ -2,7 +2,7 @@
 import json
 import re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 from urllib.request import Request, build_opener
 
 import xbmc
@@ -12,12 +12,15 @@ import xbmcvfs
 from collection import NoRedirect, emby_session
 
 
-def read_emby_item(item_id):
+def read_emby_item(item_id, *, fields=""):
     session = emby_session()
     if not session:
         return {}
     server, user_id, token = session
-    url = f"{server}/emby/Users/{quote(user_id, safe='')}/Items/{item_id}?format=json"
+    params = {"format": "json"}
+    if fields:
+        params["Fields"] = fields
+    url = f"{server}/emby/Users/{quote(user_id, safe='')}/Items/{item_id}?{urlencode(params)}"
     request = Request(url, headers={"X-Emby-Token": token})
     with build_opener(NoRedirect()).open(request, timeout=4) as response:
         return json.load(response)

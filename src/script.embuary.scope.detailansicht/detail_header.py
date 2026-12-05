@@ -9,6 +9,8 @@ import xbmcgui
 import xbmcplugin
 
 from collection import emby_session, embycon_content_url, find_extras
+from episode_playback import next_episode_id
+from film_versions import film_options, set_film_options
 from media_info import hdr_label, rate, read_emby_item
 
 
@@ -109,7 +111,8 @@ def show_header(kind):
         session = None
         try:
             session = emby_session()
-            item = read_emby_item(item_id) if session else {}
+            fields = "Path,MediaSources" if kind == "movie" else ""
+            item = read_emby_item(item_id, fields=fields) if session else {}
             if item and current():
                 duration = number(item.get("RunTimeTicks")) / TICKS or duration
                 position = number((item.get("UserData") or {}).get("PlaybackPositionTicks")) / TICKS or position
@@ -121,6 +124,15 @@ def show_header(kind):
                 if tags:
                     window.setProperty("ScopeDetailTagData", json.dumps(tags))
                     window.setProperty("ScopeDetailTagToken", token)
+                if kind == "movie":
+                    choice_kind, choices = film_options(session, item, item_id)
+                    if current():
+                        set_film_options(window, item_id, choice_kind, choices)
+                elif kind == "episode":
+                    following = next_episode_id(item_id, session=session, episode=item)
+                    if following and current():
+                        window.setProperty("ScopeDetailNextEpisode", following)
+                        window.setProperty("ScopeDetailNextEpisodeFor", item_id)
         except (OSError, RuntimeError, ValueError):
             xbmc.log("E.M.P. Scope: Emby-Detaildaten nicht verfügbar", xbmc.LOGDEBUG)
 
