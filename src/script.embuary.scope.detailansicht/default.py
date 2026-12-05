@@ -104,10 +104,14 @@ if __name__ == "__main__":
         from media_info import show_media_info
 
         show_media_info(sys.argv[2], sys.argv[3])
-    elif len(sys.argv) == 3 and sys.argv[1] == "show-extras":
-        from collection import show_extras
+    elif len(sys.argv) == 3 and sys.argv[1] == "load-local-trailers":
+        from collection import load_local_trailers
 
-        show_extras(sys.argv[2])
+        load_local_trailers(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] in ("show-extras", "show-local-trailers"):
+        from collection import show_bonus_video
+
+        show_bonus_video(sys.argv[2], local_trailers=sys.argv[1] == "show-local-trailers")
     elif len(sys.argv) == 4 and sys.argv[1] == "play-chapter":
         from collection import play_chapter
 
