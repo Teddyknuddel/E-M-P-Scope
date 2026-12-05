@@ -1,4 +1,6 @@
+import json
 import re
+from base64 import b64decode
 from time import monotonic
 from urllib.request import build_opener
 
@@ -13,6 +15,9 @@ EMBY_PLAYING_ID = "plugin.video.embycon-currently_playing_id"
 DETAILS_ADDON = "script.embuary.scope.detailansicht"
 NO_DIALOG = 9999
 VIDEO_INFO = 12003
+UP_NEXT_SENDER = "upnextprovider.SIGNAL"
+UP_NEXT_METHOD = "Other.embycon_play_action"
+UP_NEXT_TIMEOUT = 60
 
 
 def can_return(window_id, item_id):
@@ -33,13 +38,17 @@ class EpisodePlayback(xbmc.Player):
         self.started_video = False
         self.active_episode = None
         self.pending_return = None
+        self.up_next = None
+        self.up_next_monitor = UpNextMonitor(self)
         self.home.clearProperty(START_PROPERTY)
 
     def onPlayBackStarted(self):
-        self.pending_return = None
+        if self.up_next is None:
+            self.pending_return = None
 
     def onAVStarted(self):
-        self.pending_return = None
+        if self.up_next is None:
+            self.pending_return = None
         self.active_episode = None
         self.started_video = self.isPlayingVideo()
         self.track_episode()
@@ -47,14 +56,25 @@ class EpisodePlayback(xbmc.Player):
     def track_episode(self):
         if not self.started_video or self.active_episode:
             return
+        playing = self.home.getProperty(EMBY_PLAYING_ID)
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", playing):
+            return
         request = self.home.getProperty(START_PROPERTY)
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", request):
+        if playing == request:
+            self.home.clearProperty(START_PROPERTY)
+        elif self.up_next is None or playing != self.up_next[0] or monotonic() >= self.up_next[1]:
             return
-        if self.home.getProperty(EMBY_PLAYING_ID) != request:
-            return
-        self.home.clearProperty(START_PROPERTY)
-        self.active_episode = request
+        self.up_next = None
+        self.pending_return = None
+        self.active_episode = playing
         xbmc.log("E.M.P. Scope: Episode playback tracked", xbmc.LOGINFO)
+
+    def follow_up_next(self, item_id):
+        # Extend only a playback chain originally started from the episode details.
+        pending = self.pending_return
+        previous = self.active_episode or (pending[0] if pending else None)
+        if previous and item_id != previous:
+            self.up_next = (item_id, monotonic() + UP_NEXT_TIMEOUT)
 
     def onPlayBackEnded(self):
         self.finish("ended")
@@ -67,6 +87,7 @@ class EpisodePlayback(xbmc.Player):
         self.home.clearProperty(START_PROPERTY)
         self.active_episode = None
         self.pending_return = None
+        self.up_next = None
 
     def finish(self, outcome):
         self.track_episode()
@@ -85,8 +106,12 @@ class EpisodePlayback(xbmc.Player):
         elif request and now >= self.request_expires:
             self.home.clearProperty(START_PROPERTY)
             xbmc.log("E.M.P. Scope: EmbyCon did not confirm the requested episode", xbmc.LOGWARNING)
-        if request and self.isPlayingVideo():
+        if self.up_next is not None and now >= self.up_next[1]:
+            self.up_next = None
+        if (request or self.up_next is not None) and self.isPlayingVideo():
             self.track_episode()
+        if self.up_next is not None:
+            return
         pending = self.pending_return
         if pending is None:
             return
@@ -102,6 +127,26 @@ class EpisodePlayback(xbmc.Player):
             self.pending_return = None
             xbmc.log("E.M.P. Scope: Reopening episode details", xbmc.LOGINFO)
             xbmc.executebuiltin(f"RunScript({DETAILS_ADDON},return-to-episode,{item_id},{outcome},{window_id})")
+
+
+class UpNextMonitor(xbmc.Monitor):
+    def __init__(self, player):
+        super().__init__()
+        self.player = player
+
+    def onNotification(self, sender, method, data):
+        if sender != UP_NEXT_SENDER or method != UP_NEXT_METHOD:
+            return
+        try:
+            encoded = json.loads(data)[0]
+            payload = json.loads(b64decode(encoded, validate=True))
+        except (ValueError, TypeError, IndexError, KeyError):
+            return
+        if not isinstance(payload, dict):
+            return
+        item_id = str(payload.get("item_id") or "")
+        if re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
+            self.player.follow_up_next(item_id)
 
 
 def episode_number(item):
