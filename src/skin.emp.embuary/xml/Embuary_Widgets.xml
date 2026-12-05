@@ -437,6 +437,9 @@
 		<param name="detail_next3">0</param>
 		<param name="detail_next4">0</param>
 		<param name="detail_next5">0</param>
+		<param name="detail_sublabelcolor">text_sublabel</param>
+		<param name="detail_headlinecolor">text_headline</param>
+		<param name="detail_labelshadow">00000000</param>
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
@@ -444,6 +447,8 @@
 				<height>581</height>
 				<include content="WidgetHeadline">
 					<param name="headline">$PARAM[headline]</param>
+					<param name="labelcolor">$PARAM[detail_headlinecolor]</param>
+					<param name="labelshadow">$PARAM[detail_labelshadow]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<include content="LoadingWidget">
@@ -503,6 +508,8 @@
 							<include content="CastLayout">
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
+								<param name="sublabelcolor" value="$PARAM[detail_sublabelcolor]" />
+								<param name="labelshadow" value="$PARAM[detail_labelshadow]" />
 								<param name="labels_visible" value="$PARAM[labels_visible]" />
 								<param name="focused" value="false" />
 								<param name="id" value="$PARAM[id]" />
@@ -516,6 +523,8 @@
 							<include content="CastLayout">
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
+								<param name="sublabelcolor" value="$PARAM[detail_sublabelcolor]" />
+								<param name="labelshadow" value="$PARAM[detail_labelshadow]" />
 								<param name="labels_visible" value="$PARAM[labels_visible]" />
 								<param name="focused" value="true" />
 								<param name="id" value="$PARAM[id]" />
