@@ -92,6 +92,14 @@ if __name__ == "__main__":
         open_embycon()
     elif sys.argv[1:] == ["library-ok"]:
         library_action(xbmc, xbmcgui)
+    elif len(sys.argv) == 3 and sys.argv[1] == "detail-header":
+        from detail_header import show_header
+
+        show_header(sys.argv[2])
+    elif len(sys.argv) == 4 and sys.argv[1] == "detail-tag":
+        from detail_header import select_tag
+
+        select_tag(sys.argv[2], sys.argv[3])
     elif len(sys.argv) == 4 and sys.argv[1] == "media-info":
         from media_info import show_media_info
 

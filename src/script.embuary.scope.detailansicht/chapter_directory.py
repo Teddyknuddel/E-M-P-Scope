@@ -48,6 +48,10 @@ def open_directory(handle, arguments):
         from genres import open_genres
 
         open_genres(handle, query)
+    elif kind == "detail-tags":
+        from detail_header import tag_directory
+
+        tag_directory(handle, query.get("token", [""])[0])
     elif kind in RELATED:
         related_directory(handle, kind, item_id)
     else:
