@@ -105,7 +105,7 @@
 
 	<expression name="HasLibraryEditButton">[!Skin.HasSetting(HideLibraryEditButtons) + !Skin.HasSetting(KioskMode) + !String.StartsWith(ListItem.Path,plugin://)]</expression>
 
-	<expression name="ScopeTrailerVisible">[!String.IsEmpty(ListItem.Trailer) + System.AddonIsEnabled(plugin.video.youtube) + !Skin.HasSetting(EmpScopeDisableTrailers)]</expression>
+	<expression name="ScopeTrailerVisible">[!String.IsEmpty(ListItem.Trailer) + System.AddonIsEnabled(plugin.video.youtube)]</expression>
 	<expression name="CinemaMode">[!String.IsEmpty(Skin.String(IntroPath)) | Integer.IsGreater(Skin.String(TrailerCount),0)]</expression>
 
 	<expression name="PlayingCinemaMode">[String.Contains(Player.Art(thumb),KodiCinemaMode) | String.Contains(Player.Art(thumb),script.embuary.scope.helper/resources/trailer.jpg)]</expression>
