@@ -8,7 +8,7 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from collection import emby_session, embycon_content_url
+from collection import emby_session, embycon_content_url, find_extras
 from media_info import hdr_label, rate, read_emby_item
 
 
@@ -106,12 +106,11 @@ def show_header(kind):
         xbmc.getInfoLabel(f"ListItem.{attribute}").startswith("plugin://plugin.video.embycon")
         for attribute in ("Path", "FolderPath", "FileNameAndPath")
     ):
+        session = None
         try:
             session = emby_session()
             item = read_emby_item(item_id) if session else {}
             if item and current():
-                if kind == "movie" and number(item.get("SpecialFeatureCount")):
-                    window.setProperty("ScopeDetailExtrasItem", item_id)
                 duration = number(item.get("RunTimeTicks")) / TICKS or duration
                 position = number((item.get("UserData") or {}).get("PlaybackPositionTicks")) / TICKS or position
                 tech, tracks = stream_summary(item)
@@ -124,6 +123,15 @@ def show_header(kind):
                     window.setProperty("ScopeDetailTagToken", token)
         except (OSError, RuntimeError, ValueError):
             xbmc.log("E.M.P. Scope: Emby-Detaildaten nicht verfügbar", xbmc.LOGDEBUG)
+
+        if kind == "movie" and session and current():
+            try:
+                extras = find_extras(*session, item_id)
+                if extras and current():
+                    window.setProperty("ScopeDetailExtrasItem", item_id)
+            except (OSError, RuntimeError, ValueError):
+                xbmc.log("E.M.P. Scope Detailansicht: Emby-Extras konnten nicht geladen werden",
+                         xbmc.LOGWARNING)
 
     if not duration:
         return
