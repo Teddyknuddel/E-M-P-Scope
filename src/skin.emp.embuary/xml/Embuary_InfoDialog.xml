@@ -44,11 +44,11 @@
 							</item>
 							<item>
 								<label>Extras</label>
-								<visible>[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon/)] + !String.IsEmpty(ListItem.Property(id))</visible>
+								<visible>[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon/)] + !String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(movieinformation).Property(ScopeDetailExtrasItem),ListItem.Property(id))</visible>
 								<onclick>RunScript(script.embuary.scope.detailansicht,show-extras,$INFO[ListItem.Property(id)])</onclick>
 							</item>
 							<item>
-								<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+								<visible>$EXP[ScopeTrailerVisible]</visible>
 								<label>$LOCALIZE[20410]</label>
 								<property name="icon"></property>
 								<onclick>SendClick(11)</onclick>
@@ -336,7 +336,7 @@
 							<ondown>200</ondown>
 						</control>
 						<control type="button" id="11">
-							<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+							<visible>$EXP[ScopeTrailerVisible]</visible>
 							<include>LightGreyButton</include>
 							<label>$LOCALIZE[20410]</label>
 							<ondown>200</ondown>
