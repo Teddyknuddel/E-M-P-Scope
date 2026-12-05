@@ -4,6 +4,8 @@
 	<include name="WidgetHeadline">
 		<param name="top">23</param>
 		<param name="left">65</param>
+		<param name="labelcolor">text_headline</param>
+		<param name="labelshadow">00000000</param>
 		<definition>
 			<control type="grouplist" id="$PARAM[headlineID]">
 				<top>$PARAM[top]</top>
@@ -17,7 +19,8 @@
 					<align>left</align>
 					<aligny>center</aligny>
 					<label>$PARAM[headline]</label>
-					<textcolor>text_headline</textcolor>
+					<textcolor>$PARAM[labelcolor]</textcolor>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 				</control>
 				<control type="image">
 					<animation effect="slide" end="0,28" time="0" condition="true">Conditional</animation>
@@ -34,6 +37,8 @@
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="textoffsetx">0</param>
+		<param name="sublabelcolor">text_sublabel</param>
+		<param name="labelshadow">00000000</param>
 		<definition>
 			<control type="group">
 				<top>$PARAM[top]</top>
@@ -44,6 +49,7 @@
 					<height>30</height>
 					<label>$PARAM[mainlabel]</label>
 					<font>Reg23</font>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
 					<align>center</align>
 					<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -54,6 +60,7 @@
 					<height>30</height>
 					<label>$PARAM[mainlabel]</label>
 					<font>Reg23</font>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<scroll>false</scroll>
 					<align>center</align>
 					<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -65,7 +72,8 @@
 					<height>30</height>
 					<label>$PARAM[sublabel]</label>
 					<font>Reg23</font>
-					<textcolor>text_sublabel</textcolor>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
+					<textcolor>$PARAM[sublabelcolor]</textcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
 					<align>center</align>
 					<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -77,7 +85,8 @@
 					<height>30</height>
 					<label>$PARAM[sublabel]</label>
 					<font>Reg23</font>
-					<textcolor>text_sublabel</textcolor>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
+					<textcolor>$PARAM[sublabelcolor]</textcolor>
 					<scroll>false</scroll>
 					<align>center</align>
 					<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -89,6 +98,7 @@
 					<height>30</height>
 					<label>$PARAM[sublabel2]</label>
 					<font>Reg23</font>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>lightgrey</textcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
 					<align>center</align>
@@ -101,6 +111,7 @@
 					<height>30</height>
 					<label>$PARAM[sublabel2]</label>
 					<font>Reg23</font>
+					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>lightgrey</textcolor>
 					<scroll>false</scroll>
 					<align>center</align>
@@ -365,6 +376,8 @@
 		<param name="thumblabel">$VAR[MainListLabel]</param>
 		<param name="focused">false</param>
 		<param name="visible">true</param>
+		<param name="sublabelcolor">text_sublabel</param>
+		<param name="labelshadow">00000000</param>
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
@@ -374,6 +387,8 @@
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
+					<param name="sublabelcolor">$PARAM[sublabelcolor]</param>
+					<param name="labelshadow">$PARAM[labelshadow]</param>
 					<param name="focused">$PARAM[focused]</param>
 					<param name="labels_visible">$PARAM[labels_visible]</param>
 				</include>
