@@ -182,39 +182,63 @@ def play_chapter(item_id, ticks):
     xbmc.executebuiltin(f"PlayMedia({chapter_play_url(item_id, ticks)})")
 
 
-def find_extras(server, user_id, token, item_id, opener=None):
+def find_bonus_videos(server, user_id, token, item_id, resource, opener=None):
     opener = opener or build_opener(NoRedirect())
-    endpoint = f"Users/{quote(user_id, safe='')}/Items/{item_id}/SpecialFeatures"
+    endpoint = f"Users/{quote(user_id, safe='')}/Items/{item_id}/{resource}"
     request = Request(f"{server}/emby/{endpoint}", headers={"X-Emby-Token": token})
     with opener.open(request, timeout=4) as response:
         items = json.load(response)
     if not isinstance(items, list):
-        raise ValueError("Unexpected Emby extras response")
+        raise ValueError(f"Unexpected Emby {resource} response")
     return [item for item in items if isinstance(item, dict)
             and re.fullmatch(r"[A-Za-z0-9_-]+", str(item.get("Id") or ""))]
 
 
-def show_extras(item_id):
+def find_extras(server, user_id, token, item_id, opener=None):
+    return find_bonus_videos(server, user_id, token, item_id, "SpecialFeatures", opener)
+
+
+def load_local_trailers(item_id):
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
+        return
+    try:
+        session = emby_session()
+        if not session or not find_bonus_videos(*session, item_id, "LocalTrailers"):
+            return
+    except (OSError, RuntimeError, ValueError):
+        xbmc.log("E.M.P. Scope Detailansicht: Lokale Trailer konnten nicht geladen werden", xbmc.LOGWARNING)
+        return
+    if (xbmc.getCondVisibility("Window.IsVisible(movieinformation)")
+            and xbmc.getInfoLabel("ListItem.Property(id)") == item_id):
+        xbmcgui.Window(12003).setProperty("ScopeDetailLocalTrailerItem", item_id)
+
+
+def show_bonus_video(item_id, *, local_trailers=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
         return
     dialog = xbmcgui.Dialog()
+    title = "Lokale Trailer" if local_trailers else "Extras"
+    resource = "LocalTrailers" if local_trailers else "SpecialFeatures"
     try:
         session = emby_session()
         if not session:
-            dialog.ok("Extras", "EmbyCon hat gerade keine aktive Serververbindung.")
+            dialog.ok(title, "EmbyCon hat gerade keine aktive Serververbindung.")
             return
-        extras = find_extras(*session, item_id)
+        videos = find_bonus_videos(*session, item_id, resource)
     except (OSError, RuntimeError, ValueError):
-        xbmc.log("E.M.P. Scope Detailansicht: Emby-Extras konnten nicht geladen werden", xbmc.LOGWARNING)
-        dialog.ok("Extras", "Die Extras konnten nicht von Emby geladen werden.")
+        xbmc.log(f"E.M.P. Scope Detailansicht: {title} konnten nicht geladen werden", xbmc.LOGWARNING)
+        dialog.ok(title, f"{title} konnten nicht von Emby geladen werden.")
         return
-    if not extras:
-        dialog.ok("Extras", "Für diesen Titel sind in Emby keine Extras hinterlegt.")
+    if not videos:
+        dialog.ok(title, f"Für diesen Titel sind in Emby keine {'lokalen Trailer' if local_trailers else 'Extras'} hinterlegt.")
         return
-    selected = dialog.select("Extras", [item.get("Name") or "Extra" for item in extras])
-    if 0 <= selected < len(extras):
-        extra_id = str(extras[selected]["Id"])
-        query = urlencode({"mode": "PLAY", "item_id": extra_id})
+    fallback_name = "Trailer" if local_trailers else "Extra"
+    if local_trailers and len(videos) == 1:
+        selected = 0
+    else:
+        selected = dialog.select(title, [item.get("Name") or fallback_name for item in videos])
+    if 0 <= selected < len(videos):
+        query = urlencode({"mode": "PLAY", "item_id": str(videos[selected]["Id"])})
         xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
         xbmc.executebuiltin(f"PlayMedia(plugin://plugin.video.embycon/?{query})")
 
