@@ -48,7 +48,7 @@
 								<onclick>RunScript(script.embuary.scope.detailansicht,show-extras,$INFO[ListItem.Property(id)])</onclick>
 							</item>
 							<item>
-								<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+								<visible>$EXP[ScopeTrailerVisible]</visible>
 								<label>$LOCALIZE[20410]</label>
 								<property name="icon"></property>
 								<onclick>SendClick(11)</onclick>
@@ -336,7 +336,7 @@
 							<ondown>200</ondown>
 						</control>
 						<control type="button" id="11">
-							<visible>!String.IsEmpty(ListItem.Trailer)</visible>
+							<visible>$EXP[ScopeTrailerVisible]</visible>
 							<include>LightGreyButton</include>
 							<label>$LOCALIZE[20410]</label>
 							<ondown>200</ondown>

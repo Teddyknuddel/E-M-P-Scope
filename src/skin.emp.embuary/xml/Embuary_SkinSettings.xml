@@ -1064,7 +1064,13 @@
     			<onclick condition="System.HasAddon(plugin.video.youtube) + !System.AddonIsEnabled(plugin.video.youtube)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=plugin.video.youtube,enable=true)</onclick>
     			<onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
     			<selected>System.AddonIsEnabled(plugin.video.youtube)</selected>
-    			<label>YouTube</label>
+    			<label>YouTube · experimentell (unzuverlässig)</label>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]09">
+			<include>SettingsButton</include>
+			<onclick>Skin.ToggleSetting(EmpScopeDisableTrailers)</onclick>
+			<selected>Skin.HasSetting(EmpScopeDisableTrailers)</selected>
+			<label>Trailer deaktivieren</label>
 		</control>
 		<control type="radiobutton" id="$PARAM[id]08">
     		<include>SettingsButton</include>
