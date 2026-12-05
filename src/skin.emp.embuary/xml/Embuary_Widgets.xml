@@ -431,6 +431,12 @@
 		<param name="use_custom_onclick">true</param>
 		<param name="onback">noop</param>
 		<param name="force_search">false</param>
+		<param name="detail_navigation">false</param>
+		<param name="detail_next1">0</param>
+		<param name="detail_next2">0</param>
+		<param name="detail_next3">0</param>
+		<param name="detail_next4">0</param>
+		<param name="detail_next5">0</param>
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
@@ -460,7 +466,13 @@
 					<include>ScrollTimeWidgets</include>
 					<orientation>horizontal</orientation>
 					<preloaditems>4</preloaditems>
-					<ondown>$PARAM[ondown]</ondown>
+					<ondown condition="!$PARAM[detail_navigation]">$PARAM[ondown]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + [Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)]">$PARAM[detail_next1]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + ![Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)] + [Control.IsVisible($PARAM[detail_next2]) + Integer.IsGreater(Container($PARAM[detail_next2]).NumItems,0)]">$PARAM[detail_next2]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + ![Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next2]) + Integer.IsGreater(Container($PARAM[detail_next2]).NumItems,0)] + [Control.IsVisible($PARAM[detail_next3]) + Integer.IsGreater(Container($PARAM[detail_next3]).NumItems,0)]">$PARAM[detail_next3]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + ![Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next2]) + Integer.IsGreater(Container($PARAM[detail_next2]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next3]) + Integer.IsGreater(Container($PARAM[detail_next3]).NumItems,0)] + [Control.IsVisible($PARAM[detail_next4]) + Integer.IsGreater(Container($PARAM[detail_next4]).NumItems,0)]">$PARAM[detail_next4]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + ![Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next2]) + Integer.IsGreater(Container($PARAM[detail_next2]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next3]) + Integer.IsGreater(Container($PARAM[detail_next3]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next4]) + Integer.IsGreater(Container($PARAM[detail_next4]).NumItems,0)] + [Control.IsVisible($PARAM[detail_next5]) + Integer.IsGreater(Container($PARAM[detail_next5]).NumItems,0)]">$PARAM[detail_next5]</ondown>
+					<ondown condition="$PARAM[detail_navigation] + ![Control.IsVisible($PARAM[detail_next1]) + Integer.IsGreater(Container($PARAM[detail_next1]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next2]) + Integer.IsGreater(Container($PARAM[detail_next2]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next3]) + Integer.IsGreater(Container($PARAM[detail_next3]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next4]) + Integer.IsGreater(Container($PARAM[detail_next4]).NumItems,0)] + ![Control.IsVisible($PARAM[detail_next5]) + Integer.IsGreater(Container($PARAM[detail_next5]).NumItems,0)]">noop</ondown>
 					<onup>$PARAM[onup]</onup>
 					<include content="Bounce_Right">
 						<param name="id">$PARAM[id]</param>
