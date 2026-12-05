@@ -44,7 +44,7 @@
 							</item>
 							<item>
 								<label>Extras</label>
-								<visible>[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon/)] + !String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(movieinformation).Property(ScopeDetailExtrasItem),ListItem.Property(id))</visible>
+								<visible>[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(movieinformation).Property(ScopeDetailExtrasItem),ListItem.Property(id))</visible>
 								<onclick>RunScript(script.embuary.scope.detailansicht,show-extras,$INFO[ListItem.Property(id)])</onclick>
 							</item>
 							<item>

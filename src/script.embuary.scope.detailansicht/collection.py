@@ -182,16 +182,41 @@ def play_chapter(item_id, ticks):
     xbmc.executebuiltin(f"PlayMedia({chapter_play_url(item_id, ticks)})")
 
 
+def find_extras(server, user_id, token, item_id, opener=None):
+    opener = opener or build_opener(NoRedirect())
+    endpoint = f"Users/{quote(user_id, safe='')}/Items/{item_id}/SpecialFeatures"
+    request = Request(f"{server}/emby/{endpoint}", headers={"X-Emby-Token": token})
+    with opener.open(request, timeout=4) as response:
+        items = json.load(response)
+    if not isinstance(items, list):
+        raise ValueError("Unexpected Emby extras response")
+    return [item for item in items if isinstance(item, dict)
+            and re.fullmatch(r"[A-Za-z0-9_-]+", str(item.get("Id") or ""))]
+
+
 def show_extras(item_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
         return
-    query = urlencode({
-        "url": f"{{server}}/emby/Users/{{userid}}/Items/{item_id}/SpecialFeatures",
-        "mode": "GET_CONTENT",
-        "media_type": "Videos",
-    })
-    xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
-    xbmc.executebuiltin(f"ActivateWindow(Videos,plugin://plugin.video.embycon/?{query},return)")
+    dialog = xbmcgui.Dialog()
+    try:
+        session = emby_session()
+        if not session:
+            dialog.ok("Extras", "EmbyCon hat gerade keine aktive Serververbindung.")
+            return
+        extras = find_extras(*session, item_id)
+    except (OSError, RuntimeError, ValueError):
+        xbmc.log("E.M.P. Scope Detailansicht: Emby-Extras konnten nicht geladen werden", xbmc.LOGWARNING)
+        dialog.ok("Extras", "Die Extras konnten nicht von Emby geladen werden.")
+        return
+    if not extras:
+        dialog.ok("Extras", "Für diesen Titel sind in Emby keine Extras hinterlegt.")
+        return
+    selected = dialog.select("Extras", [item.get("Name") or "Extra" for item in extras])
+    if 0 <= selected < len(extras):
+        extra_id = str(extras[selected]["Id"])
+        query = urlencode({"mode": "PLAY", "item_id": extra_id})
+        xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
+        xbmc.executebuiltin(f"PlayMedia(plugin://plugin.video.embycon/?{query})")
 
 
 def related_target(kind, item_id):
