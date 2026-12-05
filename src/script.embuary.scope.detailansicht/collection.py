@@ -198,19 +198,59 @@ def find_extras(server, user_id, token, item_id, opener=None):
     return find_bonus_videos(server, user_id, token, item_id, "SpecialFeatures", opener)
 
 
+def youtube_video_id(url):
+    if not isinstance(url, str):
+        return ""
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+    except ValueError:
+        return ""
+    if parts.scheme not in ("http", "https"):
+        return ""
+    path = parts.path.strip("/").split("/")
+    if host in ("youtube.com", "www.youtube.com", "m.youtube.com"):
+        if path == ["watch"]:
+            video_id = (parse_qs(parts.query).get("v") or [""])[0]
+        elif len(path) == 2 and path[0] in ("embed", "shorts", "live"):
+            video_id = path[1]
+        else:
+            return ""
+    elif host == "youtu.be" and len(path) == 1:
+        video_id = path[0]
+    else:
+        return ""
+    return video_id if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id) else ""
+
+
 def load_local_trailers(item_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
         return
+    youtube_id = ""
     try:
         session = emby_session()
-        if not session or not find_bonus_videos(*session, item_id, "LocalTrailers"):
+        if not session:
             return
+        opener = build_opener(NoRedirect())
+        local = find_bonus_videos(*session, item_id, "LocalTrailers", opener)
+        if not local and xbmc.getCondVisibility("System.AddonIsEnabled(plugin.video.youtube)"):
+            item = fetch_item(*session, item_id, opener, "RemoteTrailers")
+            for trailer in item.get("RemoteTrailers") or []:
+                if isinstance(trailer, dict):
+                    youtube_id = youtube_video_id(trailer.get("Url"))
+                    if youtube_id:
+                        break
     except (OSError, RuntimeError, ValueError):
-        xbmc.log("E.M.P. Scope Detailansicht: Lokale Trailer konnten nicht geladen werden", xbmc.LOGWARNING)
+        xbmc.log("E.M.P. Scope Detailansicht: Trailer konnten nicht geladen werden", xbmc.LOGWARNING)
         return
     if (xbmc.getCondVisibility("Window.IsVisible(movieinformation)")
             and xbmc.getInfoLabel("ListItem.Property(id)") == item_id):
-        xbmcgui.Window(12003).setProperty("ScopeDetailLocalTrailerItem", item_id)
+        window = xbmcgui.Window(12003)
+        if local:
+            window.setProperty("ScopeDetailLocalTrailerItem", item_id)
+        elif youtube_id:
+            window.setProperty("ScopeDetailYouTubeTrailerId", youtube_id)
+            window.setProperty("ScopeDetailYouTubeTrailerItem", item_id)
 
 
 def show_bonus_video(item_id, *, local_trailers=False):
