@@ -296,6 +296,10 @@ def episode_info_item(server, item_id, episode):
     path = related_target("episodes", item_id)
     item = xbmcgui.ListItem(label=title, path=path, offscreen=True)
     item.setProperties({"id": item_id, "ItemType": "Episode", "IsPlayable": "true"})
+    series_id = str(episode.get("SeriesId") or "")
+    has_series = re.fullmatch(r"[A-Za-z0-9_-]+", series_id) is not None
+    if has_series:
+        item.setProperty("series_id", series_id)
     video = item.getVideoInfoTag()
     video.setMediaType("episode")
     video.setFilenameAndPath(path)
@@ -326,8 +330,7 @@ def episode_info_item(server, item_id, episode):
     episode_tag = (episode.get("ImageTags") or {}).get("Primary")
     if episode_tag:
         art["thumb"] = primary_image(server, item_id, episode_tag, 1280)
-    series_id = str(episode.get("SeriesId") or "")
-    if re.fullmatch(r"[A-Za-z0-9_-]+", series_id) and episode.get("SeriesPrimaryImageTag"):
+    if has_series and episode.get("SeriesPrimaryImageTag"):
         art["tvshow.poster"] = primary_image(server, series_id, episode["SeriesPrimaryImageTag"], 640)
     backdrop_id = str(episode.get("ParentBackdropItemId") or "")
     backdrop_tags = episode.get("ParentBackdropImageTags") or []

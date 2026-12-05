@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="skin.emp.embuary" version="0.1.51" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
+<addon id="skin.emp.embuary" version="0.1.52" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
 	<requires>
 		<import addon="script.embuary.scope.helper" version="99.0.16" />
 		<import addon="script.embuary.scope.info" version="2.0.11" />
@@ -8,7 +8,7 @@
 		<import addon="script.embuary.scope.colorpicker" version="2.0.4" />
 		<import addon="script.embuary.scope.skinbackup" version="1.0.22" />
 		<import addon="script.module.arrow" version="1.2.4" />
-		<import addon="script.embuary.scope.detailansicht" version="0.1.56" />
+		<import addon="script.embuary.scope.detailansicht" version="0.1.57" />
 		<import addon="service.upnext" version="1.4.1" />
 		<import addon="script.keymap" version="1.4.0" />
 	</requires>
