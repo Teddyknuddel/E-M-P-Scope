@@ -110,6 +110,8 @@ def show_header(kind):
             session = emby_session()
             item = read_emby_item(item_id) if session else {}
             if item and current():
+                if kind == "movie" and number(item.get("SpecialFeatureCount")):
+                    window.setProperty("ScopeDetailExtrasItem", item_id)
                 duration = number(item.get("RunTimeTicks")) / TICKS or duration
                 position = number((item.get("UserData") or {}).get("PlaybackPositionTicks")) / TICKS or position
                 tech, tracks = stream_summary(item)
