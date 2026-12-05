@@ -112,15 +112,17 @@ def episode_number(item):
     return None
 
 
-def next_episode_id(item_id):
-    session = emby_session()
+def next_episode_id(item_id, *, session=None, episode=None):
+    if session is None:
+        session = emby_session()
     if not session:
         return None
     server, user_id, token = session
     opener = build_opener(NoRedirect())
-    current = fetch_item(server, user_id, token, item_id, opener)
-    series_id = str(current.get("SeriesId") or "")
-    position = episode_number(current)
+    if episode is None:
+        episode = fetch_item(server, user_id, token, item_id, opener)
+    series_id = str(episode.get("SeriesId") or "")
+    position = episode_number(episode)
     if position is None or not re.fullmatch(r"[A-Za-z0-9_-]+", series_id):
         return None
     items = read_items(server, f"Shows/{series_id}/Episodes", token, opener,

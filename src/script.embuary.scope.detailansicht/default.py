@@ -112,6 +112,10 @@ if __name__ == "__main__":
         from collection import show_bonus_video
 
         show_bonus_video(sys.argv[2], local_trailers=sys.argv[1] == "show-local-trailers")
+    elif len(sys.argv) == 3 and sys.argv[1] in ("choose-film-version", "play-film-version", "play-film-from-start"):
+        from film_versions import film_action
+
+        film_action(sys.argv[1], sys.argv[2])
     elif len(sys.argv) == 4 and sys.argv[1] == "play-chapter":
         from collection import play_chapter
 

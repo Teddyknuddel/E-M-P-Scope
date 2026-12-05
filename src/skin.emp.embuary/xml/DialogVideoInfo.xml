@@ -2,6 +2,12 @@
 <window>
 	<defaultcontrol always="true">100</defaultcontrol>
 	<onload>ClearProperty(ScopeDetailToken,movieinformation)</onload>
+	<onload>ClearProperty(ScopeDetailNextEpisode,movieinformation)</onload>
+	<onload>ClearProperty(ScopeDetailNextEpisodeFor,movieinformation)</onload>
+	<onload>ClearProperty(ScopeFilmChoiceItem,movieinformation)</onload>
+	<onload>ClearProperty(ScopeFilmChoiceData,movieinformation)</onload>
+	<onload>ClearProperty(ScopeFilmChoiceLabel,movieinformation)</onload>
+	<onload>ClearProperty(ScopeFilmChoiceSelected,movieinformation)</onload>
 	<onload>ClearProperty(ScopeDetailLogo,movieinformation)</onload>
 	<onload>ClearProperty(ScopeDetailTech,movieinformation)</onload>
 	<onload>ClearProperty(ScopeDetailTracks,movieinformation)</onload>
@@ -98,6 +104,12 @@
 	</controls>
 <onunload>ClearProperty(EmpScopeDetailEpisodeId,movieinformation)</onunload>
 	<onunload>ClearProperty(ScopeDetailToken,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeDetailNextEpisode,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeDetailNextEpisodeFor,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeFilmChoiceItem,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeFilmChoiceData,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeFilmChoiceLabel,movieinformation)</onunload>
+	<onunload>ClearProperty(ScopeFilmChoiceSelected,movieinformation)</onunload>
 	<onunload>ClearProperty(ScopeDetailLogo,movieinformation)</onunload>
 	<onunload>ClearProperty(ScopeDetailTech,movieinformation)</onunload>
 	<onunload>ClearProperty(ScopeDetailTracks,movieinformation)</onunload>
