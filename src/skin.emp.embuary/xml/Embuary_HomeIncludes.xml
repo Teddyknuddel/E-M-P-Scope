@@ -54,6 +54,7 @@
 				<param name="headline" value="$LOCALIZE[31300]"/>
 			</include>
 			<include content="W_SeasonalSpecial">
+				<param name="widget_size" value="Large" />
 				<param name="id" value="101"/>
 				<param name="onup" value="100"/>
 				<param name="ondown" value="200"/>

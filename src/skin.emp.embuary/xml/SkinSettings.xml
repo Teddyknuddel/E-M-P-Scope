@@ -24,7 +24,7 @@
 			<!-- hint and borders -->
 			<control type="image">
 				<top>112</top>
-				<left>450</left>
+				<left>580</left>
 				<right>0</right>
 				<height>1</height>
 				<texture colordiffuse="grid_border">common/white.jpg</texture>
@@ -32,7 +32,7 @@
 			</control>
 			<control type="image">
 				<bottom>112</bottom>
-				<left>450</left>
+				<left>580</left>
 				<right>0</right>
 				<height>1</height>
 				<texture colordiffuse="grid_border">common/white.jpg</texture>
@@ -40,21 +40,21 @@
 			</control>
 			<control type="textbox" id="6">
 				<bottom>6</bottom>
-				<left>510</left>
+				<left>640</left>
 				<right>30</right>
-				<height>100</height>
+				<height>120</height>
 				<aligny>center</aligny>
-				<font>Reg22</font>
+				<font>Reg30</font>
 				<label>$VAR[SettingHelpText]</label>
 			</control>
 			<include content="ContentPanel">
 				<param name="top" value="0" />
 				<param name="bottom" value="0" />
-				<param name="width" value="450" />
+				<param name="width" value="580" />
 			</include>
 			<!-- left -->
 			<control type="group">
-				<width>450</width>
+				<width>580</width>
 				<control type="group">
 					<left>0</left>
 					<top>90</top>
@@ -69,51 +69,57 @@
 							<onup>6666</onup>
 							<ondown>noop</ondown>
 							<include content="SideBarHeadline">
+								<param name="height" value="64" />
+								<param name="font" value="Med30" />
 								<param name="nr" value="1" />
 								<param name="label" value="$LOCALIZE[31249]" />
 							</include>
 							<control type="button" id="101">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[128]</label>
 								<onright>1000</onright>
 							</control>
 							<control type="button" id="105">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[31331]</label>
 								<onright>1400</onright>
 							</control>
 							<control type="button" id="102">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[31125]</label>
 								<onright>1100</onright>
 							</control>
 							<include content="SideBarHeadline">
+								<param name="height" value="64" />
+								<param name="font" value="Med30" />
 								<param name="nr" value="2" />
 								<param name="spacer" value="true" />
 								<param name="label" value="$LOCALIZE[128]" />
 							</include>
 							<control type="button" id="103">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[480]</label>
 								<onright>1200</onright>
 							</control>
 							<control type="button" id="104">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[31330]</label>
 								<onright>1300</onright>
 							</control>
 							<control type="button" id="106">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[31224]</label>
 								<onright>1500</onright>
 							</control>
 							<include content="SideBarHeadline">
+								<param name="height" value="64" />
+								<param name="font" value="Med30" />
 								<param name="nr" value="3" />
 								<param name="spacer" value="true" />
 								<param name="label" value="$LOCALIZE[29921]" />
 							</include>
 							<control type="button" id="107">
-								<include>SettingsButtonSidePanel</include>
+								<include>LargeSettingsButtonSidePanel</include>
 								<label>$LOCALIZE[31276]</label>
 								<onright>1600</onright>
 							</control>
@@ -123,7 +129,7 @@
 			</control>
 			<!-- right  -->
 			<control type="group">
-				<left>510</left>
+				<left>640</left>
 				<right>50</right>
 				<top>113</top>
 				<bottom>113</bottom>

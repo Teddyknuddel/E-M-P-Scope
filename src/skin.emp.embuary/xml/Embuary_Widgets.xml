@@ -57,6 +57,7 @@
 
 	<!-- 4:3 -->
 	<include name="4to3Widget">
+		<param name="widget_size">Standard</param>
 		<param name="visible">true</param>
 		<param name="content_visible">true</param>
 		<param name="headline">$LOCALIZE[416]</param>
@@ -72,26 +73,28 @@
 				<visible>$PARAM[visible]</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | $EXP[OnLibaryUpdate] | $PARAM[force_visible]</visible>
 				<width>100%</width>
-				<height>$PARAM[height]</height>
+				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<include content="LoadingWidget">
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
-					<param name="shadow_width" value="346" />
-					<param name="shadow_height" value="233" />
-					<param name="width" value="340" />
-					<param name="height" value="227" />
-					<param name="focus_width" value="364" />
-					<param name="focus_height" value="251" />
+					<param name="shadow_width" value="WidgetPixel346$PARAM[widget_size]" />
+					<param name="shadow_height" value="WidgetPixel233$PARAM[widget_size]" />
+					<param name="width" value="WidgetPixel340$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel227$PARAM[widget_size]" />
+					<param name="focus_width" value="WidgetPixel364$PARAM[widget_size]" />
+					<param name="focus_height" value="WidgetPixel251$PARAM[widget_size]" />
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<visible>$PARAM[content_visible]</visible>
 					<include>FocusBounce</include>
-					<movement>4</movement>
-					<top>30</top>
+					<movement>WidgetMovement4$PARAM[widget_size]</movement>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
 					<include>ScrollTimeWidgets</include>
 					<orientation>horizontal</orientation>
@@ -120,11 +123,12 @@
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick12]</onclick>
 					<pagecontrol>$PARAM[id]1</pagecontrol>
 					<viewtype label="$PARAM[list_name]">list</viewtype>
-					<itemlayout width="360">
+					<itemlayout width="WidgetPixel360$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -136,14 +140,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="360">
+					<focusedlayout width="WidgetPixel360$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -170,7 +175,8 @@
 					</include>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="227" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel227$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
@@ -178,6 +184,7 @@
 	</include>
 	<!-- Landscape -->
 	<include name="WideWidget">
+		<param name="widget_size">Standard</param>
 		<param name="visible">true</param>
 		<param name="content_visible">true</param>
 		<param name="headline">$LOCALIZE[416]</param>
@@ -194,26 +201,28 @@
 				<visible>$PARAM[visible]</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | $EXP[OnLibaryUpdate] | $PARAM[force_visible]</visible>
 				<width>100%</width>
-				<height>$PARAM[height]</height>
+				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<include content="LoadingWidget">
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
-					<param name="shadow_width" value="436" />
-					<param name="shadow_height" value="248" />
-					<param name="width" value="430" />
-					<param name="height" value="242" />
-					<param name="focus_width" value="454" />
-					<param name="focus_height" value="266" />
+					<param name="shadow_width" value="WidgetPixel436$PARAM[widget_size]" />
+					<param name="shadow_height" value="WidgetPixel248$PARAM[widget_size]" />
+					<param name="width" value="WidgetPixel430$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel242$PARAM[widget_size]" />
+					<param name="focus_width" value="WidgetPixel454$PARAM[widget_size]" />
+					<param name="focus_height" value="WidgetPixel266$PARAM[widget_size]" />
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<visible>$PARAM[content_visible]</visible>
 					<include>FocusBounce</include>
-					<movement>7</movement>
-					<top>30</top>
+					<movement>WidgetMovement7$PARAM[widget_size]</movement>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
 					<include>ScrollTimeWidgets</include>
 					<orientation>horizontal</orientation>
@@ -243,11 +252,12 @@
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick12]</onclick>
 					<pagecontrol>$PARAM[id]1</pagecontrol>
 					<viewtype label="$PARAM[list_name]">list</viewtype>
-					<itemlayout width="450">
+					<itemlayout width="WidgetPixel450$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -260,14 +270,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="450">
+					<focusedlayout width="WidgetPixel450$PARAM[widget_size]">
 						<include condition="$PARAM[property_button]" content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -295,7 +306,8 @@
 					</include>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="242" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel242$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
@@ -303,6 +315,7 @@
 	</include>
 	<!-- Poster -->
 	<include name="PosterWidget">
+		<param name="widget_size">Standard</param>
 		<param name="visible">true</param>
 		<param name="force_visible">false</param>
 		<param name="content_visible">true</param>
@@ -319,27 +332,29 @@
 				<visible>$PARAM[visible]</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | $EXP[OnLibaryUpdate] | $PARAM[force_visible]</visible>
 				<width>100%</width>
-				<height>$PARAM[height]</height>
+				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<include content="LoadingWidget">
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
-					<param name="shadow_width" value="243" />
-					<param name="shadow_height" value="361" />
-					<param name="width" value="237" />
-					<param name="height" value="355" />
+					<param name="shadow_width" value="WidgetPixel243$PARAM[widget_size]" />
+					<param name="shadow_height" value="WidgetPixel361$PARAM[widget_size]" />
+					<param name="width" value="WidgetPixel237$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel355$PARAM[widget_size]" />
 					<param name="focused" value="true" />
-					<param name="focus_width" value="261" />
-					<param name="focus_height" value="379" />
+					<param name="focus_width" value="WidgetPixel261$PARAM[widget_size]" />
+					<param name="focus_height" value="WidgetPixel379$PARAM[widget_size]" />
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<visible>$PARAM[content_visible]</visible>
 					<include>FocusBounce</include>
-					<movement>13</movement>
-					<top>30</top>
+					<movement>WidgetMovement13$PARAM[widget_size]</movement>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
 					<include>ScrollTimeWidgets</include>
 					<orientation>horizontal</orientation>
@@ -369,11 +384,12 @@
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick12]</onclick>
 					<pagecontrol>$PARAM[id]1</pagecontrol>
 					<viewtype label="$PARAM[list_name]">list</viewtype>
-					<itemlayout width="257">
+					<itemlayout width="WidgetPixel257$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -385,14 +401,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="257">
+					<focusedlayout width="WidgetPixel257$PARAM[widget_size]">
 						<include condition="$PARAM[property_button]" content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$PARAM[thumblabel]" />
@@ -414,7 +431,8 @@
 					</include>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="355" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel355$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
@@ -621,6 +639,7 @@
 	</include>
 	<!-- Square -->
 	<include name="SquareWidget">
+		<param name="widget_size">Standard</param>
 		<param name="visible">true</param>
 		<param name="content_visible">true</param>
 		<param name="headline">$LOCALIZE[416]</param>
@@ -636,26 +655,28 @@
 				<visible>$PARAM[visible]</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating | $EXP[OnLibaryUpdate]</visible>
 				<width>100%</width>
-				<height>$PARAM[height]</height>
+				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 				</include>
 				<include content="LoadingWidget">
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
-					<param name="shadow_width" value="286" />
-					<param name="shadow_height" value="286" />
-					<param name="width" value="280" />
-					<param name="height" value="280" />
+					<param name="shadow_width" value="WidgetPixel286$PARAM[widget_size]" />
+					<param name="shadow_height" value="WidgetPixel286$PARAM[widget_size]" />
+					<param name="width" value="WidgetPixel280$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel280$PARAM[widget_size]" />
 					<param name="focused" value="true" />
-					<param name="focus_width" value="304" />
-					<param name="focus_height" value="304" />
+					<param name="focus_width" value="WidgetPixel304$PARAM[widget_size]" />
+					<param name="focus_height" value="WidgetPixel304$PARAM[widget_size]" />
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<visible>$PARAM[content_visible]</visible>
 					<include>FocusBounce</include>
-					<movement>11</movement>
-					<top>30</top>
+					<movement>WidgetMovement11$PARAM[widget_size]</movement>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
 					<include>ScrollTimeWidgets</include>
 					<orientation>horizontal</orientation>
@@ -683,11 +704,12 @@
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick12]</onclick>
 					<pagecontrol>$PARAM[id]1</pagecontrol>
 					<viewtype label="$PARAM[list_name]">list</viewtype>
-					<itemlayout width="300">
+					<itemlayout width="WidgetPixel300$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="labels_visible" value="$PARAM[labels_visible]" />
@@ -698,14 +720,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="300">
+					<focusedlayout width="WidgetPixel300$PARAM[widget_size]">
 						<include condition="$PARAM[property_button]" content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="$PARAM[layout]">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="labels_visible" value="$PARAM[labels_visible]" />
@@ -725,7 +748,8 @@
 					</include>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="280" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel280$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
@@ -733,22 +757,24 @@
 	</include>
 	<!-- home menu -->
 	<include name="WidgetMainMenu">
+		<param name="widget_size">Large</param>
 		<param name="headline">$LOCALIZE[416]</param>
 		<definition>
 			<control type="group" id="$PARAM[id]1">
 				<visible>!Skin.HasSetting(HideMainMenu)</visible>
 				<width>100%</width>
-				<height>385</height>
+				<height>WidgetRow385$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<include>FocusBounce</include>
-					<top>30</top>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
 					<orientation>horizontal</orientation>
 					<preloaditems>4</preloaditems>
-					<movement>11</movement>
+					<movement>WidgetMovement11$PARAM[widget_size]</movement>
 					<ondown>$PARAM[ondown]</ondown>
 					<onright>SetProperty(BounceRight,1,home)</onright>
 					<include content="Bounce_Right">
@@ -758,25 +784,27 @@
 					<onleft>900</onleft>
 					<onup>$PARAM[onup]</onup>
 					<include>ScrollTimeWidgets</include>
-					<itemlayout width="300">
+					<itemlayout width="WidgetPixel300$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="MainMenuLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="false" />
 								<param name="id" value="$PARAM[id]" />
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="300">
+					<focusedlayout width="WidgetPixel300$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="MainMenuLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="true" />
 								<param name="id" value="$PARAM[id]" />
@@ -788,13 +816,15 @@
 					</content>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="158" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel158$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
 		</definition>
 	</include>
 	<include name="HomeWidgetPanelMenu">
+		<param name="widget_size">Large</param>
 		<param name="headline">$LOCALIZE[416]</param>
 		<definition>
 			<control type="group" id="$PARAM[id]1">
@@ -812,25 +842,27 @@
 					<orientation>vertical</orientation>
 					<preloaditems>4</preloaditems>
 					<defaultcontrol always="true">0</defaultcontrol>
-					<itemlayout width="300" height="233">
+					<itemlayout width="WidgetPixel300$PARAM[widget_size]" height="WidgetPixel233$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>114</top>
+							<top>90</top>
 							<include content="MainMenuLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="false" />
 								<param name="id" value="$PARAM[id]" />
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="300" height="233">
+					<focusedlayout width="WidgetPixel300$PARAM[widget_size]" height="WidgetPixel233$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>114</top>
+							<top>90</top>
 							<include content="MainMenuLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="true" />
 								<param name="id" value="$PARAM[id]" />
@@ -927,6 +959,7 @@
 	</include>
 	<!-- Square settings -->
 	<include name="SettingsWidget">
+		<param name="widget_size">Large</param>
 		<param name="visible">true</param>
 		<param name="headline">$LOCALIZE[416]</param>
 		<param name="mainlabel">$INFO[ListItem.Label]</param>
@@ -937,16 +970,17 @@
 				<visible>$PARAM[visible]</visible>
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
 				<width>100%</width>
-				<height>$PARAM[height]</height>
+				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<include>FocusBounce</include>
-					<top>30</top>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>100%</width>
-					<movement>11</movement>
+					<movement>WidgetMovement11$PARAM[widget_size]</movement>
 					<orientation>horizontal</orientation>
 					<preloaditems>4</preloaditems>
 					<ondown>$PARAM[ondown]</ondown>
@@ -958,11 +992,12 @@
 					<onleft>900</onleft>
 					<onup>$PARAM[onup]</onup>
 					<include>ScrollTimeWidgets</include>
-					<itemlayout width="465">
+					<itemlayout width="WidgetPixel465$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="SettingsLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="" />
 								<param name="color" value="$PARAM[color]" />
@@ -971,14 +1006,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="465">
+					<focusedlayout width="WidgetPixel465$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="SettingsLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="" />
 								<param name="color" value="$PARAM[color]" />
@@ -990,7 +1026,8 @@
 					<include>$PARAM[content]</include>
 				</control>
 				<include content="ListMask">
-					<param name="height" value="280" />
+					<param name="top" value="WidgetPixel94$PARAM[widget_size]" />
+					<param name="height" value="WidgetPixel280$PARAM[widget_size]" />
 					<param name="id" value="$PARAM[id]" />
 				</include>
 			</control>
@@ -998,6 +1035,7 @@
 	</include>
 	<!-- PVR -->
 	<include name="PVRWidget">
+		<param name="widget_size">Standard</param>
 		<param name="visible">true</param>
 		<param name="headline">$LOCALIZE[416]</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
@@ -1010,23 +1048,24 @@
 				<visible>Integer.IsGreater(Container($PARAM[id]).NumItems,0) | Container($PARAM[id]).IsUpdating</visible>
 				<width>100%</width>
 				<include condition="String.IsEqual(Skin.String(EPGar),2to3)" content="ParamHeight">
-					<param name="height" value="701" />
+					<param name="height" value="WidgetRow701$PARAM[widget_size]" />
 				</include>
 				<include condition="String.IsEqual(Skin.String(EPGar),4to3)" content="ParamHeight">
-					<param name="height" value="573" />
+					<param name="height" value="WidgetRow573$PARAM[widget_size]" />
 				</include>
 				<include condition="String.IsEmpty(Skin.String(EPGar))" content="ParamHeight">
-					<param name="height" value="588" />
+					<param name="height" value="WidgetRow588$PARAM[widget_size]" />
 				</include>
 				<include content="WidgetHeadline">
+					<param name="widget_size" value="$PARAM[widget_size]" />
 					<param name="headline">$VAR[PVRLabel]</param>
 				</include>
 				<control type="grouplist" id="$PARAM[id]01">
 					<top>93</top>
-					<left>68</left>
-					<height>50</height>
+					<left>WidgetPixel68$PARAM[widget_size]</left>
+					<height>WidgetPixel50$PARAM[widget_size]</height>
 					<orientation>horizontal</orientation>
-					<itemgap>5</itemgap>
+					<itemgap>WidgetPixel5$PARAM[widget_size]</itemgap>
 					<onleft>900</onleft>
 					<onright>noop</onright>
 					<onup>$PARAM[onup]</onup>
@@ -1083,22 +1122,23 @@
 					</control>
 				</control>
 				<include content="WidgetHeadline">
-					<param name="top">143</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel143$PARAM[widget_size]</param>
 					<param name="headline">$PARAM[headline]</param>
 					<param name="id">$PARAM[id]</param>
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<include>FocusBounce</include>
-					<top>150</top>
+					<top>WidgetPixel150$PARAM[widget_size]</top>
 					<width>100%</width>
 					<include condition="String.IsEmpty(Skin.String(EPGar))" content="ParamMovement">
-						<param name="nr" value="3" />
+						<param name="nr" value="WidgetMovement3$PARAM[widget_size]" />
 					</include>
 					<include condition="String.IsEqual(Skin.String(EPGar),4to3)" content="ParamMovement">
-						<param name="nr" value="4" />
+						<param name="nr" value="WidgetMovement4$PARAM[widget_size]" />
 					</include>
 					<include condition="String.IsEqual(Skin.String(EPGar),2to3)" content="ParamMovement">
-						<param name="nr" value="6" />
+						<param name="nr" value="WidgetMovement6$PARAM[widget_size]" />
 					</include>
 					<orientation>horizontal</orientation>
 					<preloaditems>4</preloaditems>
@@ -1123,11 +1163,12 @@
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick10]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick11]</onclick>
 					<onclick condition="$PARAM[use_custom_onclick]">$PARAM[onclick12]</onclick>
-					<itemlayout condition="String.IsEmpty(Skin.String(EPGar))" width="450">
+					<itemlayout condition="String.IsEmpty(Skin.String(EPGar))" width="WidgetPixel450$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVRLandscapeLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1137,14 +1178,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="String.IsEmpty(Skin.String(EPGar))" width="450">
+					<focusedlayout condition="String.IsEmpty(Skin.String(EPGar))" width="WidgetPixel450$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVRLandscapeLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1154,11 +1196,12 @@
 							</include>
 						</control>
 					</focusedlayout>
-					<itemlayout condition="String.IsEqual(Skin.String(EPGar),4to3)" width="360">
+					<itemlayout condition="String.IsEqual(Skin.String(EPGar),4to3)" width="WidgetPixel360$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVR4to3Layout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1168,14 +1211,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="String.IsEqual(Skin.String(EPGar),4to3)" width="360">
+					<focusedlayout condition="String.IsEqual(Skin.String(EPGar),4to3)" width="WidgetPixel360$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVR4to3Layout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1185,11 +1229,12 @@
 							</include>
 						</control>
 					</focusedlayout>
-					<itemlayout condition="String.IsEqual(Skin.String(EPGar),2to3)" width="257">
+					<itemlayout condition="String.IsEqual(Skin.String(EPGar),2to3)" width="WidgetPixel257$PARAM[widget_size]">
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVRPosterLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1199,14 +1244,15 @@
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="String.IsEqual(Skin.String(EPGar),2to3)" width="257">
+					<focusedlayout condition="String.IsEqual(Skin.String(EPGar),2to3)" width="WidgetPixel257$PARAM[widget_size]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
 						<control type="group">
 							<left>70</left>
-							<top>64</top>
+							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="PVRPosterLayout">
+								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="sublabel" value="$PARAM[sublabel]" />
 								<param name="thumblabel" value="$INFO[ListItem.Channelname]" />
@@ -1230,10 +1276,10 @@
 					</include>
 				</control>
 				<control type="group">
-					<top>102</top>
+					<top>WidgetPixel102$PARAM[widget_size]</top>
 					<include content="ListMask">
-						<param name="top" value="110" />
-						<param name="height" value="242" />
+						<param name="top" value="WidgetPixel110$PARAM[widget_size]" />
+						<param name="height" value="WidgetPixel242$PARAM[widget_size]" />
 						<param name="id" value="$PARAM[id]" />
 					</include>
 				</control>

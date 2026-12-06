@@ -2,8 +2,9 @@
 <includes>
 	
 	<include name="WidgetHeadline">
-		<param name="top">23</param>
-		<param name="left">65</param>
+		<param name="widget_size">Standard</param>
+		<param name="top">WidgetPixel23$PARAM[widget_size]</param>
+		<param name="left">WidgetPixel65$PARAM[widget_size]</param>
 		<param name="labelcolor">text_headline</param>
 		<param name="labelshadow">00000000</param>
 		<definition>
@@ -11,11 +12,11 @@
 				<top>$PARAM[top]</top>
 				<left>$PARAM[left]</left>
 				<orientation>horizontal</orientation>
-				<itemgap>10</itemgap>
-				<height>87</height>
+				<itemgap>WidgetPixel10$PARAM[widget_size]</itemgap>
+				<height>WidgetPixel87$PARAM[widget_size]</height>
 				<control type="label">
 					<width>auto</width>
-					<font>Med23</font>
+					<include>WidgetHeadlineFont$PARAM[widget_size]</include>
 					<align>left</align>
 					<aligny>center</aligny>
 					<label>$PARAM[headline]</label>
@@ -24,8 +25,8 @@
 				</control>
 				<control type="image">
 					<animation effect="slide" end="0,28" time="0" condition="true">Conditional</animation>
-					<height>30</height>
-					<width>30</width>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
+					<width>WidgetPixel30$PARAM[widget_size]</width>
 					<texture>$PARAM[headline_icon]</texture>
 				</control>
 			</control>
@@ -33,6 +34,7 @@
 	</include>
 	
 	<include name="WidgetLabels">
+		<param name="widget_size">Standard</param>
 		<param name="labels_visible">true</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
@@ -46,9 +48,9 @@
 				<visible>$PARAM[labels_visible]</visible>
 				<control type="label">
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[mainlabel]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
 					<align>center</align>
@@ -57,9 +59,9 @@
 				</control>
 				<control type="label">
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[mainlabel]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<scroll>false</scroll>
 					<align>center</align>
@@ -67,11 +69,11 @@
 					<visible>!$PARAM[focused] | !Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="label">
-					<top>30</top>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[sublabel]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>$PARAM[sublabelcolor]</textcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
@@ -80,11 +82,11 @@
 					<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="label">
-					<top>30</top>
+					<top>WidgetPixel30$PARAM[widget_size]</top>
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[sublabel]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>$PARAM[sublabelcolor]</textcolor>
 					<scroll>false</scroll>
@@ -93,11 +95,11 @@
 					<visible>!$PARAM[focused] | !Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="label">
-					<top>60</top>
+					<top>WidgetPixel60$PARAM[widget_size]</top>
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[sublabel2]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>lightgrey</textcolor>
 					<scroll>$PARAM[focused] + Control.HasFocus($PARAM[id])</scroll>
@@ -106,11 +108,11 @@
 					<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="label">
-					<top>60</top>
+					<top>WidgetPixel60$PARAM[widget_size]</top>
 					<width>$PARAM[width]</width>
-					<height>30</height>
+					<height>WidgetPixel30$PARAM[widget_size]</height>
 					<label>$PARAM[sublabel2]</label>
-					<font>Reg23</font>
+					<include>WidgetLabelFont$PARAM[widget_size]</include>
 					<shadowcolor>$PARAM[labelshadow]</shadowcolor>
 					<textcolor>lightgrey</textcolor>
 					<scroll>false</scroll>
@@ -222,6 +224,7 @@
 	</include>
 	
 	<include name="PosterLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -232,8 +235,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">367</param>
-					<param name="width">237</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel367$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel237$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -244,43 +248,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>355</height>
+					<height>WidgetPixel355$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>243</width>
-						<height>361</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel243$PARAM[widget_size]</width>
+						<height>WidgetPixel361$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>261</width>
-						<height>379</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel261$PARAM[widget_size]</width>
+						<height>WidgetPixel379$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>[String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)] + String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>[!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)] | !String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>217</width>
-						<height>335</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel217$PARAM[widget_size]</width>
+						<height>WidgetPixel335$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -289,17 +293,17 @@
 						<visible>[String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)] + String.IsEmpty(ListItem.Art(tvshow.poster))</visible>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture background="true">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 					</control>
 					
 					<control type="group">
-						<top>2</top>
-						<left>170</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel170$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideoresolution_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideoresolution_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideoresolution_estuary</include>
@@ -307,10 +311,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideoresolution_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>295</top>
-						<left>105</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel295$PARAM[widget_size]</top>
+						<left>WidgetPixel105$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiochannels_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiochannels_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiochannels_estuary</include>
@@ -318,10 +322,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiochannels_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>295</top>
-						<left>170</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel295$PARAM[widget_size]</top>
+						<left>WidgetPixel170$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiocodec_estuary</include>
@@ -329,10 +333,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>295</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel295$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideocodec_estuary</include>
@@ -340,10 +344,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>2</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagshdr_type_standard_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagshdr_type_colorful_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagshdr_type_estuary_PosterLogosFiltered</include>
@@ -352,8 +356,8 @@
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					
 					<control type="group">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -362,8 +366,8 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="351" />
-						<param name="width" value="237" />
+						<param name="top" value="WidgetPixel351$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel237$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
@@ -619,6 +623,7 @@
 	</include>
 	
 	<include name="LandscapeLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -630,8 +635,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">254</param>
-					<param name="width">430</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel254$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel430$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -642,43 +648,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>242</height>
+					<height>WidgetPixel242$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>436</width>
-						<height>248</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel436$PARAM[widget_size]</width>
+						<height>WidgetPixel248$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>454</width>
-						<height>266</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel454$PARAM[widget_size]</width>
+						<height>WidgetPixel266$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>410</width>
-						<height>222</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel410$PARAM[widget_size]</width>
+						<height>WidgetPixel222$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -687,25 +693,25 @@
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture background="true">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">$PARAM[ar]</aspectratio>
 						<visible>![String.IsEqual(ListItem.Path,plugin://plugin.video.youtube/play/) | [String.StartsWith(ListItem.Filenameandpath,plugin://plugin.video.youtube) + String.Contains(ListItem.Filenameandpath,/playlist/)]]</visible>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture background="true">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<visible>String.IsEqual(ListItem.Path,plugin://plugin.video.youtube/play/) | [String.StartsWith(ListItem.Filenameandpath,plugin://plugin.video.youtube) + String.Contains(ListItem.Filenameandpath,/playlist/)]</visible>
 					</control>
 					
 					<control type="group">
-						<top>2</top>
-						<left>360</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel360$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideoresolution_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideoresolution_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideoresolution_estuary</include>
@@ -713,10 +719,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideoresolution_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
-						<left>295</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel185$PARAM[widget_size]</top>
+						<left>WidgetPixel295$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiochannels_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiochannels_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiochannels_estuary</include>
@@ -724,10 +730,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiochannels_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
-						<left>360</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel185$PARAM[widget_size]</top>
+						<left>WidgetPixel360$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiocodec_estuary</include>
@@ -735,10 +741,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel185$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideocodec_estuary</include>
@@ -746,10 +752,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>2</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagshdr_type_standard_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagshdr_type_colorful_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagshdr_type_estuary_PosterLogosFiltered</include>
@@ -758,8 +764,8 @@
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					
 					<control type="group">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -768,8 +774,8 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="238" />
-						<param name="width" value="430" />
+						<param name="top" value="WidgetPixel238$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel430$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
@@ -835,6 +841,7 @@
 	</include>
 	
 	<include name="SettingsLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="focused">false</param>
@@ -843,8 +850,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">292</param>
-					<param name="width">420</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel292$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel420$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -855,47 +863,48 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>280</height>
+					<height>WidgetPixel280$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>426</width>
-						<height>286</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel426$PARAM[widget_size]</width>
+						<height>WidgetPixel286$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>444</width>
-						<height>304</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel444$PARAM[widget_size]</width>
+						<height>WidgetPixel304$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>420</width>
-						<height>280</height>
+						<width>WidgetPixel420$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="$PARAM[color]">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>80</left>
-						<width>260</width>
-						<height>260</height>
-						<font>Material80</font>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel80$PARAM[widget_size]</left>
+						<width>WidgetPixel260$PARAM[widget_size]</width>
+						<height>WidgetPixel260$PARAM[widget_size]</height>
+						<font>Material100</font>
 						<textcolor>text_white</textcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
 					<visible>![System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))]</visible></control>
-				<control type="image"><left>80</left><top>10</top><width>260</width><height>260</height><texture colordiffuse="text_white">$INFO[ListItem.Property(EmpScopeSettingsIcon)]</texture><aspectratio>keep</aspectratio><visible>System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))</visible></control></control>
+				<control type="image"><left>WidgetPixel80$PARAM[widget_size]</left><top>WidgetPixel10$PARAM[widget_size]</top><width>WidgetPixel260$PARAM[widget_size]</width><height>WidgetPixel260$PARAM[widget_size]</height><texture colordiffuse="text_white">$INFO[ListItem.Property(EmpScopeSettingsIcon)]</texture><aspectratio>keep</aspectratio><visible>System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))</visible></control></control>
 			</control>
 		</definition>
 	</include>
 	
 	<include name="SquareLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -906,8 +915,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">292</param>
-					<param name="width">280</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel292$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel280$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -918,43 +928,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>280</height>
+					<height>WidgetPixel280$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>286</width>
-						<height>286</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel286$PARAM[widget_size]</width>
+						<height>WidgetPixel286$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>304</width>
-						<height>304</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel304$PARAM[widget_size]</width>
+						<height>WidgetPixel304$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>260</width>
-						<height>260</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel260$PARAM[widget_size]</width>
+						<height>WidgetPixel260$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -963,25 +973,25 @@
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture background="true">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.StartsWith(ListItem.Path,pvr://)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture background="true">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
 						<visible>String.StartsWith(ListItem.Path,pvr://)</visible>
 					</control>
 					
 					<control type="group">
-						<top>2</top>
-						<left>215</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel215$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideoresolution_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideoresolution_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideoresolution_estuary</include>
@@ -989,10 +999,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideoresolution_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>220</top>
-						<left>150</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel220$PARAM[widget_size]</top>
+						<left>WidgetPixel150$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiochannels_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiochannels_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiochannels_estuary</include>
@@ -1000,10 +1010,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiochannels_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>220</top>
-						<left>215</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel220$PARAM[widget_size]</top>
+						<left>WidgetPixel215$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsaudiocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsaudiocodec_estuary</include>
@@ -1011,10 +1021,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>220</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel220$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideocodec_standard</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagsvideocodec_colorful</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagsvideocodec_estuary</include>
@@ -1022,10 +1032,10 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>2</top>
-						<left>5</left>
-						<width>60</width>
-						<height>60</height>
+						<top>WidgetPixel2$PARAM[widget_size]</top>
+						<left>WidgetPixel5$PARAM[widget_size]</left>
+						<width>WidgetPixel60$PARAM[widget_size]</width>
+						<height>WidgetPixel60$PARAM[widget_size]</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagshdr_type_standard_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/colorful)">PosterStaticFlagshdr_type_colorful_PosterLogosFiltered</include>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/estuary)">PosterStaticFlagshdr_type_estuary_PosterLogosFiltered</include>
@@ -1034,8 +1044,8 @@
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					
 					<control type="group">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -1046,8 +1056,8 @@
 						</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="277" />
-						<param name="width" value="280" />
+						<param name="top" value="WidgetPixel277$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel280$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
@@ -1121,54 +1131,59 @@
 	
 	
 	<include name="EmbyFakeArt">
-		<control type="group">
-			<width>66</width>
-			<left>$PARAM[left]</left>
-			<control type="image">
-				<height>110</height>
-				<texture colordiffuse="thumb_background">common/white.jpg</texture>
-				<aspectratio>scale</aspectratio>
+		<param name="widget_size">Standard</param>
+		<definition>
+			<control type="group">
+				<width>WidgetPixel66$PARAM[widget_size]</width>
+				<left>$PARAM[left]</left>
+				<control type="image">
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture colordiffuse="thumb_background">common/white.jpg</texture>
+					<aspectratio>scale</aspectratio>
+				</control>
+				<control type="image">
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture background="true">$INFO[ListItem.Property(Art$PARAM[pos])]</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>!String.IsEmpty(ListItem.Property(Art$PARAM[pos]))</visible>
+				</control>
+				<control type="image">
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture background="true">$INFO[ListItem.Property(Icon$PARAM[pos])]</texture>
+					<aspectratio>scale</aspectratio>
+					<visible>String.IsEmpty(ListItem.Property(Art$PARAM[pos])) + !String.IsEmpty(ListItem.Property(Icon$PARAM[pos]))</visible>
+				</control>
+				<control type="image">
+					<top>WidgetPixel112$PARAM[widget_size]</top>
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture flipy="true" diffuse="items/mirror_mask.png" colordiffuse="thumb_background">common/white.jpg</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+				</control>
+				<control type="image">
+					<top>WidgetPixel112$PARAM[widget_size]</top>
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture flipy="true" diffuse="items/mirror_mask.png" background="true">$INFO[ListItem.Property(Art$PARAM[pos])]</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<visible>!String.IsEmpty(ListItem.Property(Art$PARAM[pos]))</visible>
+				</control>
+				<control type="image">
+					<top>WidgetPixel112$PARAM[widget_size]</top>
+					<height>WidgetPixel110$PARAM[widget_size]</height>
+					<texture flipy="true" diffuse="items/mirror_mask.png" background="true">$INFO[ListItem.Property(Icon$PARAM[pos])]</texture>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<visible>String.IsEmpty(ListItem.Property(Art$PARAM[pos])) + !String.IsEmpty(ListItem.Property(Icon$PARAM[pos]))</visible>
+				</control>
 			</control>
-			<control type="image">
-				<height>110</height>
-				<texture background="true">$INFO[ListItem.Property(Art$PARAM[pos])]</texture>
-				<aspectratio>scale</aspectratio>
-				<visible>!String.IsEmpty(ListItem.Property(Art$PARAM[pos]))</visible>
-			</control>
-			<control type="image">
-				<height>110</height>
-				<texture background="true">$INFO[ListItem.Property(Icon$PARAM[pos])]</texture>
-				<aspectratio>scale</aspectratio>
-				<visible>String.IsEmpty(ListItem.Property(Art$PARAM[pos])) + !String.IsEmpty(ListItem.Property(Icon$PARAM[pos]))</visible>
-			</control>
-			<control type="image">
-				<top>112</top>
-				<height>110</height>
-				<texture flipy="true" diffuse="items/mirror_mask.png" colordiffuse="thumb_background">common/white.jpg</texture>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-			</control>
-			<control type="image">
-				<top>112</top>
-				<height>110</height>
-				<texture flipy="true" diffuse="items/mirror_mask.png" background="true">$INFO[ListItem.Property(Art$PARAM[pos])]</texture>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<visible>!String.IsEmpty(ListItem.Property(Art$PARAM[pos]))</visible>
-			</control>
-			<control type="image">
-				<top>112</top>
-				<height>110</height>
-				<texture flipy="true" diffuse="items/mirror_mask.png" background="true">$INFO[ListItem.Property(Icon$PARAM[pos])]</texture>
-				<aspectratio scalediffuse="false">scale</aspectratio>
-				<visible>String.IsEmpty(ListItem.Property(Art$PARAM[pos])) + !String.IsEmpty(ListItem.Property(Icon$PARAM[pos]))</visible>
-			</control>
-		</control>
+		</definition>
 	</include>
 	<include name="MainMenuLayout">
+		<param name="widget_size">Standard</param>
 		<param name="focused">false</param>
 		<definition>
 			<include content="WidgetLabels">
-				<param name="top">170</param>
-				<param name="width">280</param>
+				<param name="widget_size" value="$PARAM[widget_size]" />
+				<param name="top">WidgetPixel170$PARAM[widget_size]</param>
+				<param name="width">WidgetPixel280$PARAM[widget_size]</param>
 				<param name="id">$PARAM[id]</param>
 				<param name="mainlabel">$PARAM[mainlabel]</param>
 				<param name="sublabel">$PARAM[sublabel]</param>
@@ -1179,19 +1194,19 @@
 				<include content="Animation_FocusBounce">
 					<param name="id" value="$PARAM[id]" />
 				</include>
-				<height>158</height>
+				<height>WidgetPixel158$PARAM[widget_size]</height>
 				<control type="image">
-					<top>-2</top>
-					<left>-2</left>
-					<width>286</width>
-					<height>164</height>
+					<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+					<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+					<width>WidgetPixel286$PARAM[widget_size]</width>
+					<height>WidgetPixel164$PARAM[widget_size]</height>
 					<texture border="20,20,20,20">items/shadow.png</texture>
 				</control>
 				<control type="image">
-					<left>-12</left>
-					<top>-7</top>
-					<width>304</width>
-					<height>182</height>
+					<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+					<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+					<width>WidgetPixel304$PARAM[widget_size]</width>
+					<height>WidgetPixel182$PARAM[widget_size]</height>
 					<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 					<aspectratio>stretch</aspectratio>
 					<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
@@ -1213,45 +1228,45 @@
 						]
 					</visible>
 					<control type="image">
-						<width>280</width>
-						<height>158</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel158$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background_fallback_secondary">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>158</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel158$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<visible>!String.StartsWith(ListItem.Icon,Default) + !String.IsEmpty(ListItem.Icon)</visible>
 					</control>
 					<control type="group">
 						<visible>!String.StartsWith(ListItem.Icon,Default) + !String.IsEmpty(ListItem.Icon)</visible>
 						<control type="image">
-							<width>280</width>
-							<height>158</height>
+							<width>WidgetPixel280$PARAM[widget_size]</width>
+							<height>WidgetPixel158$PARAM[widget_size]</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio scalediffuse="false">keep</aspectratio>
 							<visible>String.IsEqual(ListItem.Property(aspectRatio),keep) | String.IsEmpty(ListItem.Property(aspectRatio))</visible>
 						</control>
 						<control type="image">
-							<width>280</width>
-							<height>158</height>
+							<width>WidgetPixel280$PARAM[widget_size]</width>
+							<height>WidgetPixel158$PARAM[widget_size]</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio scalediffuse="false">stretch</aspectratio>
 							<visible>String.IsEqual(ListItem.Property(aspectRatio),stretch)</visible>
 						</control>
 						<control type="image">
-							<width>280</width>
-							<height>158</height>
+							<width>WidgetPixel280$PARAM[widget_size]</width>
+							<height>WidgetPixel158$PARAM[widget_size]</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio scalediffuse="false">scale</aspectratio>
 							<visible>String.IsEqual(ListItem.Property(aspectRatio),scale)</visible>
 						</control>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>158</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel158$PARAM[widget_size]</height>
 						<texture background="true">$VAR[MainMenuFallbackIcon]</texture>
 						<colordiffuse>ccffffff</colordiffuse>
 						<aspectratio scalediffuse="false">keep</aspectratio>
@@ -1262,38 +1277,42 @@
 				
 				<control type="group">
 					<visible>String.IsEqual(ListItem.Property(useFakeArt),true) + [!String.IsEmpty(ListItem.Property(Art1)) | !String.IsEmpty(ListItem.Property(Icon1))] + [!String.IsEmpty(ListItem.Property(Art2)) | !String.IsEmpty(ListItem.Property(Icon2))] + [!String.IsEmpty(ListItem.Property(Art3)) | !String.IsEmpty(ListItem.Property(Icon3))] + [!String.IsEmpty(ListItem.Property(Art4)) | !String.IsEmpty(ListItem.Property(Icon4))]</visible>
-					<top>2</top>
-					<width>280</width>
+					<top>WidgetPixel2$PARAM[widget_size]</top>
+					<width>WidgetPixel280$PARAM[widget_size]</width>
 					<control type="image">
-						<top>-2</top>
-						<width>280</width>
-						<height>158</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel158$PARAM[widget_size]</height>
 						<texture colordiffuse="ff010202">common/white.jpg</texture>
 					</control>
 					
 					<include content="EmbyFakeArt">
-						<param name="left" value="3" />
+						<param name="widget_size" value="$PARAM[widget_size]" />
+						<param name="left" value="WidgetPixel3$PARAM[widget_size]" />
 						<param name="pos" value="1" />
 					</include>
 					
 					<include content="EmbyFakeArt">
-						<param name="left" value="73" />
+						<param name="widget_size" value="$PARAM[widget_size]" />
+						<param name="left" value="WidgetPixel73$PARAM[widget_size]" />
 						<param name="pos" value="2" />
 					</include>
 					
 					<include content="EmbyFakeArt">
-						<param name="left" value="142" />
+						<param name="widget_size" value="$PARAM[widget_size]" />
+						<param name="left" value="WidgetPixel142$PARAM[widget_size]" />
 						<param name="pos" value="3" />
 					</include>
 					
 					<include content="EmbyFakeArt">
-						<param name="left" value="211" />
+						<param name="widget_size" value="$PARAM[widget_size]" />
+						<param name="left" value="WidgetPixel211$PARAM[widget_size]" />
 						<param name="pos" value="4" />
 					</include>
 				</control>
 				<control type="group">
-					<width>280</width>
-					<height>158</height>
+					<width>WidgetPixel280$PARAM[widget_size]</width>
+					<height>WidgetPixel158$PARAM[widget_size]</height>
 					<include content="ListitemActionOverlay">
 						<param name="focused" value="$PARAM[focused]" />
 						<param name="id" value="$PARAM[id]" />
@@ -1724,6 +1743,7 @@
 	</include>
 	
 	<include name="SquareFavourites">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -1733,8 +1753,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">292</param>
-					<param name="width">280</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel292$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel280$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -1745,43 +1766,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>280</height>
+					<height>WidgetPixel280$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>286</width>
-						<height>286</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel286$PARAM[widget_size]</width>
+						<height>WidgetPixel286$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>304</width>
-						<height>304</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel304$PARAM[widget_size]</width>
+						<height>WidgetPixel304$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>260</width>
-						<height>260</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel260$PARAM[widget_size]</width>
+						<height>WidgetPixel260$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -1790,16 +1811,16 @@
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture background="true">$INFO[ListItem.Icon]</texture>
 						<aspectratio scalediffuse="true">keep</aspectratio>
 						<bordersize>20</bordersize>
 						<visible>!String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="group">
-						<width>280</width>
-						<height>280</height>
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -2024,6 +2045,7 @@
 	</include>
 	
 	<include name="PVRPosterLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -2033,8 +2055,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">367</param>
-					<param name="width">237</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel367$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel237$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -2045,43 +2068,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>355</height>
+					<height>WidgetPixel355$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>243</width>
-						<height>361</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel243$PARAM[widget_size]</width>
+						<height>WidgetPixel361$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>261</width>
-						<height>379</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel261$PARAM[widget_size]</width>
+						<height>WidgetPixel379$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.EpgEventIcon) | [!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>217</width>
-						<height>335</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel217$PARAM[widget_size]</width>
+						<height>WidgetPixel335$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -2090,22 +2113,22 @@
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture background="true">$VAR[IconPVR]</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>[!String.IsEmpty(ListItem.EpgEventIcon) | $EXP[RecHasThumb]] + !Skin.HasSetting(UseChannelLogo)</visible>
 					</control>
 					<control type="image">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<texture background="true">$VAR[IconPVR]</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
 						<visible>[String.IsEmpty(ListItem.EpgEventIcon) + !$EXP[RecHasThumb]] | Skin.HasSetting(UseChannelLogo)</visible>
 					</control>
 					<control type="group">
-						<width>237</width>
-						<height>355</height>
+						<width>WidgetPixel237$PARAM[widget_size]</width>
+						<height>WidgetPixel355$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -2114,14 +2137,15 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="351" />
-						<param name="width" value="237" />
+						<param name="top" value="WidgetPixel351$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel237$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
 		</definition>
 	</include>
 	<include name="PVRLandscapeLayout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -2131,8 +2155,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">254</param>
-					<param name="width">430</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel254$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel430$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -2143,43 +2168,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>242</height>
+					<height>WidgetPixel242$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>436</width>
-						<height>248</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel436$PARAM[widget_size]</width>
+						<height>WidgetPixel248$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>454</width>
-						<height>266</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel454$PARAM[widget_size]</width>
+						<height>WidgetPixel266$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.EpgEventIcon) | [!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>410</width>
-						<height>222</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel410$PARAM[widget_size]</width>
+						<height>WidgetPixel222$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -2188,14 +2213,14 @@
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<texture background="true">$VAR[IconPVR]</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
 					</control>
 					<control type="group">
-						<width>430</width>
-						<height>242</height>
+						<width>WidgetPixel430$PARAM[widget_size]</width>
+						<height>WidgetPixel242$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -2204,8 +2229,8 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="238" />
-						<param name="width" value="430" />
+						<param name="top" value="WidgetPixel238$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel430$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
@@ -2305,6 +2330,7 @@
 		</definition>
 	</include>
 	<include name="PVR4to3Layout">
+		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="thumblabel">$VAR[MainListLabel]</param>
@@ -2314,8 +2340,9 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="top">239</param>
-					<param name="width">340</param>
+					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="top">WidgetPixel239$PARAM[widget_size]</param>
+					<param name="width">WidgetPixel340$PARAM[widget_size]</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -2326,43 +2353,43 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>242</height>
+					<height>WidgetPixel242$PARAM[widget_size]</height>
 					<control type="image">
-						<top>-2</top>
-						<left>-2</left>
-						<width>346</width>
-						<height>233</height>
+						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
+						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
+						<width>WidgetPixel346$PARAM[widget_size]</width>
+						<height>WidgetPixel233$PARAM[widget_size]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>-12</left>
-						<top>-7</top>
-						<width>364</width>
-						<height>251</height>
+						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
+						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
+						<width>WidgetPixel364$PARAM[widget_size]</width>
+						<height>WidgetPixel251$PARAM[widget_size]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>340</width>
-						<height>227</height>
+						<width>WidgetPixel340$PARAM[widget_size]</width>
+						<height>WidgetPixel227$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>340</width>
-						<height>227</height>
+						<width>WidgetPixel340$PARAM[widget_size]</width>
+						<height>WidgetPixel227$PARAM[widget_size]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.EpgEventIcon) | [!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)]</visible>
 					</control>
 					<control type="textbox">
-						<top>10</top>
-						<left>10</left>
-						<width>320</width>
-						<height>207</height>
+						<top>WidgetPixel10$PARAM[widget_size]</top>
+						<left>WidgetPixel10$PARAM[widget_size]</left>
+						<width>WidgetPixel320$PARAM[widget_size]</width>
+						<height>WidgetPixel207$PARAM[widget_size]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -2371,22 +2398,22 @@
 						<visible>String.IsEmpty(ListItem.EpgEventIcon) + [String.StartsWith(ListItem.Icon,Default) | String.IsEmpty(ListItem.Icon)]</visible>
 					</control>
 					<control type="image">
-						<width>340</width>
-						<height>227</height>
+						<width>WidgetPixel340$PARAM[widget_size]</width>
+						<height>WidgetPixel227$PARAM[widget_size]</height>
 						<texture background="true">$VAR[IconPVR]</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>[!String.IsEmpty(ListItem.EpgEventIcon) | $EXP[RecHasThumb]] + !Skin.HasSetting(UseChannelLogo)</visible>
 					</control>
 					<control type="image">
-						<width>340</width>
-						<height>227</height>
+						<width>WidgetPixel340$PARAM[widget_size]</width>
+						<height>WidgetPixel227$PARAM[widget_size]</height>
 						<texture background="true">$VAR[IconPVR]</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
 						<visible>[String.IsEmpty(ListItem.EpgEventIcon) + !$EXP[RecHasThumb]] | Skin.HasSetting(UseChannelLogo)</visible>
 					</control>
 					<control type="group">
-						<width>340</width>
-						<height>227</height>
+						<width>WidgetPixel340$PARAM[widget_size]</width>
+						<height>WidgetPixel227$PARAM[widget_size]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -2395,8 +2422,8 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="223" />
-						<param name="width" value="340" />
+						<param name="top" value="WidgetPixel223$PARAM[widget_size]" />
+						<param name="width" value="WidgetPixel340$PARAM[widget_size]" />
 					</include>
 				</control>
 			</control>
