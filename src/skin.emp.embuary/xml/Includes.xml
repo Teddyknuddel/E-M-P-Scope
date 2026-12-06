@@ -290,7 +290,8 @@
 				]
 			]
 		]
-		</expression>
+		]
+	</expression>
 
 	<expression name="BannerViewVisible">[
 		[Container.Content(movies) | Container.Content(tvshows)]
