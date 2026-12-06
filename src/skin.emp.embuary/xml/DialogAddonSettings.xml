@@ -26,7 +26,7 @@
 			<!-- hint and borders -->
 			<control type="image">
 				<top>112</top>
-				<left>450</left>
+				<left>580</left>
 				<right>0</right>
 				<height>1</height>
 				<texture colordiffuse="grid_border">common/white.jpg</texture>
@@ -34,7 +34,7 @@
 			</control>
 			<control type="image">
 				<bottom>112</bottom>
-				<left>450</left>
+				<left>580</left>
 				<right>0</right>
 				<height>1</height>
 				<texture colordiffuse="grid_border">common/white.jpg</texture>
@@ -42,39 +42,41 @@
 			</control>
 			<control type="textbox" id="6">
 				<bottom>6</bottom>
-				<left>510</left>
+				<left>640</left>
 				<right>30</right>
-				<height>100</height>
+				<height>120</height>
 				<aligny>center</aligny>
-				<font>Reg22</font>
+				<font>Reg30</font>
 			</control>
 			<control type="textbox">
 				<bottom>6</bottom>
-				<left>510</left>
+				<left>640</left>
 				<right>30</right>
-				<height>100</height>
+				<height>120</height>
 				<aligny>center</aligny>
-				<font>Reg22</font>
+				<font>Reg30</font>
 				<label>$LOCALIZE[31131]: $LOCALIZE[31136].</label>
 				<visible>String.IsEmpty(Control.GetLabel(6))</visible>
 			</control>
 			<include content="ContentPanel">
 				<param name="top" value="0"/>
 				<param name="bottom" value="0"/>
-				<param name="width" value="450"/>
+				<param name="width" value="580"/>
 			</include>
 			<!-- left -->
 			<control type="group">
-				<width>450</width>
+				<width>580</width>
 				<control type="group">
 					<left>0</left>
 					<top>100</top>
 					<include content="SideBarHeadline">
+						<param name="height" value="64" />
+						<param name="font" value="Med30" />
 						<param name="label" value="$LOCALIZE[5]"/>
 					</include>
 					<control type="grouplist" id="3">
 						<left>0</left>
-						<top>50</top>
+						<top>64</top>
 						<bottom>220</bottom>
 						<usecontrolcoords>true</usecontrolcoords>
 						<onleft>900</onleft>
@@ -84,32 +86,34 @@
 						<onback>1100</onback>
 					</control>
 					<control type="button" id="10">
-    						<include>SettingsButtonSidePanel</include>
+    						<include>LargeSettingsButtonSidePanel</include>
     						<onclick>Skin.ToggleSetting(settings_sidepanel)</onclick>
 					</control>
 				</control>
 				<control type="group">
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,1)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,2)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,3)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,4)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,5)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,6)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,7)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,8)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,9)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,10)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,11)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,12)">Conditional</animation>
-					<animation effect="slide" end="0,50" time="0" condition="Integer.IsGreater(Container(3).NumItems,13)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,1)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,2)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,3)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,4)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,5)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,6)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,7)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,8)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,9)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,10)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,11)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,12)">Conditional</animation>
+					<animation effect="slide" end="0,68" time="0" condition="Integer.IsGreater(Container(3).NumItems,13)">Conditional</animation>
 					<left>0</left>
-					<top>210</top>
+					<top>242</top>
 					<include content="SideBarHeadline">
+						<param name="height" value="64" />
+						<param name="font" value="Med30" />
 						<param name="label" value="$LOCALIZE[10140]"/>
 					</include>
 					<control type="grouplist" id="1000">
 						<left>0</left>
-						<top>50</top>
+						<top>64</top>
 						<usecontrolcoords>true</usecontrolcoords>
 						<onleft>900</onleft>
 						<onright>5</onright>
@@ -119,24 +123,24 @@
 						<control type="button" id="1001">
 							<label>$LOCALIZE[732]</label>
 							<onclick>SendClick(28)</onclick>
-							<include>SettingsButtonSidePanel</include>
+							<include>LargeSettingsButtonSidePanel</include>
 						</control>
 						<control type="button" id="1003">
 							<label>$LOCALIZE[31135]</label>
 							<onclick>SendClick(30)</onclick>
-							<include>SettingsButtonSidePanel</include>
+							<include>LargeSettingsButtonSidePanel</include>
 						</control>
 						<control type="button" id="1002">
 							<label>$LOCALIZE[222]</label>
 							<onclick>SendClick(29)</onclick>
-							<include>SettingsButtonSidePanel</include>
+							<include>LargeSettingsButtonSidePanel</include>
 						</control>
 					</control>
 				</control>
 			</control>
 			<!-- right -->
 			<control type="group">
-				<left>510</left>
+				<left>640</left>
 				<right>50</right>
 				<top>113</top>
 				<bottom>113</bottom>
@@ -154,23 +158,23 @@
 				</control>
 				<control type="edit" id="12">
 					<description>Default Button</description>
-					<include>SettingsButton</include>
+					<include>LargeSettingsButton</include>
 				</control>
 				<control type="button" id="7">
 					<description>Default Button</description>
-					<include>SettingsButton</include>
+					<include>LargeSettingsButton</include>
 				</control>
 				<control type="radiobutton" id="8">
 					<description>Default RadioButton</description>
-					<include>SettingsButton</include>
+					<include>LargeSettingsButton</include>
 				</control>
 				<control type="spincontrolex" id="9">
 					<description>Default SpinControlex</description>
-					<include>SettingsButton</include>
+					<include>LargeSettingsButton</include>
 				</control>
 				<control type="sliderex" id="13">
 					<description>Default Slider</description>
-					<include>SettingsButton</include>
+					<include>LargeSettingsButton</include>
 				</control>
 				<control type="image" id="11">
 					<description>separator image</description>

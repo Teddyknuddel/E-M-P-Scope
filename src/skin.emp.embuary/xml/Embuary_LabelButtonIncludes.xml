@@ -108,20 +108,23 @@
 		<param name="height">50</param>
 		<param name="width">100%</param>
 		<param name="textoffsetx">50</param>
+		<param name="font">Reg22</param>
+		<param name="focus">panel_focus</param>
+		<param name="label_color">text_white</param>
 		<definition>
 			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
 			<width>$PARAM[width]</width>
 			<height>$PARAM[height]</height>
 			<aligny>center</aligny>
 			<align>left</align>
-			<font>Reg22</font>
+			<font>$PARAM[font]</font>
 			<scrollspeed>25</scrollspeed>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>$VAR[AccentColor]</selectedcolor>
-			<textcolor>text_white</textcolor>
-			<focusedcolor>text_white</focusedcolor>
+			<textcolor>$PARAM[label_color]</textcolor>
+			<focusedcolor>$PARAM[label_color]</focusedcolor>
 			<disabledcolor>disabled</disabledcolor>
-			<texturefocus colordiffuse="panel_focus">common/white.jpg</texturefocus>
+			<texturefocus colordiffuse="$PARAM[focus]">common/white.jpg</texturefocus>
 			<texturenofocus/>
 		</definition>
 	</include>
@@ -129,6 +132,9 @@
 		<param name="height">50</param>
 		<param name="width">100%</param>
 		<param name="textoffsetx">20</param>
+		<param name="font">Reg22</param>
+		<param name="focus">panel_focus</param>
+		<param name="label_color">text_white</param>
 		<definition>
 			<include>radio$PARAM[textoffsetx]_style</include>
 			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -136,14 +142,14 @@
 			<height>$PARAM[height]</height>
 			<aligny>center</aligny>
 			<align>left</align>
-			<font>Reg22</font>
+			<font>$PARAM[font]</font>
 			<scrollspeed>25</scrollspeed>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>$VAR[AccentColor]</selectedcolor>
-			<textcolor>text_white</textcolor>
-			<focusedcolor>text_white</focusedcolor>
+			<textcolor>$PARAM[label_color]</textcolor>
+			<focusedcolor>$PARAM[label_color]</focusedcolor>
 			<disabledcolor>disabled</disabledcolor>
-			<texturefocus colordiffuse="panel_focus">common/white.jpg</texturefocus>
+			<texturefocus colordiffuse="$PARAM[focus]">common/white.jpg</texturefocus>
 			<texturenofocus colordiffuse="panel_background">common/white.jpg</texturenofocus>
 		</definition>
 	</include>
@@ -151,6 +157,9 @@
 		<param name="height">50</param>
 		<param name="width">100%</param>
 		<param name="textoffsetx">20</param>
+		<param name="font">Reg22</param>
+		<param name="focus">panel_focus</param>
+		<param name="label_color">text_white</param>
 		<definition>
 			<include>radio$PARAM[textoffsetx]_style</include>
 			<textoffsetx>$PARAM[textoffsetx]</textoffsetx>
@@ -158,16 +167,33 @@
 			<height>$PARAM[height]</height>
 			<aligny>center</aligny>
 			<align>left</align>
-			<font>Reg22</font>
+			<font>$PARAM[font]</font>
 			<scrollspeed>25</scrollspeed>
 			<invalidcolor>invalid</invalidcolor>
 			<selectedcolor>$VAR[AccentColor]</selectedcolor>
-			<textcolor>text_white</textcolor>
-			<focusedcolor>text_white</focusedcolor>
+			<textcolor>$PARAM[label_color]</textcolor>
+			<focusedcolor>$PARAM[label_color]</focusedcolor>
 			<disabledcolor>disabled</disabledcolor>
-			<texturefocus colordiffuse="panel_focus">common/white.jpg</texturefocus>
+			<texturefocus colordiffuse="$PARAM[focus]">common/white.jpg</texturefocus>
 			<texturenofocus />
 		</definition>
+	</include>
+
+	<include name="LargeSettingsButtonSidePanel">
+		<include content="SettingsButtonSidePanel">
+			<param name="height" value="68" />
+			<param name="font" value="Reg30" />
+			<param name="focus" value="ff36566a" />
+			<param name="label_color" value="white" />
+		</include>
+	</include>
+	<include name="LargeSettingsButton">
+		<include content="SettingsButton">
+			<param name="height" value="68" />
+			<param name="font" value="Reg30" />
+			<param name="focus" value="ff36566a" />
+			<param name="label_color" value="white" />
+		</include>
 	</include>
 
 	<include name="SettingsItemCommon">
@@ -197,8 +223,8 @@
 		<definition>
 			<control type="label" id="$PARAM[id]">
 				<top>$PARAM[top]</top>
-				<height>80</height>
-				<font>Med22</font>
+				<height>88</height>
+				<font>Med30</font>
 				<textcolor>text_white</textcolor>
 				<aligny>center</aligny>
 				<label>$PARAM[label]</label>

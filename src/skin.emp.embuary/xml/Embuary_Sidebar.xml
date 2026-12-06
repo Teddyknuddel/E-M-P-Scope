@@ -7,6 +7,8 @@
 		<param name="visible">true</param>
 		<param name="color">panel_textcolor</param>
 		<param name="spacer">false</param>
+		<param name="height">50</param>
+		<param name="font">Med22</param>
 		<definition>
 			<control type="label" id="98$PARAM[nr]">
 				<height>10</height>
@@ -15,14 +17,14 @@
 			</control>
 			<control type="group" id="99$PARAM[nr]">
 				<visible>$PARAM[visible]</visible>
-				<height>50</height>
+				<height>$PARAM[height]</height>
 				<top>$PARAM[top]</top>
 				<!-- headline -->
 				<control type="label">
 					<top>10</top>
 					<width>$PARAM[width]</width>
-					<height>50</height>
-					<font>Med22</font>
+					<height>$PARAM[height]</height>
+					<font>$PARAM[font]</font>
 					<textcolor>$PARAM[color]</textcolor>
 					<label>$PARAM[label]</label>
 					<textoffsetx>15</textoffsetx>
