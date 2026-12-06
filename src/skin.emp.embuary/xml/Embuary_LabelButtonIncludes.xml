@@ -233,10 +233,12 @@
 		</definition>
 	</include>
 	<!-- Empty Keyboard Buttons -->
+	<constant name="TextKeyboardKeyWidth">140</constant>
+	<constant name="TextKeyboardKeyHeight">118</constant>
 	<include name="EmptyKeyboardButtons">
 		<control type="image">
-			<width>68</width>
-			<height>68</height>
+			<width>TextKeyboardKeyWidth</width>
+			<height>TextKeyboardKeyHeight</height>
 			<align>center</align>
 			<aligny>center</aligny>
 			<texture border="10" colordiffuse="dark_button">dialogs/keyboard/keyboard_button_mask.png</texture>
@@ -245,16 +247,28 @@
 	</include>
 	<!-- Keyboard buttons -->
 	<include name="KeyboardButtons">
-		<width>68</width>
-		<height>68</height>
-		<font>Med24</font>
-		<textoffsetx>15</textoffsetx>
-		<textcolor>text_white</textcolor>
-		<shadowcolor>text_shadow</shadowcolor>
-		<disabledcolor>lightgrey</disabledcolor>
-		<focusedcolor>white</focusedcolor>
-		<texturenofocus border="10" colordiffuse="dark_button">dialogs/keyboard/keyboard_button_mask.png</texturenofocus>
-		<texturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">dialogs/keyboard/keyboard_button_mask.png</texturefocus>
+		<param name="width">68</param>
+		<param name="height">68</param>
+		<param name="font">Med24</param>
+		<definition>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<font>$PARAM[font]</font>
+			<textoffsetx>15</textoffsetx>
+			<textcolor>text_white</textcolor>
+			<shadowcolor>text_shadow</shadowcolor>
+			<disabledcolor>lightgrey</disabledcolor>
+			<focusedcolor>white</focusedcolor>
+			<texturenofocus border="10" colordiffuse="dark_button">dialogs/keyboard/keyboard_button_mask.png</texturenofocus>
+			<texturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">dialogs/keyboard/keyboard_button_mask.png</texturefocus>
+		</definition>
+	</include>
+	<include name="TextKeyboardButtons">
+		<include content="KeyboardButtons">
+			<param name="width" value="TextKeyboardKeyWidth" />
+			<param name="height" value="TextKeyboardKeyHeight" />
+			<param name="font" value="Med40" />
+		</include>
 	</include>
 	<!-- Numeric buttons -->
 	<include name="NumericButtons">
