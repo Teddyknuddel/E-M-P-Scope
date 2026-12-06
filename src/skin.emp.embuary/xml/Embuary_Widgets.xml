@@ -76,6 +76,8 @@
 				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
@@ -204,6 +206,8 @@
 				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
@@ -335,6 +339,8 @@
 				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 					<param name="id">$PARAM[id]</param>
@@ -658,6 +664,8 @@
 				<height>WidgetRow$PARAM[height]$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 					<param name="headline_icon">$PARAM[headline_icon]</param>
 				</include>
@@ -766,6 +774,8 @@
 				<height>WidgetRow385$PARAM[widget_size]</height>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]" />
 					<param name="headline">$PARAM[headline]</param>
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
@@ -1053,6 +1063,7 @@
 				</include>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
 					<param name="headline">$VAR[PVRLabel]</param>
 				</include>
 				<control type="grouplist" id="$PARAM[id]01">
@@ -1118,6 +1129,7 @@
 				</control>
 				<include content="WidgetHeadline">
 					<param name="widget_size" value="$PARAM[widget_size]" />
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]" />
 					<param name="top">WidgetPixel143$PARAM[widget_size]</param>
 					<param name="headline">$PARAM[headline]</param>
 					<param name="id">$PARAM[id]</param>

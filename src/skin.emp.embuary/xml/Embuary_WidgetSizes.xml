@@ -15,8 +15,6 @@
 	<constant name="WidgetPixel5Large">6</constant>
 	<constant name="WidgetPixel10Standard">10</constant>
 	<constant name="WidgetPixel10Large">12</constant>
-	<constant name="WidgetPixel23Standard">23</constant>
-	<constant name="WidgetPixel23Large">26</constant>
 	<constant name="WidgetPixel30Standard">30</constant>
 	<constant name="WidgetPixel30Large">35</constant>
 	<constant name="WidgetPixel50Standard">50</constant>
@@ -25,8 +23,6 @@
 	<constant name="WidgetPixel60Large">69</constant>
 	<constant name="WidgetPixel64Standard">64</constant>
 	<constant name="WidgetPixel64Large">74</constant>
-	<constant name="WidgetPixel65Standard">65</constant>
-	<constant name="WidgetPixel65Large">75</constant>
 	<constant name="WidgetPixel66Standard">66</constant>
 	<constant name="WidgetPixel66Large">76</constant>
 	<constant name="WidgetPixel68Standard">68</constant>
@@ -203,6 +199,12 @@
 	<constant name="WidgetRow588Large">652</constant>
 	<constant name="WidgetRow701Standard">701</constant>
 	<constant name="WidgetRow701Large">781</constant>
+
+	<!-- Keep home headings aligned with the cards, with a tighter gap below the text. -->
+	<constant name="WidgetHeadlineLeftStandard">65</constant>
+	<constant name="WidgetHeadlineLeftLarge">70</constant>
+	<constant name="WidgetHeadlineTopStandard">23</constant>
+	<constant name="WidgetHeadlineTopLarge">32</constant>
 
 	<include name="WidgetLabelFontStandard"><font>Reg23</font></include>
 	<include name="WidgetLabelFontLarge"><font>Reg27</font><shadowcolor>text_shadow</shadowcolor></include>

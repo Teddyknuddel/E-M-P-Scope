@@ -3,8 +3,8 @@
 	
 	<include name="WidgetHeadline">
 		<param name="widget_size">Standard</param>
-		<param name="top">WidgetPixel23$PARAM[widget_size]</param>
-		<param name="left">WidgetPixel65$PARAM[widget_size]</param>
+		<param name="top">23</param>
+		<param name="left">65</param>
 		<param name="labelcolor">text_headline</param>
 		<param name="labelshadow">00000000</param>
 		<definition>
