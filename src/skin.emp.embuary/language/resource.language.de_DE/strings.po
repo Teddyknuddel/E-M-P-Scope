@@ -2590,3 +2590,7 @@ msgstr "Media Info"
 msgctxt "#31993"
 msgid "Emby TV show genres"
 msgstr "Seriengenres (Emby)"
+
+msgctxt "#31994"
+msgid "Big list"
+msgstr "Große Liste"

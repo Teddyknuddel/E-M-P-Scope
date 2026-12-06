@@ -278,8 +278,18 @@
 	</expression>
 
 	<expression name="EpisodeViewVisible">[
-		Container.Content(episodes)
-		+ !Window.IsVisible(pictures)
+		!Window.IsVisible(pictures)
+		+ [
+			Container.Content(episodes)
+			| [
+				Window.IsVisible(MyVideoNav.xml)
+				+ String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/)
+				+ [
+					[String.IsEqual(Container.ListItemAbsolute(0).DBType,episode) | String.IsEqual(Container.ListItemAbsolute(0).Property(ItemType),Episode)]
+					| [Container.ListItemAbsolute(0).IsParentFolder + [String.IsEqual(Container.ListItemAbsolute(1).DBType,episode) | String.IsEqual(Container.ListItemAbsolute(1).Property(ItemType),Episode)]]
+				]
+			]
+		]
 		]
 	</expression>
 
@@ -299,9 +309,9 @@
 		Control.IsVisible(56) + [Container(560).HasPrevious + !Integer.IsEqual(Container(560).CurrentItem,1)]]
 		| [Control.IsVisible(54) + [Container(540).HasPrevious + !Integer.IsEqual(Container(540).CurrentItem,1)]]
 		| [Control.IsVisible(55) + [Container(550).HasPrevious + !Integer.IsEqual(Container(550).CurrentItem,1)]]
-		| [Control.IsVisible(59) + !Container.Content(episodes) + Container(59).HasPrevious]
-		| [Control.IsVisible(59) + Container.Content(episodes) + Container.HasParent + [Container(59).HasPrevious | [Integer.IsGreater(Container(59).NumItems,1) + Integer.IsGreaterOrEqual(Container(59).CurrentItem,1)]]]
-		| [Control.IsVisible(59) + Container.Content(episodes) + !Container.HasParent + [Container(59).HasPrevious | [Integer.IsGreater(Container(59).NumItems,2) + Integer.IsGreaterOrEqual(Container(59).CurrentItem,2)]]]
+		| [Control.IsVisible(59) + !$EXP[EpisodeViewVisible] + Container(59).HasPrevious]
+		| [Control.IsVisible(59) + $EXP[EpisodeViewVisible] + Container.HasParent + [Container(59).HasPrevious | [Integer.IsGreater(Container(59).NumItems,1) + Integer.IsGreaterOrEqual(Container(59).CurrentItem,1)]]]
+		| [Control.IsVisible(59) + $EXP[EpisodeViewVisible] + !Container.HasParent + [Container(59).HasPrevious | [Integer.IsGreater(Container(59).NumItems,2) + Integer.IsGreaterOrEqual(Container(59).CurrentItem,2)]]]
 		| [Control.IsVisible(50) + [[Integer.IsGreaterOrEqual(Container(50).CurrentItem,12) + Container.HasParent] | Integer.IsGreaterOrEqual(Container(50).CurrentItem,13) | Container(50).HasPrevious] + ![String.IsEqual(Skin.String(EPGar),4to3) + String.StartsWith(Container.Folderpath,pvr://)]]
 		| [Control.IsVisible(50) + [[Integer.IsGreaterOrEqual(Container(50).CurrentItem,15) + Container.HasParent] | Integer.IsGreaterOrEqual(Container(50).CurrentItem,16) | Container(50).HasPrevious] + String.IsEqual(Skin.String(EPGar),4to3) + String.StartsWith(Container.Folderpath,pvr://)]
 		| [Control.IsVisible(51) + [[Integer.IsGreaterOrEqual(Container(51).CurrentItem,14) + Container.HasParent] | Integer.IsGreaterOrEqual(Container(51).CurrentItem,15) | Container(51).HasPrevious]]

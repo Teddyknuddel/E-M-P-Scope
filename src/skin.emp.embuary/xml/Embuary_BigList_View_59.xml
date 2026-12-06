@@ -7,15 +7,15 @@
 		<definition>
 			<control type="image">
 				<include>FullscreenDimensions</include>
-				<visible>$PARAM[episode_rows] + Container.Content(episodes) + Control.IsVisible($PARAM[id])</visible>
+				<visible>$PARAM[episode_rows] + $EXP[EpisodeViewVisible] + Control.IsVisible($PARAM[id])</visible>
 				<texture colordiffuse="60000000">common/white.jpg</texture>
 				<aspectratio>stretch</aspectratio>
 			</control>
 			<control type="group">
 				<include>Visible_OpenClose</include>
 				<visible>Control.IsVisible($PARAM[id])</visible>
-				<animation effect="slide" condition="Container.Content(episodes) + !Container.HasParent + [[!Integer.IsGreaterOrEqual(Container($PARAM[id]).CurrentItem,2) + !Container($PARAM[id]).HasPrevious] | Integer.IsLess(Container(59).NumItems,3)]" time="200" end="0,170">Conditional</animation>
-				<animation effect="slide" condition="Container.Content(episodes) + Container.HasParent + [[!Integer.IsGreaterOrEqual(Container($PARAM[id]).CurrentItem,1) + !Container($PARAM[id]).HasPrevious] | Integer.IsLess(Container(59).NumItems,2)]" time="200" end="0,170">Conditional</animation>
+				<animation effect="slide" condition="$EXP[EpisodeViewVisible] + !Container.HasParent + [[!Integer.IsGreaterOrEqual(Container($PARAM[id]).CurrentItem,2) + !Container($PARAM[id]).HasPrevious] | Integer.IsLess(Container(59).NumItems,3)]" time="200" end="0,170">Conditional</animation>
+				<animation effect="slide" condition="$EXP[EpisodeViewVisible] + Container.HasParent + [[!Integer.IsGreaterOrEqual(Container($PARAM[id]).CurrentItem,1) + !Container($PARAM[id]).HasPrevious] | Integer.IsLess(Container(59).NumItems,2)]" time="200" end="0,170">Conditional</animation>
 				<control type="group">
 					<animation type="Conditional" reversible="false" condition="!Container.HasParent + !Integer.IsGreaterOrEqual(Container($PARAM[id]).CurrentItem,4) + !Container($PARAM[id]).HasPrevious">
 						<effect type="fade" time="150" delay="150" start="0" end="100" tween="sine" easing="inout"/>
@@ -119,8 +119,8 @@
 					<animation effect="slide" time="0" end="0,-$PARAM[row_height]" condition="!Container.HasParent + [Integer.IsEqual(Container($PARAM[id]).NumItems,2) | Integer.IsEqual(Container($PARAM[id]).NumItems,1)]">Conditional</animation>
 					<animation effect="slide" time="0" end="0,-$PARAM[row_height]" condition="Container.HasParent + [Integer.IsEqual(Container($PARAM[id]).NumItems,1)]">Conditional</animation>
 					<height>100%</height>
-					<onup condition="Container.Content(episodes)">100</onup>
-					<onup condition="!Container.Content(episodes)">6666</onup>
+					<onup condition="$EXP[EpisodeViewVisible]">100</onup>
+					<onup condition="!$EXP[EpisodeViewVisible]">6666</onup>
 					<onright condition="Control.IsVisible(17)">SetFocus(17)</onright>
 					<onright condition="!Control.IsVisible(17) + Control.IsVisible(7000)">SetFocus(7000)</onright>
 					<onright condition="!Control.IsVisible(17) + !Control.IsVisible(7000)">SetFocus(6666)</onright>
@@ -131,7 +131,7 @@
 					<focusposition>1</focusposition>
 					<movement>4</movement>
 					<orientation>vertical</orientation>
-					<viewtype label="$LOCALIZE[537]">list</viewtype>
+					<viewtype label="$LOCALIZE[31994]">list</viewtype>
 					<pagecontrol>17</pagecontrol>
 					<include>ScrollTime</include>
 					<preloaditems>4</preloaditems>

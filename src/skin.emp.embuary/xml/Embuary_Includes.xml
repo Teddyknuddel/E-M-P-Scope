@@ -1455,7 +1455,7 @@
 			</control>
 			<control type="radiobutton" id="$PARAM[id]16">
 				<include content="ContextButton" />
-				<label>$LOCALIZE[537]</label>
+				<label>$LOCALIZE[31994]</label>
 				<onclick>Container.SetViewMode(59)</onclick>
 				<selected>Control.IsVisible(59)</selected>
 				<visible>$EXP[EpisodeViewVisible] | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(tvchannels)</visible>
