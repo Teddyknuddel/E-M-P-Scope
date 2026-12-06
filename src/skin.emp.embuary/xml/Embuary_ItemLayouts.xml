@@ -841,7 +841,6 @@
 	</include>
 	
 	<include name="SettingsLayout">
-		<param name="widget_size">Standard</param>
 		<param name="mainlabel">$VAR[MainListLabel]</param>
 		<param name="sublabel">$VAR[SubListLabel]</param>
 		<param name="focused">false</param>
@@ -850,9 +849,8 @@
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				<include content="WidgetLabels">
-					<param name="widget_size" value="$PARAM[widget_size]" />
-					<param name="top">WidgetPixel292$PARAM[widget_size]</param>
-					<param name="width">WidgetPixel420$PARAM[widget_size]</param>
+					<param name="top">292</param>
+					<param name="width">420</param>
 					<param name="id">$PARAM[id]</param>
 					<param name="mainlabel">$PARAM[mainlabel]</param>
 					<param name="sublabel">$PARAM[sublabel]</param>
@@ -863,42 +861,42 @@
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
-					<height>WidgetPixel280$PARAM[widget_size]</height>
+					<height>280</height>
 					<control type="image">
-						<top>WidgetPixelMinus2$PARAM[widget_size]</top>
-						<left>WidgetPixelMinus2$PARAM[widget_size]</left>
-						<width>WidgetPixel426$PARAM[widget_size]</width>
-						<height>WidgetPixel286$PARAM[widget_size]</height>
+						<top>-2</top>
+						<left>-2</left>
+						<width>426</width>
+						<height>286</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
-						<left>WidgetPixelMinus12$PARAM[widget_size]</left>
-						<top>WidgetPixelMinus7$PARAM[widget_size]</top>
-						<width>WidgetPixel444$PARAM[widget_size]</width>
-						<height>WidgetPixel304$PARAM[widget_size]</height>
+						<left>-12</left>
+						<top>-7</top>
+						<width>444</width>
+						<height>304</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>WidgetPixel420$PARAM[widget_size]</width>
-						<height>WidgetPixel280$PARAM[widget_size]</height>
+						<width>420</width>
+						<height>280</height>
 						<texture colordiffuse="$PARAM[color]">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 					</control>
 					<control type="textbox">
-						<top>WidgetPixel10$PARAM[widget_size]</top>
-						<left>WidgetPixel80$PARAM[widget_size]</left>
-						<width>WidgetPixel260$PARAM[widget_size]</width>
-						<height>WidgetPixel260$PARAM[widget_size]</height>
-						<font>Material100</font>
+						<top>10</top>
+						<left>80</left>
+						<width>260</width>
+						<height>260</height>
+						<font>Material80</font>
 						<textcolor>text_white</textcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 						<label>$INFO[ListItem.Label2]</label>
 					<visible>![System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))]</visible></control>
-				<control type="image"><left>WidgetPixel80$PARAM[widget_size]</left><top>WidgetPixel10$PARAM[widget_size]</top><width>WidgetPixel260$PARAM[widget_size]</width><height>WidgetPixel260$PARAM[widget_size]</height><texture colordiffuse="text_white">$INFO[ListItem.Property(EmpScopeSettingsIcon)]</texture><aspectratio>keep</aspectratio><visible>System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))</visible></control></control>
+				<control type="image"><left>80</left><top>10</top><width>260</width><height>260</height><texture colordiffuse="text_white">$INFO[ListItem.Property(EmpScopeSettingsIcon)]</texture><aspectratio>keep</aspectratio><visible>System.Platform.Windows + !String.IsEmpty(ListItem.Property(EmpScopeSettingsIcon))</visible></control></control>
 			</control>
 		</definition>
 	</include>
