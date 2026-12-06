@@ -1459,49 +1459,117 @@
 		</definition>
 	</include>
 	
+	<include name="BigListEpisodeTextContrast">
+		<textcolor>FFFFFFFF</textcolor>
+		<shadowcolor>FF000000</shadowcolor>
+	</include>
+	<include name="BigListEpisodeLayout">
+		<param name="mainlabel">$VAR[EpisodeListLabel]</param>
+		<param name="sublabel">$VAR[DurationMinutes,,   ]$VAR[ListItemEndTime,$LOCALIZE[31037] ]</param>
+		<param name="thumblabel">$VAR[EpisodeListLabel]</param>
+		<param name="focused">false</param>
+		<definition>
+			<include content="BigListLayout">
+				<param name="id" value="$PARAM[id]" />
+				<param name="mainlabel" value="$PARAM[mainlabel]" />
+				<param name="sublabel" value="$PARAM[sublabel]" />
+				<param name="thumblabel" value="$PARAM[thumblabel]" />
+				<param name="focused" value="$PARAM[focused]" />
+				<param name="picture_width" value="568" />
+				<param name="picture_height" value="320" />
+				<param name="group_width" value="592" />
+				<param name="group_height" value="344" />
+				<param name="shadow_width" value="574" />
+				<param name="shadow_height" value="326" />
+				<param name="placeholder_width" value="548" />
+				<param name="placeholder_height" value="300" />
+				<param name="badge_right" value="504" />
+				<param name="badge_middle" value="439" />
+				<param name="badge_bottom" value="266" />
+				<param name="progress_top" value="316" />
+				<param name="text_left" value="606" />
+				<param name="title_height" value="69" />
+				<param name="meta_top" value="62" />
+				<param name="plot_top" value="128" />
+				<param name="plot_height" value="185" />
+				<param name="title_font" value="font45_title" />
+				<param name="meta_font" value="Reg32" />
+				<param name="plot_font" value="Light40" />
+				<param name="rating_offset" value="105" />
+				<param name="rating_ten_offset" value="120" />
+				<param name="plot_align" value="left" />
+				<param name="high_contrast" value="true" />
+			</include>
+		</definition>
+	</include>
+
 	<include name="BigListLayout">
 		<param name="mainlabel">$VAR[EpisodeListLabel]</param>
 		<param name="sublabel">$VAR[DurationMinutes,,   ]$VAR[ListItemEndTime,$LOCALIZE[31037] ]</param>
 		<param name="thumblabel">$VAR[EpisodeListLabel]</param>
 		<param name="focused">false</param>
 		<param name="visible">true</param>
+		<param name="picture_width">424</param>
+		<param name="picture_height">239</param>
+		<param name="group_width">448</param>
+		<param name="group_height">263</param>
+		<param name="shadow_width">430</param>
+		<param name="shadow_height">245</param>
+		<param name="placeholder_width">404</param>
+		<param name="placeholder_height">219</param>
+		<param name="badge_right">360</param>
+		<param name="badge_middle">295</param>
+		<param name="badge_bottom">185</param>
+		<param name="progress_top">235</param>
+		<param name="text_left">450</param>
+		<param name="title_height">60</param>
+		<param name="meta_top">40</param>
+		<param name="plot_top">85</param>
+		<param name="plot_height">165</param>
+		<param name="title_font">Reg32</param>
+		<param name="meta_font">Reg24</param>
+		<param name="plot_font">Light24</param>
+		<param name="rating_offset">80</param>
+		<param name="rating_ten_offset">95</param>
+		<param name="plot_align">justify</param>
+		<param name="high_contrast">false</param>
 		<definition>
 			<control type="group">
 				<visible>$PARAM[visible]</visible>
 				
 				<control type="group">
-					<width>448</width>
-					<height>263</height>
+					<width>$PARAM[group_width]</width>
+					<height>$PARAM[group_height]</height>
 					<include content="Animation_FocusBounce">
 						<param name="id" value="$PARAM[id]" />
 					</include>
 					<control type="image">
 						<top>-2</top>
 						<left>-2</left>
-						<width>430</width>
-						<height>245</height>
+						<width>$PARAM[shadow_width]</width>
+						<height>$PARAM[shadow_height]</height>
 						<texture border="20,20,20,20">items/shadow.png</texture>
 					</control>
 					<control type="image">
 						<left>-12</left>
 						<top>-7</top>
-						<width>448</width>
-						<height>263</height>
+						<width>$PARAM[group_width]</width>
+						<height>$PARAM[group_height]</height>
 						<texture border="20,20,20,20" colordiffuse="$VAR[AccentColor]">items/focus.png</texture>
 						<aspectratio>stretch</aspectratio>
 						<visible>$PARAM[focused] + Control.HasFocus($PARAM[id])</visible>
 						<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 					</control>
 					<control type="image">
-						<width>424</width>
-						<height>239</height>
+						<width>$PARAM[picture_width]</width>
+						<height>$PARAM[picture_height]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>424</width>
-						<height>239</height>
+						<width>$PARAM[picture_width]</width>
+						<height>$PARAM[picture_height]</height>
 						<texture colordiffuse="thumb_background">common/white.jpg</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 						<visible>!String.IsEmpty(ListItem.Icon) + !String.StartsWith(ListItem.Icon,Default)</visible>
@@ -1509,8 +1577,8 @@
 					<control type="textbox">
 						<top>10</top>
 						<left>10</left>
-						<width>404</width>
-						<height>219</height>
+						<width>$PARAM[placeholder_width]</width>
+						<height>$PARAM[placeholder_height]</height>
 						<font>Light24</font>
 						<textcolor>white</textcolor>
 						<align>center</align>
@@ -1519,15 +1587,15 @@
 						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
 					</control>
 					<control type="image">
-						<width>424</width>
-						<height>239</height>
+						<width>$PARAM[picture_width]</width>
+						<height>$PARAM[picture_height]</height>
 						<texture background="true">$VAR[IconLandscape]</texture>
 						<aspectratio scalediffuse="false">keep</aspectratio>
 					</control>
 					
 					<control type="group">
 						<top>2</top>
-						<left>360</left>
+						<left>$PARAM[badge_right]</left>
 						<width>60</width>
 						<height>60</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsvideoresolution_standard</include>
@@ -1537,8 +1605,8 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsvideoresolution_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
-						<left>295</left>
+						<top>$PARAM[badge_bottom]</top>
+						<left>$PARAM[badge_middle]</left>
 						<width>60</width>
 						<height>60</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiochannels_standard</include>
@@ -1548,8 +1616,8 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiochannels_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
-						<left>360</left>
+						<top>$PARAM[badge_bottom]</top>
+						<left>$PARAM[badge_right]</left>
 						<width>60</width>
 						<height>60</height>
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/standard)">PosterStaticFlagsaudiocodec_standard</include>
@@ -1559,7 +1627,7 @@
 						<include condition="String.StartsWith(Skin.String(codeclogos_flag_path),flags/modern)">PosterStaticFlagsaudiocodec_modern</include>
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					<control type="group">
-						<top>185</top>
+						<top>$PARAM[badge_bottom]</top>
 						<left>5</left>
 						<width>60</width>
 						<height>60</height>
@@ -1582,8 +1650,8 @@
 					<visible>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</visible></control>
 					
 					<control type="group">
-						<width>424</width>
-						<height>239</height>
+						<width>$PARAM[picture_width]</width>
+						<height>$PARAM[picture_height]</height>
 						<include content="ListitemActionOverlay">
 							<param name="focused" value="$PARAM[focused]" />
 							<param name="id" value="$PARAM[id]" />
@@ -1592,19 +1660,20 @@
 						<include>ListitemOverlay</include>
 					</control>
 					<include content="Progress">
-						<param name="top" value="235" />
-						<param name="width" value="424" />
+						<param name="top" value="$PARAM[progress_top]" />
+						<param name="width" value="$PARAM[picture_width]" />
 					</include>
 				</control>
 				
 				<control type="group">
 					<visible>!ListItem.IsParentFolder</visible>
-					<left>450</left>
+					<left>$PARAM[text_left]</left>
 					<control type="label">
 						<top>-10</top>
-						<height>60</height>
+						<height>$PARAM[title_height]</height>
 						<label>$PARAM[mainlabel]</label>
-						<font>Reg32</font>
+						<font>$PARAM[title_font]</font>
+						<include condition="$PARAM[high_contrast]">BigListEpisodeTextContrast</include>
 						<aligny>top</aligny>
 					</control>
 					<control type="label">
@@ -1612,7 +1681,7 @@
 						<label></label>
 						<font>Material28</font>
 						<textcolor>red</textcolor>
-						<top>40</top>
+						<top>$PARAM[meta_top]</top>
 						<right>55</right>
 						<height>60</height>
 						<aligny>top</aligny>
@@ -1620,30 +1689,33 @@
 					</control>
 					<control type="label">
 						<left>30</left>
-						<top>40</top>
+						<top>$PARAM[meta_top]</top>
 						<height>60</height>
 						<label>$INFO[ListItem.Rating]</label>
-						<font>Reg24</font>
+						<font>$PARAM[meta_font]</font>
+						<include condition="$PARAM[high_contrast]">BigListEpisodeTextContrast</include>
 						<aligny>top</aligny>
 						<visible>!String.IsEmpty(ListItem.Rating)</visible>
 					</control>
 					<control type="label">
-						<animation effect="slide" end="80,0" time="0" condition="!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,10.0)">Conditional</animation>
-						<animation effect="slide" end="95,0" time="0" condition="!String.IsEmpty(ListItem.Rating) + String.IsEqual(ListItem.Rating,10.0)">Conditional</animation>
-						<top>40</top>
+						<animation effect="slide" end="$PARAM[rating_offset],0" time="0" condition="!String.IsEmpty(ListItem.Rating) + !String.IsEqual(ListItem.Rating,10.0)">Conditional</animation>
+						<animation effect="slide" end="$PARAM[rating_ten_offset],0" time="0" condition="!String.IsEmpty(ListItem.Rating) + String.IsEqual(ListItem.Rating,10.0)">Conditional</animation>
+						<top>$PARAM[meta_top]</top>
 						<height>60</height>
 						<label>$PARAM[sublabel]</label>
-						<font>Reg24</font>
+						<font>$PARAM[meta_font]</font>
+						<include condition="$PARAM[high_contrast]">BigListEpisodeTextContrast</include>
 						<aligny>top</aligny>
 					</control>
 					<control type="textbox">
-						<top>85</top>
+						<top>$PARAM[plot_top]</top>
 						<width>100%</width>
-						<height max="165">auto</height>
-						<align>justify</align>
+						<height max="$PARAM[plot_height]">auto</height>
+						<align>$PARAM[plot_align]</align>
 						<aligny>top</aligny>
 						<label fallback="19055">$VAR[EmbuaryEpisodeTaglineBigList]</label>
-						<font>Light24</font>
+						<font>$PARAM[plot_font]</font>
+						<include condition="$PARAM[high_contrast]">BigListEpisodeTextContrast</include>
 						<autoscroll delay="8000" time="5000" repeat="12000">true</autoscroll>
 					</control>
 				</control>
