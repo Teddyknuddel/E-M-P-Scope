@@ -4,6 +4,7 @@
 		<param name="id">59</param>
 		<param name="episode_rows">false</param>
 		<param name="row_height">305</param>
+		<param name="cursor_movement">4</param>
 		<definition>
 			<control type="image">
 				<include>FullscreenDimensions</include>
@@ -129,7 +130,7 @@
 					<onleft condition="!Window.IsVisible(musicplaylist)">900</onleft>
 					<defaultcontrol always="true">0</defaultcontrol>
 					<focusposition>1</focusposition>
-					<movement>4</movement>
+					<movement>$PARAM[cursor_movement]</movement>
 					<orientation>vertical</orientation>
 					<viewtype label="$LOCALIZE[31994]">list</viewtype>
 					<pagecontrol>17</pagecontrol>
