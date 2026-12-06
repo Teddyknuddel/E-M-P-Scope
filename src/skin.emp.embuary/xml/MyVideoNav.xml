@@ -48,6 +48,7 @@
 			<include content="BigList_View_59">
 				<param name="episode_rows" value="true" />
 				<param name="row_height" value="400" />
+				<param name="cursor_movement" value="3" />
 			</include>
 			<include>Episode_View_55</include>
 			<include>Set_View_56</include>
