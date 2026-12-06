@@ -157,7 +157,7 @@
 						<include>HeaderButton</include>
 						<onclick>SetFocus(4100)</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
-						<visible>Integer.IsGreater(Container(4100).NumItems,1) + !Skin.HasSetting(KioskMode)</visible>
+						<visible>Integer.IsGreater(Container(4100).NumItems,1) + !Skin.HasSetting(KioskMode) + !$EXP[SeasonEpisodeList]</visible>
 					</control>
 					<control type="button" id="6672">
 						<font>Material24</font>
