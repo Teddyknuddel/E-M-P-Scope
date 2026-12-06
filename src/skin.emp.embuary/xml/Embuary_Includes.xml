@@ -1430,7 +1430,7 @@
 				<label>$LOCALIZE[31199]</label>
 				<onclick>Container.SetViewMode(55)</onclick>
 				<selected>Control.IsVisible(55)</selected>
-				<visible>$EXP[EpisodeViewVisible]</visible>
+				<visible>$EXP[EpisodeSlideViewVisible]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]13">
 				<include content="ContextButton" />
