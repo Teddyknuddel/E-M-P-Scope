@@ -44,12 +44,12 @@ msgstr "Vorschläge"
 #: /xml/Embuary_Wide_View_50.xml
 msgctxt "#31004"
 msgid "Wide"
-msgstr "Breit"
+msgstr "Querformat"
 
 #: /xml/Embuary_Square_View_52.xml
 msgctxt "#31005"
 msgid "Square"
-msgstr "Quadrat"
+msgstr "Kacheln"
 
 #: /xml/Embuary_Season_View_54.xml
 msgctxt "#31006"
@@ -675,7 +675,7 @@ msgstr "Verstecke defekte Addons"
 #: /xml/Custom_1123_AddonHub.xml
 msgctxt "#31129"
 msgid "Update local addons"
-msgstr "Lokale Add-ons aktualisieren"
+msgstr "Lokale Addons aktualisieren"
 
 #: /xml/script-nextup-notification-StillWatchingInfo.xml
 msgctxt "#31130"
