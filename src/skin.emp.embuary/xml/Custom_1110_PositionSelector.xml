@@ -172,15 +172,15 @@
 					</control>
 					<control type="grouplist" id="100">
 						<visible allowhiddenfocus="true">ControlGroup(100).HasFocus</visible>
-						<animation effect="slide" end="0,75" time="0" reversible="false" condition="Container(211).Position(1)">Conditional</animation>
-						<animation effect="slide" end="0,150" time="0" reversible="false" condition="Container(211).Position(2)">Conditional</animation>
-						<animation effect="slide" end="0,225" time="0" reversible="false" condition="Container(211).Position(3)">Conditional</animation>
-						<animation effect="slide" end="0,300" time="0" reversible="false" condition="Container(211).Position(4)">Conditional</animation>
-						<animation effect="slide" end="0,375" time="0" reversible="false" condition="Container(211).Position(5)">Conditional</animation>
-						<animation effect="slide" end="0,450" time="0" reversible="false" condition="Container(211).Position(6)">Conditional</animation>
-						<animation effect="slide" end="0,525" time="0" reversible="false" condition="Container(211).Position(7)">Conditional</animation>
-						<animation effect="slide" end="0,600" time="0" reversible="false" condition="Container(211).Position(8)">Conditional</animation>
-						<animation effect="slide" end="0,675" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
+						<animation effect="slide" end="0,110" time="0" reversible="false" condition="Container(211).Position(1)">Conditional</animation>
+						<animation effect="slide" end="0,220" time="0" reversible="false" condition="Container(211).Position(2)">Conditional</animation>
+						<animation effect="slide" end="0,330" time="0" reversible="false" condition="Container(211).Position(3)">Conditional</animation>
+						<animation effect="slide" end="0,440" time="0" reversible="false" condition="Container(211).Position(4)">Conditional</animation>
+						<animation effect="slide" end="0,550" time="0" reversible="false" condition="Container(211).Position(5)">Conditional</animation>
+						<animation effect="slide" end="0,660" time="0" reversible="false" condition="Container(211).Position(6)">Conditional</animation>
+						<animation effect="slide" end="0,770" time="0" reversible="false" condition="Container(211).Position(7)">Conditional</animation>
+						<animation effect="slide" end="0,880" time="0" reversible="false" condition="Container(211).Position(8)">Conditional</animation>
+						<animation effect="slide" end="0,990" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
 						<top>10</top>
 						<right>10</right>
 						<width>480</width>
@@ -238,7 +238,7 @@
 							<label>&#xf415;</label>
 							<include>NoTextures</include>
 							<textoffsetx>0</textoffsetx>
-							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label + !System.HasAlarm(move))">Control.Move(211,-1)</onup>
+							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label) + !System.HasAlarm(move)">Control.Move(211,-1)</onup>
 							<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">Control.Move(211,1)</ondown>
 							<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">200</ondown>
 							<onclick>SetProperty(widget_position,$INFO[Container(211).ListItem.Property(pos)],home)</onclick>
@@ -256,7 +256,7 @@
 							<label>&#xf90b;</label>
 							<include>NoTextures</include>
 							<textoffsetx>0</textoffsetx>
-							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label + !System.HasAlarm(move))">Control.Move(211,-1)</onup>
+							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label) + !System.HasAlarm(move)">Control.Move(211,-1)</onup>
 							<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">Control.Move(211,1)</ondown>
 							<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">200</ondown>
 							<onclick>SetProperty(widget_position,$INFO[Container(211).ListItem.Property(pos)],home)</onclick>
@@ -274,7 +274,7 @@
 							<label>&#xf9e6;</label>
 							<include>NoTextures</include>
 							<textoffsetx>0</textoffsetx>
-							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label + !System.HasAlarm(move))">Control.Move(211,-1)</onup>
+							<onup condition="!String.IsEmpty(Container(211).ListItemNoWrap(-1).Label) + !System.HasAlarm(move)">Control.Move(211,-1)</onup>
 							<ondown condition="!String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">Control.Move(211,1)</ondown>
 							<ondown condition="String.IsEmpty(Container(211).ListItemNoWrap(1).Label) + !System.HasAlarm(move)">200</ondown>
 							<onclick>Skin.Reset($VAR[PositionselectorGroup]_widget_pos_$INFO[Container(211).ListItem.Property(pos)])</onclick>
