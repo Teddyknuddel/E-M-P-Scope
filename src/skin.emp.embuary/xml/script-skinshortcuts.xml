@@ -61,36 +61,36 @@
 			</animation>
 			<centertop>50%</centertop>
 			<centerleft>50%</centerleft>
-			<width>900</width>
-			<height max="940">auto</height>
+			<width>1720</width>
+			<height max="1400">auto</height>
 			<orientation>vertical</orientation>
 			<itemgap>20</itemgap>
 			<align>center</align>
 			<!-- heading -->
 			<control type="group">
-				<height>50</height>
+				<height>86</height>
 				<control type="label">
-					<height>48</height>
-					<font>Reg24</font>
+					<height>76</height>
+					<font>Med40</font>
 					<aligny>center</aligny>
 					<textoffsetx>5</textoffsetx>
 					<textcolor>text_headline</textcolor>
 					<label>$VAR[SkinshortcutsGroup]</label>
 				</control>
-				<include>GreenBar</include>
+				<include content="GreenBar"><param name="top" value="74"/></include>
 			</control>
 			<!-- list -->
 			<control type="group">
-				<height>770</height>
+				<height>1120</height>
 				<control type="image">
-					<height>770</height>
+					<height>1120</height>
 					<texture colordiffuse="panel_background">common/white.jpg</texture>
 					<aspectratio>stretch</aspectratio>
 				</control>
 				<control type="list" id="211">
 					<centerleft>50%</centerleft>
 					<top>10</top>
-					<height>750</height>
+					<height>1100</height>
 					<onup>6666</onup>
 					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">900</onleft>
 					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">303</onright>
@@ -99,10 +99,10 @@
 					<ondown>200</ondown>
 					<pagecontrol>60</pagecontrol>
 					<scrolltime>200</scrolltime>
-					<itemlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="75" width="900">
+					<itemlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="110" width="1720">
 						<control type="image">
-							<height>75</height>
-							<width>75</width>
+							<height>110</height>
+							<width>110</width>
 							<left>15</left>
 							<bordersize>5</bordersize>
 							<aspectratio>keep</aspectratio>
@@ -110,8 +110,8 @@
 							<visible>!String.StartsWith(ListItem.Icon,Default)</visible>
 						</control>
 						<control type="image">
-							<height>75</height>
-							<width>75</width>
+							<height>110</height>
+							<width>110</width>
 							<left>15</left>
 							<bordersize>5</bordersize>
 							<aspectratio>keep</aspectratio>
@@ -120,35 +120,35 @@
 						</control>
 						<control type="label">
 							<right>25</right>
-							<left>105</left>
-							<height>75</height>
+							<left>138</left>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>panel_textcolor</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 						<control type="label">
 							<right>25</right>
-							<left>105</left>
-							<height>75</height>
+							<left>138</left>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>disabled</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="75" width="900">
+					<focusedlayout condition="String.IsEqual(Window.Property(groupname),mainmenu) | String.IsEqual(Window.Property(menuname),mainmenu)" height="110" width="1720">
 						<control type="image">
 							<width>100%</width>
-							<height>75</height>
+							<height>110</height>
 							<texture colordiffuse="panel_focus">common/white.jpg</texture>
 							<visible>[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
 						</control>
 						<control type="image">
-							<height>75</height>
-							<width>75</width>
+							<height>110</height>
+							<width>110</width>
 							<left>15</left>
 							<bordersize>5</bordersize>
 							<aspectratio>keep</aspectratio>
@@ -156,8 +156,8 @@
 							<visible>!String.StartsWith(ListItem.Icon,Default)</visible>
 						</control>
 						<control type="image">
-							<height>75</height>
-							<width>75</width>
+							<height>110</height>
+							<width>110</width>
 							<left>15</left>
 							<bordersize>5</bordersize>
 							<aspectratio>keep</aspectratio>
@@ -166,32 +166,32 @@
 						</control>
 						<control type="label">
 							<right>420</right>
-							<left>105</left>
-							<height>75</height>
+							<left>138</left>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>panel_textcolor</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 						<control type="label">
 							<right>420</right>
-							<left>105</left>
-							<height>75</height>
+							<left>138</left>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>disabled</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 					</focusedlayout>
-					<itemlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="75" width="900">
+					<itemlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="110" width="1720">
 						<control type="label">
 							<right>25</right>
 							<left>25</left>
-							<height>75</height>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>panel_textcolor</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
@@ -199,27 +199,27 @@
 						<control type="label">
 							<right>25</right>
 							<left>25</left>
-							<height>75</height>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>disabled</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
 						</control>
 					</itemlayout>
-					<focusedlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="75" width="900">
+					<focusedlayout condition="String.IsEqual(Window.Property(groupname),sidepanel) | String.IsEqual(Window.Property(groupname),customhub) | String.IsEqual(Window.Property(groupname),moviehub) | String.IsEqual(Window.Property(groupname),tvshowhub) | String.IsEqual(Window.Property(groupname),musichub) | String.IsEqual(Window.Property(menuname),group-sidepanel) | String.IsEqual(Window.Property(menuname),group-customhub) | String.IsEqual(Window.Property(menuname),group-moviehub) | String.IsEqual(Window.Property(menuname),group-tvshowhub) | String.IsEqual(Window.Property(menuname),group-musichub)" height="110" width="1720">
 						<control type="image">
 							<width>100%</width>
-							<height>75</height>
+							<height>110</height>
 							<texture colordiffuse="panel_focus">common/white.jpg</texture>
 							<visible>[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
 						</control>
 						<control type="label">
 							<right>420</right>
 							<left>25</left>
-							<height>75</height>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>panel_textcolor</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>!String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
@@ -227,9 +227,9 @@
 						<control type="label">
 							<right>420</right>
 							<left>25</left>
-							<height>75</height>
+							<height>110</height>
 							<aligny>center</aligny>
-							<font>Reg24</font>
+							<font>Med40</font>
 							<textcolor>disabled</textcolor>
 							<label>$VAR[SkinshortcutsLabel]</label>
 							<visible>String.IsEqual(ListItem.Property(skinshortcuts-disabled),True)</visible>
@@ -242,7 +242,7 @@
 					<right>0</right>
 					<top>0</top>
 					<bottom>0</bottom>
-					<width>4</width>
+					<width>8</width>
 					<orientation>vertical</orientation>
 					<showonepage>false</showonepage>
 					<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
@@ -250,19 +250,19 @@
 				</control>
 				<control type="grouplist" id="100">
 					<visible allowhiddenfocus="true">[String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + ControlGroup(100).HasFocus] | [String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + [Control.HasFocus(211) | ControlGroup(100).HasFocus]]</visible>
-					<animation effect="slide" end="0,75" time="0" reversible="false" condition="Container(211).Position(1)">Conditional</animation>
-					<animation effect="slide" end="0,150" time="0" reversible="false" condition="Container(211).Position(2)">Conditional</animation>
-					<animation effect="slide" end="0,225" time="0" reversible="false" condition="Container(211).Position(3)">Conditional</animation>
-					<animation effect="slide" end="0,300" time="0" reversible="false" condition="Container(211).Position(4)">Conditional</animation>
-					<animation effect="slide" end="0,375" time="0" reversible="false" condition="Container(211).Position(5)">Conditional</animation>
-					<animation effect="slide" end="0,450" time="0" reversible="false" condition="Container(211).Position(6)">Conditional</animation>
-					<animation effect="slide" end="0,525" time="0" reversible="false" condition="Container(211).Position(7)">Conditional</animation>
-					<animation effect="slide" end="0,600" time="0" reversible="false" condition="Container(211).Position(8)">Conditional</animation>
-					<animation effect="slide" end="0,675" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
+					<animation effect="slide" end="0,110" time="0" reversible="false" condition="Container(211).Position(1)">Conditional</animation>
+					<animation effect="slide" end="0,220" time="0" reversible="false" condition="Container(211).Position(2)">Conditional</animation>
+					<animation effect="slide" end="0,330" time="0" reversible="false" condition="Container(211).Position(3)">Conditional</animation>
+					<animation effect="slide" end="0,440" time="0" reversible="false" condition="Container(211).Position(4)">Conditional</animation>
+					<animation effect="slide" end="0,550" time="0" reversible="false" condition="Container(211).Position(5)">Conditional</animation>
+					<animation effect="slide" end="0,660" time="0" reversible="false" condition="Container(211).Position(6)">Conditional</animation>
+					<animation effect="slide" end="0,770" time="0" reversible="false" condition="Container(211).Position(7)">Conditional</animation>
+					<animation effect="slide" end="0,880" time="0" reversible="false" condition="Container(211).Position(8)">Conditional</animation>
+					<animation effect="slide" end="0,990" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
 					<top>10</top>
 					<right>10</right>
-					<width>400</width>
-					<height>75</height>
+					<width>580</width>
+					<height>110</height>
 					<align>right</align>
 					<onleft condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">200</onleft>
 					<onright condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">200</onright>
@@ -272,9 +272,9 @@
 					<orientation>horizontal</orientation>
 					<!-- Move up -->
 					<control type="button" id="303">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -288,9 +288,9 @@
 					</control>
 					<!-- Move down -->
 					<control type="button" id="304">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -305,9 +305,9 @@
 					<!-- Rename -->
 					<control type="button" id="102">
 						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</visible>
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -327,9 +327,9 @@
 						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
 					</control>
 					<control type="button" id="4305">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -348,9 +348,9 @@
 					</control>
 					<control type="button" id="4102">
 						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)</visible>
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -371,9 +371,9 @@
 					</control>
 					<!-- Path -->
 					<control type="button" id="401">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -388,9 +388,9 @@
 					</control>
 					<!-- Path extended-->
 					<control type="button" id="307">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -406,9 +406,9 @@
 					<!-- Thumb -->
 					<control type="button" id="101">
 						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)</visible>
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -424,9 +424,9 @@
 					</control>
 					<control type="button" id="4101">
 						<visible>String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)</visible>
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -441,9 +441,9 @@
 						<visible>!String.IsEqual(Container(211).ListItem.Property(path),noop)</visible>
 					</control>
 					<control type="button" id="4311">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -457,9 +457,9 @@
 						<onclick>SendClick(311)</onclick>
 					</control>
 					<control type="button" id="4312">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -474,9 +474,9 @@
 					</control>
 					<!-- Hide -->
 					<control type="button" id="313">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -491,9 +491,9 @@
 					</control>
 					<!-- Delete -->
 					<control type="button" id="302">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -507,9 +507,9 @@
 					</control>
 					<!-- Add -->
 					<control type="button" id="301">
-						<height>75</height>
-						<width>50</width>
-						<font>Material26</font>
+						<height>110</height>
+						<width>68</width>
+						<font>Material36</font>
 						<textcolor>white</textcolor>
 						<focusedcolor>$VAR[AccentColor]</focusedcolor>
 						<selectedcolor>white</selectedcolor>
@@ -524,7 +524,7 @@
 			</control>
 			<!-- Button -->
 			<control type="grouplist" id="200">
-				<height>50</height>
+				<height>86</height>
 				<width>100%</width>
 				<orientation>horizontal</orientation>
 				<itemgap>5</itemgap>
@@ -532,14 +532,14 @@
 				<onright>noop</onright>
 				<onleft>noop</onleft>
 				<control type="button" id="201">
-					<include>DarkGreyButton</include>
+					<include>LargeDialogButton</include>
 					<label>$LOCALIZE[14070]</label>
 					<onclick>close</onclick>
 					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SetFocus(100)</onup>
 					<onup condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SetFocus(301)</onup>
 				</control>
 				<control type="button" id="202">
-					<include>DarkGreyButton</include>
+					<include>LargeDialogButton</include>
 					<label>$LOCALIZE[31204]</label>
 					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">SendClick(308)</onclick>
 					<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) + String.IsEqual(Window.Property(menuname),mainmenu)">RunScript(script.skinshortcuts,type=reset&amp;menu=mainmenu)</onclick>
@@ -568,7 +568,7 @@
 				<visible>ControlGroup(4000).HasFocus</visible>
 				<include>Visible_PopupOpenClose</include>
 				<centerleft>50%</centerleft>
-				<width>750</width>
+				<width>1360</width>
 				<centertop>50%</centertop>
 				<height>982</height>
 				<control type="grouplist" id="4000">
@@ -591,11 +591,11 @@
 					</control>
 					<control type="button">
 						<enable>false</enable>
-						<include content="ContextButton"/>
+						<include content="ContextButton"><param name="height" value="80"/><param name="font" value="Med36"/></include>
 						<label>$LOCALIZE[31206]</label>
 					</control>
 					<control type="button" id="4002">
-						<include content="ContextButton"/>
+						<include content="ContextButton"><param name="height" value="80"/><param name="font" value="Med36"/></include>
 						<label>$LOCALIZE[31306]</label>
 						<onclick>SetProperty(skipAnimation,1,home)</onclick>
 						<onclick>AlarmClock(clearSuppressAnimation,ClearProperty(skipAnimation,home),00:01,silent)</onclick>
@@ -605,7 +605,7 @@
 						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">SendClick(306)</onclick>
 					</control>
 					<control type="button" id="4003">
-						<include content="ContextButton"/>
+						<include content="ContextButton"><param name="height" value="80"/><param name="font" value="Med36"/></include>
 						<label>$LOCALIZE[31308]</label>
 						<label2>[COLOR $VAR[AccentColor]]$VAR[SkinShortcutsIconAR][/COLOR]</label2>
 						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),keep)]">SetProperty(customProperty,aspectRatio)</onclick>
@@ -619,7 +619,7 @@
 						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(aspectRatio),scale)]">SendClick(404)</onclick>
 					</control>
 					<control type="radiobutton" id="4004">
-						<include content="ContextButton"/>
+						<include content="ContextButton"><param name="height" value="80"/><param name="font" value="Med36"/></include>
 						<label>$LOCALIZE[31257]</label>
 						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customProperty,useFakeArt)</onclick>
 						<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.) + [String.IsEqual(Container(211).ListItem.property(useFakeArt),true)]">SetProperty(customValue,false)</onclick>
