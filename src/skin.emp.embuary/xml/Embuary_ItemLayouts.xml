@@ -2433,4 +2433,56 @@
     <value condition="!ListItem.IsParentFolder + [String.IsEqual(ListItem.DBType,episode) | Container.Content(episodes)] + !String.IsEmpty(ListItem.Tagline)">$INFO[ListItem.Tagline,[B],[/B][CR]]$INFO[ListItem.EpisodeName,, - ]$INFO[ListItem.Plot]</value>
     <value>$INFO[ListItem.EpisodeName,, - ]$INFO[ListItem.Plot]</value>
   </variable>
+	<include name="AddonBrowserListItem">
+		<definition>
+			<control type="image">
+				<right>0</right>
+				<bottom>8</bottom>
+				<texture colordiffuse="panel_focus">common/white.jpg</texture>
+				<aspectratio>stretch</aspectratio>
+				<visible>$PARAM[focused] + Control.HasFocus(53)</visible>
+			</control>
+			<control type="image">
+				<left>18</left>
+				<top>13</top>
+				<width>154</width>
+				<height>154</height>
+				<texture background="true" fallback="DefaultAddon.png">$INFO[ListItem.Icon]</texture>
+				<aspectratio>keep</aspectratio>
+			</control>
+			<control type="label">
+				<left>208</left>
+				<right>410</right>
+				<top>15</top>
+				<height>63</height>
+				<aligny>center</aligny>
+				<font>Med40</font>
+				<textcolor>text_white</textcolor>
+				<label>$VAR[MainListLabel]</label>
+				<scroll>$PARAM[focused] + Control.HasFocus(53)</scroll>
+			</control>
+			<control type="label">
+				<left>208</left>
+				<right>40</right>
+				<top>80</top>
+				<height>54</height>
+				<aligny>center</aligny>
+				<font>Reg37</font>
+				<textcolor>text_white</textcolor>
+				<label>$VAR[SubListLabel]$INFO[ListItem.AddonSummary,  ·  ,]</label>
+				<scroll>$PARAM[focused] + Control.HasFocus(53)</scroll>
+			</control>
+			<control type="label">
+				<right>36</right>
+				<width>360</width>
+				<top>18</top>
+				<height>55</height>
+				<align>right</align>
+				<aligny>center</aligny>
+				<font>Med30</font>
+				<textcolor>text_white</textcolor>
+				<label>$VAR[RightListLabel]</label>
+			</control>
+		</definition>
+	</include>
 </includes>

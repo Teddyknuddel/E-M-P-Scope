@@ -1829,4 +1829,55 @@
 		</definition>
 	</include>
 
+	<include name="AddonBrowserNavigation">
+		<onleft>900</onleft>
+		<onright condition="Control.IsVisible(7000)">SetFocus(7000)</onright>
+		<onright condition="!Control.IsVisible(7000) + Control.IsVisible(17)">17</onright>
+		<onright>noop</onright>
+		<onup>SetFocus(6666)</onup>
+		<ondown>noop</ondown>
+		<orientation>vertical</orientation>
+		<pagecontrol>17</pagecontrol>
+		<preloaditems>4</preloaditems>
+		<include>ScrollTime</include>
+	</include>
+	<include name="AddonBrowserGrid">
+		<definition>
+			<control type="panel" id="$PARAM[id]">
+				<visible>$PARAM[visible]</visible>
+				<include>FocusBounce</include>
+				<left>70</left>
+				<top>120</top>
+				<width>3700</width>
+				<height>$PARAM[height]</height>
+				<viewtype label="$PARAM[view_label]">panel</viewtype>
+				<include>AddonBrowserNavigation</include>
+				<itemlayout width="$PARAM[cell_width]" height="$PARAM[cell_height]">
+					<control type="group">
+						<left>12</left>
+						<top>10</top>
+						<include content="$PARAM[layout]">
+							<param name="widget_size" value="Large"/>
+							<param name="sublabel" value="$VAR[SubListLabel]"/>
+							<param name="id" value="$PARAM[id]"/>
+							<param name="focused" value="false"/>
+						</include>
+					</control>
+				</itemlayout>
+				<focusedlayout width="$PARAM[cell_width]" height="$PARAM[cell_height]">
+					<include content="SetPropertyOnFocus"><param name="id" value="$PARAM[id]"/></include>
+					<control type="group">
+						<left>12</left>
+						<top>10</top>
+						<include content="$PARAM[layout]">
+							<param name="widget_size" value="Large"/>
+							<param name="sublabel" value="$VAR[SubListLabel]"/>
+							<param name="id" value="$PARAM[id]"/>
+							<param name="focused" value="true"/>
+						</include>
+					</control>
+				</focusedlayout>
+			</control>
+		</definition>
+	</include>
 </includes>
