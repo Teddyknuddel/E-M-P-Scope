@@ -17,7 +17,7 @@
 		<!-- hub -->
 		<control type="grouplist" id="10">
 			<include>Window_OpenClose</include>
-			<defaultcontrol>10000</defaultcontrol>
+			<defaultcontrol>100</defaultcontrol>
 			<width>100%</width>
 			<height>100%</height>
 			<itemgap>-80</itemgap>
@@ -30,12 +30,19 @@
 			</include>
 			<include content="WidgetSmallMenu">
 				<param name="id" value="100"/>
+				<param name="widget_size" value="Large"/>
+				<param name="row_height" value="266"/>
+				<param name="item_width" value="490"/>
+				<param name="button_width" value="474"/>
+				<param name="button_height" value="88"/>
+				<param name="button_font" value="Med30"/>
 				<param name="onup" value="6666"/>
 				<param name="ondown" value="200"/>
 				<param name="headline" value="$LOCALIZE[24001]"/>
 				<param name="content" value="AddonHub_Menu"/>
 			</include>
 			<include content="SquareWidget">
+				<param name="widget_size" value="Large"/>
 				<param name="id" value="200"/>
 				<param name="onup" value="100"/>
 				<param name="ondown" value="201"/>
@@ -48,6 +55,7 @@
 				<param name="content" value="addons://sources/video/"/>
 			</include>
 			<include content="SquareWidget">
+				<param name="widget_size" value="Large"/>
 				<param name="id" value="201"/>
 				<param name="onup" value="200"/>
 				<param name="ondown" value="202"/>
@@ -59,19 +67,71 @@
 				<param name="sortorder" value="descending"/>
 				<param name="content" value="addons://sources/audio/"/>
 			</include>
+			<!-- Programme scroll by row when the grid has more than ten items. -->
+			<control type="group">
+				<visible>Integer.IsGreater(Container(202).NumItems,0) | Container(202).IsUpdating</visible>
+				<width>100%</width>
+				<height>558</height>
+				<include content="WidgetHeadline">
+					<param name="widget_size" value="Large"/>
+					<param name="left" value="WidgetHeadlineLeftLarge"/>
+					<param name="top" value="WidgetHeadlineTopLarge"/>
+					<param name="headline" value="$LOCALIZE[1043]"/>
+				</include>
+				<control type="panel" id="202">
+					<left>58</left>
+					<top>WidgetPixel94Large</top>
+					<width>3724</width>
+					<height>420</height>
+					<orientation>vertical</orientation>
+					<include>ScrollTimeWidgets</include>
+					<preloaditems>4</preloaditems>
+					<onleft>900</onleft>
+					<onright>noop</onright>
+					<onup>201</onup>
+					<ondown>203</ondown>
+					<pagecontrol>2021</pagecontrol>
+					<itemlayout width="WidgetPixel300Large" height="420">
+						<control type="group">
+							<left>12</left>
+							<top>8</top>
+							<include content="SquareLayout">
+								<param name="widget_size" value="Large"/>
+								<param name="id" value="202"/>
+								<param name="focused" value="false"/>
+								<param name="sublabel" value=""/>
+							</include>
+						</control>
+					</itemlayout>
+					<focusedlayout width="WidgetPixel300Large" height="420">
+						<control type="group">
+							<left>12</left>
+							<top>8</top>
+							<include content="SquareLayout">
+								<param name="widget_size" value="Large"/>
+								<param name="id" value="202"/>
+								<param name="focused" value="true"/>
+								<param name="sublabel" value=""/>
+							</include>
+						</control>
+					</focusedlayout>
+					<content target="programs" sortby="lastused" sortorder="descending">addons://sources/executable/</content>
+				</control>
+				<control type="scrollbar" id="2021">
+					<right>60</right>
+					<top>WidgetPixel94Large</top>
+					<width>8</width>
+					<height>420</height>
+					<orientation>vertical</orientation>
+					<showonepage>false</showonepage>
+					<onleft>202</onleft>
+					<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
+					<texturesliderbar colordiffuse="scrollbar_slider">common/white.jpg</texturesliderbar>
+					<texturesliderbarfocus colordiffuse="$VAR[AccentColor]">common/white.jpg</texturesliderbarfocus>
+				</control>
+			</control>
 			<include content="SquareWidget">
-				<param name="id" value="202"/>
-				<param name="onup" value="201"/>
-				<param name="ondown" value="203"/>
-				<param name="height" value="480"/>
-				<param name="headline" value="$LOCALIZE[1043]"/>
-				<param name="sublabel" value=""/>
-				<param name="widget_target" value="programs"/>
-				<param name="sortby" value="lastused"/>
-				<param name="sortorder" value="descending"/>
-				<param name="content" value="addons://sources/executable/"/>
-			</include>
-			<include content="SquareWidget">
+				<param name="widget_size" value="Large"/>
 				<param name="visible" value="System.Platform.Android"/>
 				<param name="layout" value="SquareFavourites"/>
 				<param name="id" value="203"/>
@@ -86,6 +146,7 @@
 				<param name="content" value="androidapp://sources/apps/"/>
 			</include>
 			<include content="SquareWidget">
+				<param name="widget_size" value="Large"/>
 				<param name="id" value="204"/>
 				<param name="onup" value="203"/>
 				<param name="height" value="480"/>

@@ -891,13 +891,22 @@
 		<param name="headline">$LOCALIZE[416]</param>
 		<param name="mainlabel">$INFO[ListItem.Label]</param>
 		<param name="visible">true</param>
+		<param name="widget_size">Standard</param>
+		<param name="row_height">239</param>
+		<param name="item_width">255</param>
+		<param name="button_width">250</param>
+		<param name="button_height">60</param>
+		<param name="button_font">Button</param>
 		<definition>
 			<control type="group" id="$PARAM[id]1">
 				<visible>$PARAM[visible]</visible>
 				<width>100%</width>
-				<height>239</height>
+				<height>$PARAM[row_height]</height>
 				<include content="WidgetHeadline">
 					<param name="headline">$PARAM[headline]</param>
+					<param name="widget_size" value="$PARAM[widget_size]"/>
+					<param name="left" value="WidgetHeadlineLeft$PARAM[widget_size]"/>
+					<param name="top" value="WidgetHeadlineTop$PARAM[widget_size]"/>
 				</include>
 				<control type="fixedlist" id="$PARAM[id]">
 					<include>FocusBounce</include>
@@ -915,18 +924,21 @@
 					<onleft>900</onleft>
 					<onup>$PARAM[onup]</onup>
 					<include>ScrollTimeWidgets</include>
-					<itemlayout width="255">
+					<itemlayout width="$PARAM[item_width]">
 						<control type="group">
 							<left>70</left>
 							<top>64</top>
 							<include content="SmallMenuLayout">
+								<param name="width" value="$PARAM[button_width]"/>
+								<param name="height" value="$PARAM[button_height]"/>
+								<param name="font" value="$PARAM[button_font]"/>
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="false" />
 								<param name="id" value="$PARAM[id]" />
 							</include>
 						</control>
 					</itemlayout>
-					<focusedlayout width="255">
+					<focusedlayout width="$PARAM[item_width]">
 						<include content="SetPropertyOnFocus">
 							<param name="id" value="$PARAM[id]" />
 						</include>
@@ -934,6 +946,9 @@
 							<left>70</left>
 							<top>64</top>
 							<include content="SmallMenuLayout">
+								<param name="width" value="$PARAM[button_width]"/>
+								<param name="height" value="$PARAM[button_height]"/>
+								<param name="font" value="$PARAM[button_font]"/>
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="true" />
 								<param name="id" value="$PARAM[id]" />
