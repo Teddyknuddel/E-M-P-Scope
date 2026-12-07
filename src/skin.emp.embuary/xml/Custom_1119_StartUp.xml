@@ -279,14 +279,14 @@
 							<onclick>Skin.SetBool(AutoLibraryTags)</onclick>
 							<onup>PageUp(3000)</onup>
 							<ondown>PageDown(3000)</ondown>
-						<onclick condition="!System.HasAddon(plugin.video.embycon)">SetFocus(401)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">Skin.SetBool(EmbuaryInitMessage)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">ReplaceWindow($VAR[StartUpWindow])</onclick></control>
+						<onclick condition="!System.HasAddon(plugin.video.embycon)">SetFocus(402)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">Skin.SetBool(EmbuaryInitMessage)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">ReplaceWindow($VAR[StartUpWindow])</onclick></control>
 						<control type="button" id="302">
 							<include>DarkGreyButton</include>
 							<label>$LOCALIZE[31396]</label>
 							<onclick condition="Skin.HasSetting(AutoLibraryTags)">Skin.ToggleSetting(AutoLibraryTags)</onclick>
 							<onup>PageUp(3000)</onup>
 							<ondown>PageDown(3000)</ondown>
-						<onclick condition="!System.HasAddon(plugin.video.embycon)">SetFocus(401)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">Skin.SetBool(EmbuaryInitMessage)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">ReplaceWindow($VAR[StartUpWindow])</onclick></control>
+						<onclick condition="!System.HasAddon(plugin.video.embycon)">SetFocus(402)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">Skin.SetBool(EmbuaryInitMessage)</onclick><onclick condition="System.HasAddon(plugin.video.embycon)">ReplaceWindow($VAR[StartUpWindow])</onclick></control>
 					</control>
 				</control>
 
@@ -295,7 +295,7 @@
 					<include>Visible_PopupOpenClose</include>
 					<centerleft>50%</centerleft>
 					<centertop>50%</centertop>
-					<width>1200</width>
+					<width>1760</width>
 					<height max="940">auto</height>
 					<orientation>vertical</orientation>
 					<itemgap>40</itemgap>
@@ -304,8 +304,8 @@
 					<control type="label">
 						<centerleft>50%</centerleft>
 						<width>100%</width>
-						<height>26</height>
-						<font>Med34</font>
+						<height>78</height>
+						<font>SettingsDialogFont</font>
 						<textcolor>$VAR[AccentColor]</textcolor>
 						<scroll>false</scroll>
 						<align>center</align>
@@ -317,7 +317,7 @@
 						<centerleft>50%</centerleft>
 						<width>100%</width>
 						<height max="760">auto</height>
-						<font>PopUpText</font>
+						<font>Reg37</font>
 						<autoscroll>false</autoscroll>
 						<align>center</align>
 						<aligny>top</aligny>
@@ -326,14 +326,16 @@
 					</control>
 					<!-- buttons -->
 					<control type="grouplist" id="400">
-						<height>50</height>
+						<height>86</height>
 						<width>100%</width>
 						<orientation>horizontal</orientation>
 						<itemgap>30</itemgap>
 						<align>center</align>
 						<onright>noop</onright>
 						<onleft>noop</onleft>
-						<control type="button" id="402"><include>DarkGreyButton</include><label>$LOCALIZE[31962]</label><onleft>401</onleft><onright>403</onright><onback>noop</onback><onclick>RunScript(script.embuary.scope.detailansicht,install-embycon,$VAR[StartUpWindow])</onclick></control><control type="button" id="401"><include>DarkGreyButton</include><label>$LOCALIZE[31963]</label><onleft>402</onleft><onright>403</onright><onback>noop</onback><onclick>noop</onclick></control><control type="button" id="403"><include>DarkGreyButton</include><label>$LOCALIZE[31964]</label><onleft>402</onleft><onright>401</onright><onback>noop</onback><onclick>Skin.SetBool(EmbuaryInitMessage)</onclick><onclick>ReplaceWindow($VAR[StartUpWindow])</onclick></control></control>
+						<control type="button" id="402"><include>LargeDialogButton</include><label>$LOCALIZE[31962]</label><onleft>noop</onleft><onright>403</onright><onback>noop</onback><onclick>RunScript(script.embuary.scope.detailansicht,install-embycon,$VAR[StartUpWindow])</onclick></control>
+						<control type="button" id="403"><include>LargeDialogButton</include><label>$LOCALIZE[31964]</label><onleft>402</onleft><onright>noop</onright><onback>noop</onback><onclick>Skin.SetBool(EmbuaryInitMessage)</onclick><onclick>ReplaceWindow($VAR[StartUpWindow])</onclick></control>
+					</control>
 				</control>
 
 			</control>

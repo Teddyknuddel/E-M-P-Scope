@@ -1124,13 +1124,19 @@
 	</include>
 	<include name="CustomWidgetConfigTemplate">
 		<control type="button" id="101">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<onclick>Skin.SetString(UserWidget$PARAM[nr]_name)</onclick>
 			<label>$LOCALIZE[21864]</label>
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_name)]</label2>
 		</control>
 		<control type="button" id="102">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<onclick>SetProperty(Dialog.1.Label,$LOCALIZE[3])</onclick>
 			<onclick>SetProperty(Dialog.1.BuiltIn,Skin.SetString(UserWidget$PARAM[nr]_target,videos)||Skin.SetString(UserWidget$PARAM[nr]_target.label,$LOCALIZE[3]))</onclick>
 			<onclick>SetProperty(Dialog.2.Label,$LOCALIZE[2])</onclick>
@@ -1144,7 +1150,10 @@
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_target.label)]</label2>
 		</control>
 		<control type="button" id="103">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<onclick>SetProperty(Dialog.1.Label,$LOCALIZE[20021])</onclick>
 			<onclick>SetProperty(Dialog.1.BuiltIn,Skin.SetString(UserWidget$PARAM[nr]_layout,HomePosterWidget)||Skin.SetString(UserWidget$PARAM[nr]_layout.label,$LOCALIZE[20021]))</onclick>
 			<onclick>SetProperty(Dialog.2.Label,$LOCALIZE[31004])</onclick>
@@ -1156,13 +1165,19 @@
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_layout.label)]</label2>
 		</control>
 		<control type="radiobutton" id="104">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<onclick>Skin.ToggleSetting(UserWidget$PARAM[nr]_forceIcon)</onclick>
 			<label>$LOCALIZE[31344]</label>
 			<selected>Skin.HasSetting(UserWidget$PARAM[nr]_forceIcon)</selected>
 		</control>
 		<control type="button" id="105">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<label>$LOCALIZE[581]</label>
 			<onclick>SetProperty(Dialog.1.Label,$LOCALIZE[571])</onclick>
 			<onclick>SetProperty(Dialog.1.BuiltIn,Skin.Reset(UserWidget$PARAM[nr]_sortby))</onclick>
@@ -1198,7 +1213,10 @@
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_sortby),',']</label2>
 		</control>
 		<control type="button" id="106">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<label>$LOCALIZE[580]</label>
 			<onclick>SetProperty(Dialog.1.Label,$LOCALIZE[571])</onclick>
 			<onclick>SetProperty(Dialog.1.BuiltIn,Skin.Reset(UserWidget$PARAM[nr]_sortorder))</onclick>
@@ -1210,7 +1228,10 @@
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_sortorder),',']</label2>
 		</control>
 		<control type="button" id="107">
-			<include>SettingsButton</include>
+			<include content="SettingsButton">
+				<param name="height" value="86"/>
+				<param name="font" value="Reg37"/>
+			</include>
 			<label>$LOCALIZE[21427]</label>
 			<onclick>Skin.SetNumeric(UserWidget$PARAM[nr]_limit)</onclick>
 			<label2>$INFO[Skin.String(UserWidget$PARAM[nr]_limit)]</label2>
@@ -1218,30 +1239,32 @@
 	</include>
 	<include name="SmallSelectDialogItem">
 		<param name="container">3</param>
+		<param name="height">50</param>
+		<param name="font">Med20</param>
 		<definition>
 			<control type="group">
 				<visible>!String.IsEmpty(Container($PARAM[container]).ListItemPosition($PARAM[id]).Label)</visible>
 				<width>100%</width>
-				<height>50</height>
+				<height>$PARAM[height]</height>
 				<control type="image">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<texture border="65,10,65,10" colordiffuse="context_focusedcolor">dialogs/context/middle.png</texture>
 					<visible>Container($PARAM[container]).Position($PARAM[id]) + Control.HasFocus($PARAM[container])</visible>
 				</control>
 				<control type="image">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<texture border="65,10,65,10" colordiffuse="context_color">dialogs/context/middle.png</texture>
 					<visible>!Container($PARAM[container]).Position($PARAM[id]) | !Control.HasFocus($PARAM[container])</visible>
 				</control>
 				<control type="label">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<align>left</align>
 					<aligny>center</aligny>
 					<textoffsetx>80</textoffsetx>
-					<font>Med20</font>
+					<font>$PARAM[font]</font>
 					<textcolor>context_textcolor_focused</textcolor>
 					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>true</scroll>
@@ -1250,11 +1273,11 @@
 				</control>
 				<control type="label">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<align>left</align>
 					<aligny>center</aligny>
 					<textoffsetx>80</textoffsetx>
-					<font>Med20</font>
+					<font>$PARAM[font]</font>
 					<textcolor>$VAR[AccentColor]</textcolor>
 					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>true</scroll>
@@ -1263,11 +1286,11 @@
 				</control>
 				<control type="label">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<align>left</align>
 					<aligny>center</aligny>
 					<textoffsetx>80</textoffsetx>
-					<font>Med20</font>
+					<font>$PARAM[font]</font>
 					<textcolor>context_textcolor</textcolor>
 					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>false</scroll>
@@ -1276,11 +1299,11 @@
 				</control>
 				<control type="label">
 					<width>100%</width>
-					<height>50</height>
+					<height>$PARAM[height]</height>
 					<align>left</align>
 					<aligny>center</aligny>
 					<textoffsetx>80</textoffsetx>
-					<font>Med20</font>
+					<font>$PARAM[font]</font>
 					<textcolor>$VAR[AccentColor]</textcolor>
 					<shadowcolor>text_shadow</shadowcolor>
 					<scroll>false</scroll>
@@ -1470,21 +1493,24 @@
 	</include>
 	<!-- Green animated ruler -->
 	<include name="GreenBar">
-		<control type="image">
-			<width>100%</width>
-			<top>45</top>
-			<height>2</height>
-			<texture colordiffuse="grid_border">common/white.jpg</texture>
-			<aspectratio>stretch</aspectratio>
-		</control>
-		<control type="image">
-			<width>100%</width>
-			<top>45</top>
-			<height>2</height>
-			<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
-			<aspectratio>stretch</aspectratio>
-			<include>WindowOpen_GreenBar</include>
-		</control>
+		<param name="top">45</param>
+		<definition>
+			<control type="image">
+				<width>100%</width>
+				<top>$PARAM[top]</top>
+				<height>2</height>
+				<texture colordiffuse="grid_border">common/white.jpg</texture>
+				<aspectratio>stretch</aspectratio>
+			</control>
+			<control type="image">
+				<width>100%</width>
+				<top>$PARAM[top]</top>
+				<height>2</height>
+				<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
+				<aspectratio>stretch</aspectratio>
+				<include>WindowOpen_GreenBar</include>
+			</control>
+		</definition>
 	</include>
 	<!-- Static menus -->
 	<include name="PVRHub_Menu">

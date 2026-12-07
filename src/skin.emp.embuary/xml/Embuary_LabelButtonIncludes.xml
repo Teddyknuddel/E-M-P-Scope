@@ -81,6 +81,7 @@
 	<!-- Context Button -->
 	<include name="ContextButton">
 		<param name="height">50</param>
+		<param name="font">Button</param>
 		<param name="width">100%</param>
 		<param name="focusedcolor">context_focusedcolor</param>
 		<param name="color">context_color</param>
@@ -92,7 +93,7 @@
 			<align>left</align>
 			<aligny>center</aligny>
 			<textoffsetx>80</textoffsetx>
-			<font>Button</font>
+			<font>$PARAM[font]</font>
 			<textcolor>$PARAM[textcolor]</textcolor>
 			<focusedcolor>$PARAM[textcolor_focused]</focusedcolor>
 			<disabledcolor>disabled</disabledcolor>
@@ -320,11 +321,13 @@
 	<!-- lightgrey button -->
 	<include name="LightGreyButton">
 		<param name="align-left">true</param>
+		<param name="height">56</param>
+		<param name="font">Button</param>
 		<definition>
 			<animation effect="slide" time="0" end="-2,0" condition="$PARAM[align-left]">Conditional</animation>
 			<include>Animation_FocusBounceButton</include>
-			<height>56</height>
-			<font>Button</font>
+			<height>$PARAM[height]</height>
+			<font>$PARAM[font]</font>
 			<textcolor>text_white</textcolor>
 			<focusedcolor>white</focusedcolor>
 			<selectedcolor>text_white</selectedcolor>
@@ -363,10 +366,12 @@
 	<!-- darkgrey button -->
 	<include name="DarkGreyButton">
 		<param name="align-left">true</param>
+		<param name="height">50</param>
+		<param name="font">Button</param>
 		<definition>
 			<include>Animation_FocusBounceButton</include>
-			<height>50</height>
-			<font>Button</font>
+			<height>$PARAM[height]</height>
+			<font>$PARAM[font]</font>
 			<textcolor>white</textcolor>
 			<focusedcolor>white</focusedcolor>
 			<selectedcolor>white</selectedcolor>
@@ -379,6 +384,12 @@
 			<alttexturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">items/button.png</alttexturefocus>
 			<alttexturenofocus border="10" colordiffuse="grey_button">items/button.png</alttexturenofocus>
 		</definition>
+	</include>
+	<include name="LargeDialogButton">
+		<include content="DarkGreyButton">
+			<param name="height" value="86"/>
+			<param name="font" value="Med36"/>
+		</include>
 	</include>
 	<!-- Player Control Buttons -->
 	<include name="PlayerButtons">

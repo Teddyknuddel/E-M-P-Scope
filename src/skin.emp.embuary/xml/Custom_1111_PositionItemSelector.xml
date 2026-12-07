@@ -17,47 +17,47 @@
 				<include>Visible_PopupOpenClose</include>
 				<centerleft>50%</centerleft>
 				<centertop>50%</centertop>
-				<width>800</width>
-				<height max="940">auto</height>
+				<width>1720</width>
+				<height max="1400">auto</height>
 				<orientation>vertical</orientation>
-				<itemgap>20</itemgap>
+				<itemgap>28</itemgap>
 				<align>center</align>
 				<!-- edit -->
 				<control type="group">
-					<height>50</height>
+					<height>86</height>
 					<control type="label">
 						<width>100%</width>
-						<height>48</height>
-						<font>Reg24</font>
+						<height>76</height>
+						<font>Med40</font>
 						<aligny>center</aligny>
 						<textoffsetx>5</textoffsetx>
 						<textcolor>text_headline</textcolor>
 						<label>$LOCALIZE[31107]</label>
 					</control>
-					<include>GreenBar</include>
+					<include content="GreenBar"><param name="top" value="74"/></include>
 				</control>
 				<!-- list -->
 				<control type="group">
-					<height>770</height>
+					<height>1120</height>
 					<control type="image">
-						<height>770</height>
+						<height>1120</height>
 						<texture colordiffuse="panel_background">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 					</control>
 					<control type="list" id="100">
 						<centerleft>50%</centerleft>
 						<top>10</top>
-						<height>750</height>
+						<height>1100</height>
 						<onup>noop</onup>
 						<onleft>101</onleft>
 						<onright>101</onright>
 						<ondown>101</ondown>
 						<pagecontrol>60</pagecontrol>
 						<scrolltime>200</scrolltime>
-						<itemlayout height="75" width="800">
+						<itemlayout height="110" width="1720">
 							<control type="image">
-								<height>75</height>
-								<width>75</width>
+								<height>110</height>
+								<width>110</width>
 								<left>10</left>
 								<bordersize>5</bordersize>
 								<texture>DefaultFolder.png</texture>
@@ -65,8 +65,8 @@
 								<visible>String.IsEmpty(ListItem.Icon)</visible>
 							</control>
 							<control type="image">
-								<height>75</height>
-								<width>75</width>
+								<height>110</height>
+								<width>110</width>
 								<left>10</left>
 								<bordersize>5</bordersize>
 								<texture background="true">$INFO[ListItem.Icon]</texture>
@@ -75,24 +75,24 @@
 							</control>
 							<control type="label">
 								<right>20</right>
-								<left>100</left>
-								<height>75</height>
+								<left>142</left>
+								<height>110</height>
 								<aligny>center</aligny>
-								<font>Reg24</font>
+								<font>Med40</font>
 								<textcolor>panel_textcolor</textcolor>
 								<label>$INFO[ListItem.Label]$INFO[ListItem.Label2, [,]]</label>
 							</control>
 						</itemlayout>
-						<focusedlayout height="75" width="800">
+						<focusedlayout height="110" width="1720">
 							<control type="image">
 								<width>100%</width>
-								<height>75</height>
+								<height>110</height>
 								<texture colordiffuse="panel_focus">common/white.jpg</texture>
 								<visible>Control.HasFocus(100)</visible>
 							</control>
 							<control type="image">
-								<height>75</height>
-								<width>75</width>
+								<height>110</height>
+								<width>110</width>
 								<left>10</left>
 								<bordersize>5</bordersize>
 								<texture>DefaultFolder.png</texture>
@@ -100,8 +100,8 @@
 								<visible>String.IsEmpty(ListItem.Icon)</visible>
 							</control>
 							<control type="image">
-								<height>75</height>
-								<width>75</width>
+								<height>110</height>
+								<width>110</width>
 								<left>10</left>
 								<bordersize>5</bordersize>
 								<texture background="true">$INFO[ListItem.Icon]</texture>
@@ -110,10 +110,10 @@
 							</control>
 							<control type="label">
 								<right>20</right>
-								<left>100</left>
-								<height>75</height>
+								<left>142</left>
+								<height>110</height>
 								<aligny>center</aligny>
-								<font>Reg24</font>
+								<font>Med40</font>
 								<textcolor>panel_textcolor</textcolor>
 								<label>$INFO[ListItem.Label]$INFO[ListItem.Label2, [,]]</label>
 							</control>
@@ -136,7 +136,7 @@
 						<right>0</right>
 						<top>0</top>
 						<bottom>0</bottom>
-						<width>4</width>
+						<width>8</width>
 						<orientation>vertical</orientation>
 						<showonepage>false</showonepage>
 						<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
@@ -145,7 +145,7 @@
 				</control>
 				<!-- Button -->
 				<control type="grouplist">
-					<height>50</height>
+					<height>86</height>
 					<width>100%</width>
 					<orientation>horizontal</orientation>
 					<itemgap>5</itemgap>
@@ -153,7 +153,7 @@
 					<onright>noop</onright>
 					<onleft>noop</onleft>
 					<control type="button" id="101">
-						<include>DarkGreyButton</include>
+						<include>LargeDialogButton</include>
 						<label>$LOCALIZE[15067]</label>
 						<onclick>close</onclick>
 						<onup>SetFocus(100)</onup>
