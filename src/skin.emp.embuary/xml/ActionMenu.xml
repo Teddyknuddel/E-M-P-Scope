@@ -28,7 +28,7 @@
             <control type="group">
                 <include>Dialog_PopupOpenClose</include>
                 <centerleft>50%</centerleft>
-                <width>1100</width>
+                <width>1540</width>
                 <centertop>50%</centertop>
                 <height>1964</height>
                 <control type="grouplist">
@@ -45,66 +45,98 @@
                         <texture border="65,0,65,0" colordiffuse="context_color">dialogs/context/top.png</texture>
                     </control>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="0"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="1"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="2"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="3"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="4"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="5"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="6"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="7"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="8"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="9"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="10"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="11"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="12"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="13"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="14"/>
                     </include>
                     <include content="SmallSelectDialogItem">
+                        <param name="height" value="82"/>
+                        <param name="font" value="Med36"/>
                         <param name="container" value="3000"/>
                         <param name="id" value="15"/>
                     </include>

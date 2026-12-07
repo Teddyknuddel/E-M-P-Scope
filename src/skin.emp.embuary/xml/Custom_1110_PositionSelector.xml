@@ -20,81 +20,81 @@
 				<include>Visible_PopupOpenClose</include>
 				<centerleft>50%</centerleft>
 				<centertop>50%</centertop>
-				<width>900</width>
-				<height max="940">auto</height>
+				<width>1720</width>
+				<height max="1400">auto</height>
 				<orientation>vertical</orientation>
-				<itemgap>20</itemgap>
+				<itemgap>28</itemgap>
 				<align>center</align>
 				<!-- headline -->
 				<control type="group">
-					<height>50</height>
+					<height>86</height>
 					<control type="label">
 						<width>100%</width>
-						<height>48</height>
-						<font>Reg24</font>
+						<height>76</height>
+						<font>Med40</font>
 						<aligny>center</aligny>
 						<textoffsetx>5</textoffsetx>
 						<textcolor>text_headline</textcolor>
 						<label>$VAR[PositionselectorHeadline] - $LOCALIZE[31083]</label>
 					</control>
-					<include>GreenBar</include>
+					<include content="GreenBar"><param name="top" value="74"/></include>
 				</control>
 				<!-- list -->
 				<control type="group">
-					<height>770</height>
+					<height>1120</height>
 					<control type="image">
-						<height>770</height>
+						<height>1120</height>
 						<texture colordiffuse="panel_background">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
 					</control>
 					<control type="list" id="211">
 						<centerleft>50%</centerleft>
 						<top>10</top>
-						<height>750</height>
+						<height>1100</height>
 						<onup>noop</onup>
 						<onleft>101</onleft>
 						<onright>101</onright>
 						<ondown>101</ondown>
 						<pagecontrol>60</pagecontrol>
 						<scrolltime>200</scrolltime>
-						<itemlayout height="75" width="900">
+						<itemlayout height="110" width="1720">
 							<control type="label">
-								<right>220</right>
+								<right>350</right>
 								<left>25</left>
-								<height>75</height>
+								<height>110</height>
 								<aligny>center</aligny>
-								<font>Reg24</font>
+								<font>Med40</font>
 								<label>$INFO[ListItem.Property(pos),,    ][COLOR disabled]$INFO[ListItem.Label][/COLOR]</label>
 								<scroll>false</scroll>
 								<textcolor>panel_textcolor</textcolor>
 								<visible>String.IsEmpty(ListItem.Property(item))</visible>
 							</control>
 							<control type="label">
-								<right>220</right>
+								<right>350</right>
 								<left>25</left>
-								<height>75</height>
+								<height>110</height>
 								<aligny>center</aligny>
-								<font>Reg24</font>
+								<font>Med40</font>
 								<label>$INFO[ListItem.Property(pos),,    ][COLOR panel_textcolor2]$INFO[ListItem.Label][/COLOR]</label>
 								<scroll>false</scroll>
 								<textcolor>panel_textcolor</textcolor>
 								<visible>!String.IsEmpty(ListItem.Property(item))</visible>
 							</control>
 						</itemlayout>
-						<focusedlayout height="75" width="900">
+						<focusedlayout height="110" width="1720">
 							<control type="group">
 								<visible>ControlGroup(100).HasFocus</visible>
 								<control type="image">
 									<width>100%</width>
-									<height>75</height>
+									<height>110</height>
 									<texture colordiffuse="panel_focus">common/white.jpg</texture>
 								</control>
 								<control type="label">
-									<right>220</right>
+									<right>350</right>
 									<left>25</left>
-									<height>75</height>
+									<height>110</height>
 									<aligny>center</aligny>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<label>$INFO[ListItem.Property(pos),,    ]$INFO[ListItem.Label]</label>
 									<scroll>true</scroll>
 									<textcolor>panel_textcolor</textcolor>
@@ -103,22 +103,22 @@
 							<control type="group">
 								<visible>!ControlGroup(100).HasFocus</visible>
 								<control type="label">
-									<right>220</right>
+									<right>350</right>
 									<left>25</left>
-									<height>75</height>
+									<height>110</height>
 									<aligny>center</aligny>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<label>$INFO[ListItem.Property(pos),,    ][COLOR disabled]$INFO[ListItem.Label][/COLOR]</label>
 									<scroll>false</scroll>
 									<textcolor>panel_textcolor</textcolor>
 									<visible>String.IsEmpty(ListItem.Property(item))</visible>
 								</control>
 								<control type="label">
-									<right>220</right>
+									<right>350</right>
 									<left>25</left>
-									<height>75</height>
+									<height>110</height>
 									<aligny>center</aligny>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<label>$INFO[ListItem.Property(pos),,    ][COLOR panel_textcolor2]$INFO[ListItem.Label][/COLOR]</label>
 									<scroll>false</scroll>
 									<textcolor>panel_textcolor</textcolor>
@@ -164,7 +164,7 @@
 						<right>0</right>
 						<top>0</top>
 						<bottom>0</bottom>
-						<width>4</width>
+						<width>8</width>
 						<orientation>vertical</orientation>
 						<showonepage>false</showonepage>
 						<texturesliderbackground colordiffuse="00ffffff">common/white.jpg</texturesliderbackground>
@@ -183,17 +183,17 @@
 						<animation effect="slide" end="0,675" time="0" reversible="false" condition="Container(211).Position(9)">Conditional</animation>
 						<top>10</top>
 						<right>10</right>
-						<width>400</width>
-						<height>75</height>
+						<width>480</width>
+						<height>110</height>
 						<align>right</align>
 						<onleft>200</onleft>
 						<onright>200</onright>
 						<orientation>horizontal</orientation>
 						<!-- Move up -->
 						<control type="button" id="101">
-							<height>75</height>
-							<width>50</width>
-							<font>Material26</font>
+							<height>110</height>
+							<width>82</width>
+							<font>Material36</font>
 							<textcolor>white</textcolor>
 							<focusedcolor>$VAR[AccentColor]</focusedcolor>
 							<selectedcolor>white</selectedcolor>
@@ -210,9 +210,9 @@
 						</control>
 						<!-- Move down -->
 						<control type="button" id="102">
-							<height>75</height>
-							<width>50</width>
-							<font>Material26</font>
+							<height>110</height>
+							<width>82</width>
+							<font>Material36</font>
 							<textcolor>white</textcolor>
 							<focusedcolor>$VAR[AccentColor]</focusedcolor>
 							<selectedcolor>white</selectedcolor>
@@ -229,9 +229,9 @@
 						</control>
 						<!-- Add -->
 						<control type="button" id="103">
-							<height>75</height>
-							<width>50</width>
-							<font>Material26</font>
+							<height>110</height>
+							<width>82</width>
+							<font>Material36</font>
 							<textcolor>white</textcolor>
 							<focusedcolor>$VAR[AccentColor]</focusedcolor>
 							<selectedcolor>white</selectedcolor>
@@ -247,9 +247,9 @@
 						</control>
 						<!-- Change -->
 						<control type="button" id="104">
-							<height>75</height>
-							<width>50</width>
-							<font>Material26</font>
+							<height>110</height>
+							<width>82</width>
+							<font>Material36</font>
 							<textcolor>white</textcolor>
 							<focusedcolor>$VAR[AccentColor]</focusedcolor>
 							<selectedcolor>white</selectedcolor>
@@ -265,9 +265,9 @@
 						</control>
 						<!-- Delete -->
 						<control type="button" id="108">
-							<height>75</height>
-							<width>50</width>
-							<font>Material26</font>
+							<height>110</height>
+							<width>82</width>
+							<font>Material36</font>
 							<textcolor>white</textcolor>
 							<focusedcolor>$VAR[AccentColor]</focusedcolor>
 							<selectedcolor>white</selectedcolor>
@@ -285,7 +285,7 @@
 				</control>
 				<!-- Button -->
 				<control type="grouplist" id="200">
-					<height>50</height>
+					<height>86</height>
 					<width>100%</width>
 					<orientation>horizontal</orientation>
 					<itemgap>5</itemgap>
@@ -293,13 +293,13 @@
 					<onright>102</onright>
 					<onleft>101</onleft>
 					<control type="button" id="201">
-						<include>DarkGreyButton</include>
+						<include>LargeDialogButton</include>
 						<label>$LOCALIZE[15067]</label>
 						<onclick>close</onclick>
 						<onup>SetFocus(100)</onup>
 					</control>
 					<control type="button" id="202">
-						<include>DarkGreyButton</include>
+						<include>LargeDialogButton</include>
 						<label>$LOCALIZE[31248]</label>
 						<onclick>SetProperty(DoNotKillProperties,1,home)</onclick>
 						<onclick>close</onclick>

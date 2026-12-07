@@ -18,17 +18,17 @@
 			<include>Dialog_PopupOpenClose</include>
 			<centerleft>50%</centerleft>
 			<centertop>50%</centertop>
-			<width>800</width>
-			<height max="940">auto</height>
+			<width>1700</width>
+			<height max="1220">auto</height>
 			<orientation>vertical</orientation>
-			<itemgap>20</itemgap>
+			<itemgap>30</itemgap>
 			<align>center</align>
 			<!-- headline -->
 			<control id="1" type="label">
 				<centerleft>50%</centerleft>
 				<width>100%</width>
-				<height>26</height>
-				<font>Med28</font>
+				<height>78</height>
+				<font>SettingsDialogFont</font>
 				<scroll>false</scroll>
 				<align>center</align>
 				<aligny>top</aligny>
@@ -37,8 +37,8 @@
 			<control type="textbox">
 				<centerleft>50%</centerleft>
 				<width>100%</width>
-				<height max="760">auto</height>
-				<font>PopUpText</font>
+				<height max="940">auto</height>
+				<font>Reg37</font>
 				<autoscroll>false</autoscroll>
 				<align>center</align>
 				<aligny>top</aligny>
@@ -49,7 +49,7 @@
 			<!-- progress -->
 			<control type="progress" id="20">
 				<width>100%</width>
-				<height>10</height>
+				<height>14</height>
 				<texturebg colordiffuse="black" border="2">common/white.jpg</texturebg>
 				<lefttexture></lefttexture>
 				<midtexture colordiffuse="$VAR[AccentColor]" border="2">common/white.jpg</midtexture>
@@ -57,27 +57,27 @@
 			</control>
 			<!-- Button -->
 			<control type="grouplist" id="100">
-				<height>50</height>
+				<height>86</height>
 				<width>100%</width>
 				<orientation>horizontal</orientation>
-				<itemgap>5</itemgap>
+				<itemgap>14</itemgap>
 				<align>center</align>
 				<onright>noop</onright>
 				<onleft>noop</onleft>
 				<control type="button" id="11">
-					<include>DarkGreyButton</include>
+					<include>LargeDialogButton</include>
 					<label>$LOCALIZE[15067]</label>
 					<onup>PageUp(3000)</onup>
 					<ondown>PageDown(3000)</ondown>
 				</control>
 				<control type="button" id="10">
-					<include>DarkGreyButton</include>
+					<include>LargeDialogButton</include>
 					<label>$LOCALIZE[15067]</label>
 					<onup>PageUp(3000)</onup>
 					<ondown>PageDown(3000)</ondown>
 				</control>
 				<control type="button" id="12">
-					<include>DarkGreyButton</include>
+					<include>LargeDialogButton</include>
 					<label>$LOCALIZE[15067]</label>
 					<onup>PageUp(3000)</onup>
 					<ondown>PageDown(3000)</ondown>

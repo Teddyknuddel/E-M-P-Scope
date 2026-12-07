@@ -21,15 +21,15 @@
 					<top>-10</top>
 					<left>-10</left>
 					<width>1</width>
-					<height>750</height>
+					<height>1200</height>
 					<pagecontrol>17</pagecontrol>
 					<onup>noop</onup>
 					<onleft>100</onleft>
 					<onright>100</onright>
 					<ondown>100</ondown>
 					<scrolltime>0</scrolltime>
-					<itemlayout height="50"/>
-					<focusedlayout height="50"/>
+					<itemlayout height="80"/>
+					<focusedlayout height="80"/>
 				</control>
 				<include content="DiffuseMask">
 					<param name="visible">!VideoPlayer.IsFullscreen + !Window.IsVisible(1113)</param>
@@ -38,16 +38,16 @@
 					<include>Dialog_PopupOpenClose</include>
 					<centerleft>50%</centerleft>
 					<include content="ParamWidth" condition="!Window.IsVisible(subtitlesearch) + !Window.IsVisible(osdsubtitlesettings) + !Window.IsVisible(osdaudiosettings)">
-						<param name="width" value="600"/>
+						<param name="width" value="1360"/>
 					</include>
 					<include content="ParamWidth" condition="Window.IsVisible(subtitlesearch)">
-						<param name="width" value="1000"/>
+						<param name="width" value="1860"/>
 					</include>
 					<include content="ParamWidth" condition="!Window.IsVisible(subtitlesearch) + [Window.IsVisible(osdsubtitlesettings) | Window.IsVisible(osdaudiosettings)]">
-						<param name="width" value="800"/>
+						<param name="width" value="1660"/>
 					</include>
 					<centertop>50%</centertop>
-					<height>982</height>
+					<height>1480</height>
 					<control type="grouplist">
 						<orientation>vertical</orientation>
 						<height>auto</height>
@@ -64,19 +64,19 @@
 						<control type="group">
 							<visible>!String.IsEmpty(Control.GetLabel(1))</visible>
 							<width>100%</width>
-							<height>50</height>
+							<height>80</height>
 							<control type="image">
 								<width>100%</width>
-								<height>50</height>
+								<height>80</height>
 								<texture border="65,10,65,10" colordiffuse="context_color">dialogs/context/middle.png</texture>
 							</control>
 							<control type="label">
 								<width>100%</width>
-								<height>50</height>
+								<height>80</height>
 								<align>left</align>
 								<aligny>center</aligny>
 								<textoffsetx>80</textoffsetx>
-								<font>Med22</font>
+								<font>Med40</font>
 								<textcolor>disabled</textcolor>
 								<shadowcolor>text_shadow</shadowcolor>
 								<scroll>true</scroll>
@@ -84,62 +84,92 @@
 							</control>
 						</control>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="0"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="1"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="2"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="3"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="4"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="5"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="6"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="7"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="8"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="9"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="10"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="11"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="12"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="13"/>
 						</include>
 						<include content="SmallSelectDialogItem">
+							<param name="height" value="80"/>
+							<param name="font" value="Med36"/>
 							<param name="id" value="14"/>
 						</include>
 						<control type="group">
 							<width>100%</width>
-							<height>60</height>
+							<height>96</height>
 							<control type="image">
 								<width>100%</width>
-								<height>60</height>
+								<height>96</height>
 								<texture border="65,10,65,10" colordiffuse="context_color">dialogs/context/middle.png</texture>
 							</control>
 							<control type="grouplist" id="100">
 								<top>6</top>
 								<width>100%</width>
-								<height>50</height>
+								<height>80</height>
 								<align>center</align>
 								<onright>noop</onright>
 								<onleft>noop</onleft>
@@ -147,9 +177,11 @@
 								<orientation>horizontal</orientation>
 								<itemgap>4</itemgap>
 								<control type="button" id="101">
-									<height>50</height>
+									<height>80</height>
 									<include content="LightGreyButton">
 										<param name="align-left" value="false"/>
+										<param name="height" value="80"/>
+										<param name="font" value="Med36"/>
 									</include>
 									<onup>SetFocus(3)</onup>
 									<label>$INFO[Control.GetLabel(5)]</label>
@@ -157,9 +189,11 @@
 									<visible>Control.IsVisible(5)</visible>
 								</control>
 								<control type="button" id="102">
-									<height>50</height>
+									<height>80</height>
 									<include content="LightGreyButton">
 										<param name="align-left" value="false"/>
+										<param name="height" value="80"/>
+										<param name="font" value="Med36"/>
 									</include>
 									<label>$LOCALIZE[222]</label>
 									<onclick condition="!Window.IsVisible(movieinformation)">SendClick(7)</onclick>
@@ -186,36 +220,36 @@
 					<include condition="!String.StartsWith(System.AddonVersion(script.skinshortcuts),3.) | String.IsEmpty(Window(home).Property(skinshortcuts-picker))">Dialog_PopupOpenClose</include>
 					<centerleft>50%</centerleft>
 					<centertop>50%</centertop>
-					<width>1000</width>
-					<height max="940">auto</height>
+					<width>1720</width>
+					<height max="1280">auto</height>
 					<orientation>vertical</orientation>
-					<itemgap>20</itemgap>
+					<itemgap>28</itemgap>
 					<align>center</align>
 					<!-- edit -->
 					<control type="group">
-						<height>50</height>
+						<height>86</height>
 						<control type="label">
 							<width>100%</width>
-							<height>48</height>
-							<font>Reg24</font>
+							<height>76</height>
+							<font>Med40</font>
 							<aligny>center</aligny>
 							<textoffsetx>5</textoffsetx>
 							<textcolor>text_headline</textcolor>
 							<label>$INFO[Control.GetLabel(1)]</label>
 						</control>
-						<include>GreenBar</include>
+						<include content="GreenBar"><param name="top" value="74"/></include>
 					</control>
 					<control type="group">
-						<height>695</height>
+						<height>1010</height>
 						<control type="image">
-							<height>695</height>
+							<height>1010</height>
 							<texture colordiffuse="panel_background">common/white.jpg</texture>
 							<aspectratio>stretch</aspectratio>
 						</control>
 						<control type="list" id="6">
 							<centerleft>50%</centerleft>
 							<top>10</top>
-							<height>675</height>
+							<height>990</height>
 							<onup>noop</onup>
 							<onleft>200</onleft>
 							<onright condition="Integer.IsGreater(Container(6).NumItems,6)">60</onright>
@@ -223,71 +257,71 @@
 							<ondown>200</ondown>
 							<pagecontrol>60</pagecontrol>
 							<scrolltime>200</scrolltime>
-							<itemlayout height="75" width="1000">
+							<itemlayout height="110" width="1720">
 								<control type="image">
-									<height>75</height>
-									<width>75</width>
+									<height>110</height>
+									<width>110</width>
 									<left>10</left>
 									<bordersize>5</bordersize>
 									<texture background="true">$VAR[SelectDialogIcon]</texture>
 									<aspectratio>keep</aspectratio>
 								</control>
 								<control type="label">
-									<height>45</height>
+									<height>68</height>
 									<centertop>50%</centertop>
 									<right>20</right>
-									<left>100</left>
+									<left>144</left>
 									<aligny>center</aligny>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<textcolor>panel_textcolor</textcolor>
 									<label>$INFO[ListItem.Label]</label>
 								</control>
 								<control type="label">
-									<height>45</height>
+									<height>68</height>
 									<centertop>50%</centertop>
 									<right>30</right>
-									<left>100</left>
+									<left>144</left>
 									<aligny>center</aligny>
 									<align>right</align>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<wrapmultiline>false</wrapmultiline>
 									<textcolor>panel_textcolor2</textcolor>
 									<label>$INFO[ListItem.Label2]</label>
 								</control>
 							</itemlayout>
-							<focusedlayout height="75" width="1000">
+							<focusedlayout height="110" width="1720">
 								<control type="image">
 									<width>100%</width>
-									<height>75</height>
+									<height>110</height>
 									<texture colordiffuse="panel_focus">common/white.jpg</texture>
 									<visible>Control.HasFocus(6)</visible>
 								</control>
 								<control type="image">
-									<height>75</height>
-									<width>75</width>
+									<height>110</height>
+									<width>110</width>
 									<left>10</left>
 									<bordersize>5</bordersize>
 									<texture background="true">$VAR[SelectDialogIcon]</texture>
 									<aspectratio>keep</aspectratio>
 								</control>
 								<control type="label">
-									<height>45</height>
+									<height>68</height>
 									<centertop>50%</centertop>
 									<right>20</right>
-									<left>100</left>
+									<left>144</left>
 									<aligny>center</aligny>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<textcolor>panel_textcolor</textcolor>
 									<label>$INFO[ListItem.Label]</label>
 								</control>
 								<control type="label">
-									<height>45</height>
+									<height>68</height>
 									<centertop>50%</centertop>
 									<right>30</right>
-									<left>100</left>
+									<left>144</left>
 									<aligny>center</aligny>
 									<align>right</align>
-									<font>Reg24</font>
+									<font>Med40</font>
 									<textcolor>panel_textcolor2</textcolor>
 									<label>$INFO[ListItem.Label2]</label>
 								</control>
@@ -297,7 +331,7 @@
 							<right>0</right>
 							<top>0</top>
 							<bottom>0</bottom>
-							<width>4</width>
+							<width>8</width>
 							<onup>60</onup>
 							<ondown>60</ondown>
 							<onleft>6</onleft>
@@ -310,7 +344,7 @@
 						</control>
 					</control>
 					<control type="grouplist" id="200">
-						<height>50</height>
+						<height>86</height>
 						<width>100%</width>
 						<orientation>horizontal</orientation>
 						<itemgap>5</itemgap>
@@ -318,12 +352,12 @@
 						<onright>noop</onright>
 						<onleft>noop</onleft>
 						<control type="button" id="5">
-							<include>DarkGreyButton</include>
+							<include>LargeDialogButton</include>
 							<onup>SetFocus(6)</onup>
 							<visible>!String.IsEmpty(Control.GetLabel(5))</visible>
 						</control>
 						<control type="button" id="7">
-							<include>DarkGreyButton</include>
+							<include>LargeDialogButton</include>
 							<label>$LOCALIZE[222]</label>
 							<onup>SetFocus(6)</onup>
 						</control>
