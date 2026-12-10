@@ -125,8 +125,14 @@ def openembyconhub(params):
                     home.setProperty(prop, "true")
                 else:
                     home.clearProperty(prop)
-            xbmc.executebuiltin(f"ActivateWindow(videos,{_library_url(home, library_id, kind, 'all')},return)")
+            path = _library_url(home, library_id, kind, 'all')
+            if params.get('legacy') == '1':
+                xbmc.executebuiltin(f"ReplaceWindow(videos,{path})")
+            else:
+                xbmc.executebuiltin(f"ActivateWindow(videos,{path},return)")
             return
+    if params.get('legacy') == '1':
+        return
     home.setProperty("TagHubNr", index)
     xbmc.executebuiltin("ActivateWindow(1131)")
 
