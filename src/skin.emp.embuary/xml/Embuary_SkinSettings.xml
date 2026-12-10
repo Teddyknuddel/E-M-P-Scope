@@ -33,7 +33,14 @@
 			<enable>!Skin.HasSetting(HomePanelLayout)</enable>
 			<label>$LOCALIZE[31254]</label>
 		</control>
-    		<!-- Favoriten-Ansicht Switch -->
+    		<control type="radiobutton" id="$PARAM[id]43">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31300]: $LOCALIZE[31198]</label>
+			<selected>Skin.HasSetting(EmpScopeHideMyMediaTitles)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeHideMyMediaTitles)</onclick>
+			<enable>!Skin.HasSetting(HideMainMenu) + !Skin.HasSetting(HomePanelLayout)</enable>
+		</control>
+		<!-- Favoriten-Ansicht Switch -->
 		<control type="button" id="04">
     			<include>LargeSettingsButton</include>
     			<label>$LOCALIZE[31906]</label>

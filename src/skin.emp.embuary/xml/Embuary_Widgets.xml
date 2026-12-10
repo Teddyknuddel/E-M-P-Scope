@@ -767,6 +767,7 @@
 	<include name="WidgetMainMenu">
 		<param name="widget_size">Large</param>
 		<param name="headline">$LOCALIZE[416]</param>
+		<param name="labels_visible">true</param>
 		<definition>
 			<control type="group" id="$PARAM[id]1">
 				<visible>!Skin.HasSetting(HideMainMenu)</visible>
@@ -799,6 +800,7 @@
 							<left>70</left>
 							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="MainMenuLayout">
+								<param name="labels_visible" value="$PARAM[labels_visible]" />
 								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="false" />
@@ -814,6 +816,7 @@
 							<left>70</left>
 							<top>WidgetPixel64$PARAM[widget_size]</top>
 							<include content="MainMenuLayout">
+								<param name="labels_visible" value="$PARAM[labels_visible]" />
 								<param name="widget_size" value="$PARAM[widget_size]" />
 								<param name="mainlabel" value="$PARAM[mainlabel]" />
 								<param name="focused" value="true" />

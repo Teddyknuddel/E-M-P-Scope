@@ -48,6 +48,7 @@
 				<param name="id" value="11"/>
 			</include>
 			<include content="WidgetMainMenu">
+				<param name="labels_visible" value="!Skin.HasSetting(EmpScopeHideMyMediaTitles)" />
 				<param name="id" value="100"/>
 				<param name="onup" value="6666"/>
 				<param name="ondown" value="101"/>
