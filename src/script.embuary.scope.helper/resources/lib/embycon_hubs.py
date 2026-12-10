@@ -140,7 +140,7 @@ def openembyconhub(params):
 def _library_url(home, library_id, kind, tab):
     media_type = "boxsets" if tab == "collections" else kind
     item_type = {"boxsets": "Boxset", "movies": "Movie", "tvshows": "Series"}[media_type]
-    fields = ["ParentId=" + quote(library_id, safe=""), "Recursive=true", "IncludeItemTypes=" + item_type,
+    fields = (["ParentId=" + quote(library_id, safe="")] if library_id != "all" else []) + ["Recursive=true", "IncludeItemTypes=" + item_type,
               "IsVirtualUnaired=false", "IsMissing=false", "Fields={field_filters}", "ImageTypeLimit=1"]
     if tab == "unplayed":
         fields.append("Filters=IsUnplayed")
@@ -254,3 +254,21 @@ def editembyconhub(_params):
         xbmc.log(f"E.M.P. Scope: EmbyCon hub layout could not be saved or read ({type(error).__name__})", xbmc.LOGWARNING)
         dialog.ok(title, _skin_text(31999))
 
+
+def openalllibrary(params):
+    kind = params.get("kind")
+    if kind not in ("movies", "tvshows"):
+        return
+    home = xbmcgui.Window(10000)
+    if any(lib and lib[1] == kind for lib in (_library(home, str(i)) for i in range(30))):
+        home.setProperty(PREFIX + ".LibraryId", "all")
+        home.setProperty(PREFIX + ".LibraryKind", kind)
+        for tab in ("unplayed", "genres", "collections"):
+            home.setProperty(PREFIX + ".LibraryMenu." + tab, "true" if tab in OPTIONS[kind][0] else "")
+        path = _library_url(home, "all", kind, "all")
+    else:
+        path = f"videodb://{kind}/titles/"
+    if params.get("legacy") == "1":
+        xbmc.executebuiltin(f"ReplaceWindow(videos,{path})")
+    else:
+        xbmc.executebuiltin(f"ActivateWindow(videos,{path},return)")

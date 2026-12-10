@@ -15,7 +15,7 @@
 		<label2/>
 		<thumb/>
 		<icon>$VAR[MainMenuMovieHubIcon]</icon>
-		<action>ActivateWindow(1120,return)</action>
+		<action>RunScript(script.embuary.scope.helper,action=openalllibrary,kind=movies)</action>
 		<visible>[Library.HasContent(movies)
 		| [System.HasAddon(plugin.video.embycon) + [
 		String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),movies)
@@ -65,7 +65,7 @@
 		<label2/>
 		<icon>$VAR[MainMenuTVShowHubIcon]</icon>
 		<thumb/>
-		<action>ActivateWindow(1121,return)</action>
+		<action>RunScript(script.embuary.scope.helper,action=openalllibrary,kind=tvshows)</action>
 		<visible>[Library.HasContent(tvshows)
 		| [System.HasAddon(plugin.video.embycon) + [
 		String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),tvshows)
@@ -745,3 +745,5 @@
 		<visible>System.Platform.Android</visible>
 	</shortcut>
 </shortcuts>
+
+

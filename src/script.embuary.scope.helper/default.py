@@ -9,7 +9,7 @@ import xbmcaddon
 from resources.lib.helper import *
 from resources.lib.utils import *
 from resources.lib.cinema_mode import *
-from resources.lib.embycon_hubs import editembyconhub, openembyconhub, openembyconlibrarytab
+from resources.lib.embycon_hubs import editembyconhub, openembyconhub, openembyconlibrarytab, openalllibrary
 
 ########################
 
@@ -47,8 +47,9 @@ class Main:
             util = globals()[self.action]
             util(self.params)
         else:
-            DIALOG.ok("Fehler", f"Ungültige Aktion: {self.action}")
+            DIALOG.ok("Fehler", f"Ung�ltige Aktion: {self.action}")
 
 if __name__ == '__main__':
     Main()
+
 
