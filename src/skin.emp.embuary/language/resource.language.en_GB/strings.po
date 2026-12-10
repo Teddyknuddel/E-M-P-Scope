@@ -2548,3 +2548,58 @@ msgstr "Emby TV show genres"
 msgctxt "#31994"
 msgid "Big list"
 msgstr ""
+
+msgctxt "#31995"
+msgid "Customize individual EmbyCon hubs"
+msgstr "Customize individual EmbyCon hubs"
+
+msgctxt "#31996"
+msgid "No EmbyCon movie, TV show or music library is available."
+msgstr "No EmbyCon movie, TV show or music library is available."
+
+msgctxt "#31997"
+msgid "Empty"
+msgstr "Empty"
+
+msgctxt "#31998"
+msgid "Use shared defaults"
+msgstr "Use shared defaults"
+
+msgctxt "#31999"
+msgid "The hub settings could not be saved or read."
+msgstr "The hub settings could not be saved or read."
+
+
+msgctxt "#31880"
+msgid "Optional library tabs"
+msgstr "Optional library tabs"
+
+
+msgctxt "#31881"
+msgid "Now in cinemas"
+msgstr "Now in cinemas"
+
+
+msgctxt "#31882"
+msgid "Coming to cinemas"
+msgstr "Coming to cinemas"
+
+
+msgctxt "#31883"
+msgid "Airing today (original broadcast)"
+msgstr "Airing today (original broadcast)"
+
+
+msgctxt "#31884"
+msgid "Upcoming broadcasts (original broadcast)"
+msgstr "Upcoming broadcasts (original broadcast)"
+
+
+msgctxt "#31885"
+msgid "All titles"
+msgstr "All titles"
+
+
+msgctxt "#31886"
+msgid "Unwatched"
+msgstr "Unwatched"

@@ -399,6 +399,54 @@
 	</include>
 	<!-- Defaults -->
 	<include name="HeaderDefault">
+		<control type="button" id="6630">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31885]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=all)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId))</visible>
+		</control>
+		<control type="button" id="6631">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31886]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=unplayed)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryMenu.unplayed),true)</visible>
+		</control>
+		<control type="button" id="6632">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[135]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=genres)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady] + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryMenu.genres),true)</visible>
+		</control>
+		<control type="button" id="6633">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31169]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=collections)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.Contains(Container.FolderPath,empscope_library=movies) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),movies) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryMenu.collections),true)</visible>
+		</control>
+		<control type="button" id="6634">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31881]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=now_playing)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.Contains(Container.FolderPath,empscope_library=movies) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),movies) + System.HasAddon(script.embuary.scope.info) + Skin.HasSetting(EmpScopeLibraryNowPlaying)</visible>
+		</control>
+		<control type="button" id="6635">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31882]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=upcoming)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.Contains(Container.FolderPath,empscope_library=movies) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),movies) + System.HasAddon(script.embuary.scope.info) + Skin.HasSetting(EmpScopeLibraryUpcoming)</visible>
+		</control>
+		<control type="button" id="6636">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31883]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=airing_today)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.Contains(Container.FolderPath,empscope_library=tvshows) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),tvshows) + System.HasAddon(script.embuary.scope.info) + Skin.HasSetting(EmpScopeLibraryAiringToday)</visible>
+		</control>
+		<control type="button" id="6637">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[31884]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=on_the_air)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + String.Contains(Container.FolderPath,empscope_library=tvshows) + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),tvshows) + System.HasAddon(script.embuary.scope.info) + Skin.HasSetting(EmpScopeLibraryOnTheAir)</visible>
+		</control>
 		<control type="button" id="6600">
 			<include>HeaderButton</include>
 			<label>$LOCALIZE[31000]</label>

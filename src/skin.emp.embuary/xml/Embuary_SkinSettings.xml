@@ -283,12 +283,51 @@
 			<label>$LOCALIZE[31283]</label>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
 		</control>
+		<control type="button" id="$PARAM[id]27">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31995]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=editembyconhub)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon)</visible>
+		</control>
 		<control type="radiobutton" id="$PARAM[id]26">
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.ToggleSetting(HideEmbyConLabel)</onclick>
 			<selected>!Skin.HasSetting(HideEmbyConLabel)</selected>
 			<label>$LOCALIZE[31085]</label>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
+		</control>
+		<include content="SkinSettingsHeadlineLabel">
+			<param name="id" value="$PARAM[id]28"/>
+			<param name="label" value="$LOCALIZE[31880]"/>
+			<param name="visible" value="System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)"/>
+		</include>
+		<control type="radiobutton" id="$PARAM[id]29">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31881]</label>
+			<selected>Skin.HasSetting(EmpScopeLibraryNowPlaying)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeLibraryNowPlaying)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)</visible>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]30">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31882]</label>
+			<selected>Skin.HasSetting(EmpScopeLibraryUpcoming)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeLibraryUpcoming)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)</visible>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]31">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31883]</label>
+			<selected>Skin.HasSetting(EmpScopeLibraryAiringToday)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeLibraryAiringToday)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)</visible>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]32">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31884]</label>
+			<selected>Skin.HasSetting(EmpScopeLibraryOnTheAir)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeLibraryOnTheAir)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)</visible>
 		</control>
 	</include>
 

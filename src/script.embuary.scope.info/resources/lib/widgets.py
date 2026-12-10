@@ -366,13 +366,17 @@ def tv_listing(call=None,page=1,pages=1):
 def _listing(directory, call, page, pages):
     route = '%s_listing' % directory
     category = _dict_match('name', INDEX_MENU[directory]['menu'], 'call', call)
+    # Keep the library navigation context when paging through a discovery tab.
+    library = {'movie': 'movies', 'tv': 'tvshows'}[directory]
+    library_suffix = ('?empscope_library=' + library
+                      if plugin.args.get('empscope_library') == [library] else '')
 
     if _previouspage(page):
         li_item = ListItem(ADDON.getLocalizedString(32056))
         li_item.setArt(DEFAULT_ART)
         li_item.setProperty('SpecialSort', 'top')
         xbmcplugin.addDirectoryItem(plugin.handle,
-                         plugin.url_for(eval(route), call, int(page)-1),
+                         plugin.url_for(eval(route), call, int(page)-1) + library_suffix,
                          li_item, True)
 
     if not call:
@@ -401,7 +405,7 @@ def _listing(directory, call, page, pages):
         li_item.setArt(DEFAULT_ART)
         li_item.setProperty('SpecialSort', 'bottom')
         xbmcplugin.addDirectoryItem(plugin.handle,
-                         plugin.url_for(eval(route), call, int(page)+1),
+                         plugin.url_for(eval(route), call, int(page)+1) + library_suffix,
                          li_item, True)
 
     _sortmethods()

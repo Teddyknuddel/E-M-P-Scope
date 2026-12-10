@@ -9,6 +9,7 @@ import xbmcaddon
 from resources.lib.helper import *
 from resources.lib.utils import *
 from resources.lib.cinema_mode import *
+from resources.lib.embycon_hubs import editembyconhub, openembyconhub, openembyconlibrarytab
 
 ########################
 

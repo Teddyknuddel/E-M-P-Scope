@@ -1159,9 +1159,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),boxsets)">SetProperty(TagHubNr,0,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,0,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=0)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=0)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.0.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.0.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-0-name-var-embyconlabel</property>
@@ -1190,9 +1189,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),boxsets)">SetProperty(TagHubNr,1,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,1,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=1)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=1)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.1.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.1.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-1-name-var-embyconlabel</property>
@@ -1221,9 +1219,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),boxsets)">SetProperty(TagHubNr,2,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,2,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=2)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=2)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.2.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.2.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-2-name-var-embyconlabel</property>
@@ -1252,9 +1249,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),boxsets)">SetProperty(TagHubNr,3,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,3,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=3)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=3)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.3.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.3.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-3-name-var-embyconlabel</property>
@@ -1283,9 +1279,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),boxsets)">SetProperty(TagHubNr,4,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,4,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=4)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=4)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.4.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.4.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-4-name-var-embyconlabel</property>
@@ -1314,9 +1309,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),boxsets)">SetProperty(TagHubNr,5,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,5,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=5)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=5)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.5.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.5.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-5-name-var-embyconlabel</property>
@@ -1345,9 +1339,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),boxsets)">SetProperty(TagHubNr,6,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,6,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=6)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=6)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.6.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.6.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-6-name-var-embyconlabel</property>
@@ -1376,9 +1369,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),boxsets)">SetProperty(TagHubNr,7,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,7,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=7)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=7)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.7.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.7.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-7-name-var-embyconlabel</property>
@@ -1407,9 +1399,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),boxsets)">SetProperty(TagHubNr,8,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,8,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=8)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=8)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.8.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.8.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-8-name-var-embyconlabel</property>
@@ -1438,9 +1429,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),boxsets)">SetProperty(TagHubNr,9,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,9,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=9)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=9)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.9.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.9.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-9-name-var-embyconlabel</property>
@@ -1469,9 +1459,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),boxsets)">SetProperty(TagHubNr,10,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,10,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=10)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=10)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.10.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.10.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-10-name-var-embyconlabel</property>
@@ -1500,9 +1489,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),boxsets)">SetProperty(TagHubNr,11,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,11,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=11)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=11)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.11.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.11.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-11-name-var-embyconlabel</property>
@@ -1531,9 +1519,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),boxsets)">SetProperty(TagHubNr,12,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,12,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=12)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=12)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.12.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.12.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-12-name-var-embyconlabel</property>
@@ -1562,9 +1549,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),boxsets)">SetProperty(TagHubNr,13,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,13,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=13)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=13)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.13.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.13.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-13-name-var-embyconlabel</property>
@@ -1593,9 +1579,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),boxsets)">SetProperty(TagHubNr,14,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,14,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=14)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=14)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.14.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.14.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-14-name-var-embyconlabel</property>
@@ -1624,9 +1609,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),boxsets)">SetProperty(TagHubNr,15,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,15,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=15)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=15)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.15.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.15.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-15-name-var-embyconlabel</property>
@@ -1655,9 +1639,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),boxsets)">SetProperty(TagHubNr,16,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,16,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=16)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=16)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.16.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.16.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-16-name-var-embyconlabel</property>
@@ -1686,9 +1669,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),boxsets)">SetProperty(TagHubNr,17,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,17,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=17)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=17)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.17.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.17.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-17-name-var-embyconlabel</property>
@@ -1717,9 +1699,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),boxsets)">SetProperty(TagHubNr,18,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,18,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=18)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=18)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.18.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.18.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-18-name-var-embyconlabel</property>
@@ -1748,9 +1729,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),boxsets)">SetProperty(TagHubNr,19,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,19,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=19)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=19)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.19.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.19.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-19-name-var-embyconlabel</property>
@@ -1779,9 +1759,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),boxsets)">SetProperty(TagHubNr,20,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,20,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=20)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=20)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.20.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.20.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-20-name-var-embyconlabel</property>
@@ -1810,9 +1789,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),boxsets)">SetProperty(TagHubNr,21,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,21,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=21)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=21)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.21.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.21.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-21-name-var-embyconlabel</property>
@@ -1841,9 +1819,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),boxsets)">SetProperty(TagHubNr,22,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,22,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=22)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=22)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.22.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.22.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-22-name-var-embyconlabel</property>
@@ -1872,9 +1849,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),boxsets)">SetProperty(TagHubNr,23,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,23,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=23)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=23)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.23.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.23.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-23-name-var-embyconlabel</property>
@@ -1903,9 +1879,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),boxsets)">SetProperty(TagHubNr,24,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,24,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=24)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=24)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.24.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.24.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-24-name-var-embyconlabel</property>
@@ -1934,9 +1909,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),boxsets)">SetProperty(TagHubNr,25,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,25,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=25)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=25)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.25.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.25.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-25-name-var-embyconlabel</property>
@@ -1965,9 +1939,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),boxsets)">SetProperty(TagHubNr,26,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,26,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=26)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=26)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.26.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.26.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-26-name-var-embyconlabel</property>
@@ -1996,9 +1969,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),boxsets)">SetProperty(TagHubNr,27,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,27,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=27)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=27)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.27.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.27.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-27-name-var-embyconlabel</property>
@@ -2027,9 +1999,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),boxsets)">SetProperty(TagHubNr,28,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,28,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=28)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=28)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.28.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.28.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-28-name-var-embyconlabel</property>
@@ -2058,9 +2029,8 @@
 			<property name="aspectRatio">keep</property>
 			<visible>[System.HasAddon(plugin.video.embycon) + [String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),movies) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),tvshows) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),music) | String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),boxsets)]]</visible>
 			<onclick condition="true">Dialog.Close(all,true)</onclick>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),boxsets)">SetProperty(TagHubNr,29,home)</onclick>
-			<property name="path">SetProperty(TagHubNr,29,home)</property>
-			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),boxsets)">ActivateWindow(1131)</onclick>
+			<onclick condition="!String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),boxsets)">RunScript(script.embuary.scope.helper,action=openembyconhub,index=29)</onclick>
+			<property name="path">RunScript(script.embuary.scope.helper,action=openembyconhub,index=29)</property>
 			<onclick condition="String.IsEqual(Window(home).Property(plugin.video.embycon-view_item.29.type),boxsets)">ActivateWindow(videos,plugin://plugin.video.embycon/?media_type=boxsets&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.29.id)]&amp;%26IsVirtualUnaired%3dfalse%26IncludeItemTypes%3dBoxset%26CollapseBoxSetItems%3dTrue%26GroupItemsIntoCollections%3dTrue%26Recursive%3dtrue%26IsMissing%3dFalse%26Fields%3d%7bfield_filters%7d%26ImageTypeLimit%3d1%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="submenuVisibility">info-window-home-property-plugin-video-embycon-view-item-29-name-var-embyconlabel</property>
