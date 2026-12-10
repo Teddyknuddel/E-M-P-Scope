@@ -679,6 +679,7 @@
 		<value condition="String.StartsWith(Container.FolderPath,plugin://plugin.video.emby/) + String.Contains(Container.FolderPath,type=playlists)">$LOCALIZE[136]</value>
 		<value condition="String.StartsWith(Container.FolderPath,plugin://plugin.video.emby/) + String.Contains(Container.FolderPath,type=homevideos)">$LOCALIZE[31187]</value>
 		<value condition="String.StartsWith(Container.FolderPath,plugin://plugin.video.emby/) + String.Contains(Container.FolderPath,type=books)">$LOCALIZE[31262]</value>
+		<value condition="Window.IsVisible(1114) + String.Contains(Window(home).Property(ListGenres),row=library-tags)">$LOCALIZE[20459]</value>
 		<value condition="Window.IsVisible(1114)">$LOCALIZE[135]</value>
 		<value condition="Window.IsVisible(1115)">$LOCALIZE[283]</value>
 		<value condition="Window.IsVisible(1132)">$LOCALIZE[31154]</value>

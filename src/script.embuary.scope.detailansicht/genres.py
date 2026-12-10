@@ -1,5 +1,7 @@
 import re
-from urllib.request import build_opener
+from urllib.request import build_opener, Request
+from urllib.parse import urlencode
+from time import time
 
 import xbmc
 import xbmcgui
@@ -63,6 +65,8 @@ def library_facets(server, user_id, token, item_type, parent_id, tags, opener=No
     if parent_id and parent_id != "all":
         filters["ParentId"] = parent_id
     counts = Counter()
+    tag_ids = {}
+    members = {}
     seen = set()
     offset = 0
     while True:
@@ -81,25 +85,86 @@ def library_facets(server, user_id, token, item_type, parent_id, tags, opener=No
             names = {str(value.get("Name") or "").strip() if isinstance(value, dict)
                      else str(value).strip() for value in raw}
             counts.update(name for name in names if name)
+            if tags:
+                for name in names:
+                    if name:
+                        members.setdefault(name, set()).add(item_id)
+                for value in raw:
+                    if isinstance(value, dict) and value.get('Name') and value.get('Id'):
+                        tag_ids[str(value['Name']).strip().casefold()] = str(value['Id'])
         if len(items) < 200 or not new_ids:
             break
         offset += len(items)
+    if tags and emby_type == "Series":
+        episode_filters = dict(filters, IncludeItemTypes="Episode")
+        offset = 0
+        episode_seen = set()
+        while True:
+            items = read_items(server, "Users/" + user_id + "/Items", token, opener,
+                               Fields="Tags", StartIndex=offset, Limit=200, **episode_filters)
+            new_ids = 0
+            for item in items:
+                item_id = str(item.get("Id") or "")
+                if not item_id or item_id in episode_seen:
+                    continue
+                episode_seen.add(item_id)
+                new_ids += 1
+                series_id = str(item.get("SeriesId") or "")
+                if series_id not in seen:
+                    continue
+                for value in item.get("TagItems") or item.get("Tags") or []:
+                    name = str(value.get("Name") or "").strip() if isinstance(value, dict) else str(value).strip()
+                    if name:
+                        members.setdefault(name, set()).add(series_id)
+                    if isinstance(value, dict) and name and value.get("Id"):
+                        tag_ids[name.casefold()] = str(value["Id"])
+            if len(items) < 200 or not new_ids:
+                break
+            offset += len(items)
+        counts = Counter({name: len(ids) for name, ids in members.items()})
     artwork = {}
     if tags:
-        for scope in (parent_id, "") if parent_id and parent_id != "all" else ("",):
+        # /Tags returns Name and Id, not image metadata.
+        try:
+            for entity in read_items(server, "Tags", token, opener, UserId=user_id, Recursive="true"):
+                name = str(entity.get("Name") or "").strip()
+                entity_id = str(entity.get("Id") or "")
+                if name and entity_id:
+                    tag_ids.setdefault(name.casefold(), entity_id)
+        except (OSError, ValueError, RuntimeError):
+            pass
+        ids = {tag_ids[name.casefold()]: name.casefold() for name in counts
+               if re.fullmatch(r"[A-Za-z0-9_-]+", tag_ids.get(name.casefold(), ""))}
+        try:
+            for entity in read_items(server, "Items", token, opener, UserId=user_id,
+                                     Ids=",".join(ids), EnableImages="true", ImageTypeLimit=1) if ids else []:
+                entity_id = str(entity.get("Id") or "")
+                image_tag = (entity.get("ImageTags") or {}).get("Primary")
+                if entity_id in ids and image_tag:
+                    artwork[ids[entity_id]] = primary_image(server, entity_id, image_tag, 960)
+        except (OSError, ValueError, RuntimeError):
+            pass
+        # Some server versions omit tag entities from the regular Items query.
+        # Probe original artwork by ID; the response validators invalidate Kodi's cache.
+        from concurrent.futures import ThreadPoolExecutor
+        def probe(pair):
+            entity_id, name = pair
+            if name in artwork:
+                return
+            url = f"{server}/emby/Items/{entity_id}/Images/Primary?MaxWidth=960"
             try:
-                params = {"UserId": user_id, "IncludeItemTypes": emby_type,
-                          "Recursive": "true", "EnableImages": "true", "ImageTypeLimit": 1}
-                if scope:
-                    params["ParentId"] = scope
-                for entity in read_items(server, "Tags", token, opener, **params):
-                    name = str(entity.get("Name") or "").strip()
-                    entity_id = str(entity.get("Id") or "")
-                    image_tag = (entity.get("ImageTags") or {}).get("Primary")
-                    if name and re.fullmatch(r"[A-Za-z0-9_-]+", entity_id) and image_tag:
-                        artwork.setdefault(name.casefold(), primary_image(server, entity_id, image_tag, 960))
+                request = Request(url, headers={"X-Emby-Token": token}, method="HEAD")
+                with build_opener(NoRedirect()).open(request, timeout=4) as response:
+                    if not response.headers.get("Content-Type", "").startswith("image/"):
+                        return
+                    version = response.headers.get("ETag") or response.headers.get("Last-Modified") or str(int(time()))
+                    return name, url + "&" + urlencode({"v": version})
             except (OSError, ValueError, RuntimeError):
-                continue
+                return
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            for result in pool.map(probe, ids.items()):
+                if result:
+                    artwork[result[0]] = result[1]
     else:
         # Genre entities, not their member films, own the custom Emby pictures.
         # Query the unscoped catalogue as a fallback; the counted names still
@@ -113,7 +178,7 @@ def library_facets(server, user_id, token, item_type, parent_id, tags, opener=No
                 continue
     for name in sorted(counts, key=str.casefold):
         destination = embycon_content_url(media_type, "Users/{userid}/Items",
-            **({"Tags": name} if tags else {"Genres": name}),
+            **({"Ids": ",".join(sorted(members[name]))} if tags and emby_type == "Series" else {"Tags": name} if tags else {"Genres": name}),
             CollapseBoxSetItems="false", GroupItemsIntoCollections="false",
             SortBy="SortName", SortOrder="Ascending", **filters)
         yield name, counts[name], destination + "&empscope_facet=1", artwork.get(name.casefold(), "")
@@ -133,7 +198,7 @@ def open_library_facets(handle, query, tags):
             if image:
                 item.setArt({"thumb": image, "landscape": image, "poster": image})
             entries.append((destination, item, True))
-        xbmcplugin.setContent(handle, "genres")
+        xbmcplugin.setContent(handle, "tags" if tags else "genres")
         xbmcplugin.addDirectoryItems(handle, entries)
         success = True
     except (OSError, ValueError, RuntimeError):
