@@ -44,7 +44,7 @@ jobs:
 
   publish:
     name: Kodi-Dateiquelle und Release veröffentlichen
-    if: github.ref == 'refs/heads/master' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Publish E.M.P. Scope 0.1.75'))
+    if: github.ref == 'refs/heads/master' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Publish E.M.P. Scope 0.1.76'))
     needs: build
     runs-on: ubuntu-latest
     concurrency:

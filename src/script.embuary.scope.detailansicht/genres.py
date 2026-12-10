@@ -85,7 +85,22 @@ def library_facets(server, user_id, token, item_type, parent_id, tags, opener=No
             break
         offset += len(items)
     artwork = {}
-    if not tags:
+    if tags:
+        for scope in (parent_id, "") if parent_id and parent_id != "all" else ("",):
+            try:
+                params = {"UserId": user_id, "IncludeItemTypes": emby_type,
+                          "Recursive": "true", "EnableImages": "true", "ImageTypeLimit": 1}
+                if scope:
+                    params["ParentId"] = scope
+                for entity in read_items(server, "Tags", token, opener, **params):
+                    name = str(entity.get("Name") or "").strip()
+                    entity_id = str(entity.get("Id") or "")
+                    image_tag = (entity.get("ImageTags") or {}).get("Primary")
+                    if name and re.fullmatch(r"[A-Za-z0-9_-]+", entity_id) and image_tag:
+                        artwork.setdefault(name.casefold(), primary_image(server, entity_id, image_tag, 960))
+            except (OSError, ValueError, RuntimeError):
+                continue
+    else:
         # Genre entities, not their member films, own the custom Emby pictures.
         # Query the unscoped catalogue as a fallback; the counted names still
         # restrict the visible entries to the selected library and media type.
