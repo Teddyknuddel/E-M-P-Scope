@@ -295,7 +295,7 @@
 					<control type="image">
 						<width>WidgetPixel237$PARAM[widget_size]</width>
 						<height>WidgetPixel355$PARAM[widget_size]</height>
-						<texture background="true">$PARAM[icon]</texture>
+						<texture background="false">$PARAM[icon]</texture>
 						<aspectratio scalediffuse="false">stretch</aspectratio>
 					</control>
 					

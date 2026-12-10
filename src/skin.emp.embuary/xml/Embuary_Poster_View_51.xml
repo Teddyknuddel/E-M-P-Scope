@@ -21,7 +21,7 @@
 					<onleft>900</onleft>
 					<include>ScrollTime</include>
 					<orientation>vertical</orientation>
-					<preloaditems>4</preloaditems>
+					<preloaditems>1</preloaditems>
 					<defaultcontrol always="true">0</defaultcontrol>
 					<viewtype label="$LOCALIZE[20021]">panel</viewtype>
 					<pagecontrol>17</pagecontrol>

@@ -156,7 +156,7 @@
                     <onleft>900</onleft>
                     <include>ScrollTime</include>
                     <orientation>vertical</orientation>
-                    <preloaditems>4</preloaditems>
+                    <preloaditems>1</preloaditems>
                     <defaultcontrol always="true">0</defaultcontrol>
                     <viewtype label="Poster mit Beschreibung">panel</viewtype>
                     <pagecontrol>17</pagecontrol>
