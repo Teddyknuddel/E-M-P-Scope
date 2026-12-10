@@ -235,16 +235,16 @@ def editembyconhub(_params):
                 for slot in range(1, len(widgets) + 1)
             ]
             layout = {"menu": list(menu), "widgets": widget_slots}
-        actions = [_skin_text(label_id) for label_id in (31244, 31245, 186, 31998)]
+        actions = [_skin_text(label_id) for label_id in ((31244, 31245, 186, 31998) if kind == "music" else (31244, 186, 31998))]
         while True:
             action = dialog.select(name, actions)
             if action < 0:
                 return
             if action == 0:
                 _edit_slots(dialog, actions[action], layout["menu"], menu)
-            elif action == 1:
+            elif action == 1 and kind == "music":
                 _edit_slots(dialog, actions[action], layout["widgets"], widgets)
-            elif action == 2:
+            elif action == (2 if kind == "music" else 1):
                 _layout_write(path, layout)
                 return
             elif dialog.yesno(name, actions[action] + "?"):
@@ -272,3 +272,5 @@ def openalllibrary(params):
         xbmc.executebuiltin(f"ReplaceWindow(videos,{path})")
     else:
         xbmc.executebuiltin(f"ActivateWindow(videos,{path},return)")
+
+

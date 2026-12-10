@@ -95,12 +95,6 @@
 			<param name="id" value="$PARAM[id]13" />
 			<param name="label" value="$LOCALIZE[31391]" />
 		</include>
-		<control type="button" id="$PARAM[id]14">
-			<include>LargeSettingsButton</include>
-			<onclick condition="Skin.HasSetting(EmbuaryInitMessage)">Skin.ToggleSetting(EmbuaryInitMessage)</onclick>
-			<onclick>ActivateWindow(1119)</onclick>
-			<label>$LOCALIZE[31392]</label>
-		</control>
 	</include>
 
 	<!-- hubs -->
@@ -140,68 +134,12 @@
 			<selected>Skin.HasSetting(ShowCustomHub)</selected>
 			<onclick>Skin.ToggleSetting(ShowCustomHub)</onclick>
 		</control>
-		<!-- movie -->
-		<include content="SkinSettingsHeadlineLabel">
-			<param name="id" value="$PARAM[id]06" />
-			<param name="label" value="$LOCALIZE[31173]" />
-		</include>
-		<control type="button" id="$PARAM[id]07">
-			<include>LargeSettingsButton</include>
-			<label>$LOCALIZE[31244]</label>
-			<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">RunScript(script.skinshortcuts,type=manage&amp;group=moviehub)</onclick>
-		<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">Skin.SetString(EmbuarySkinSettingsReturnControl,1407)</onclick>
-		<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">RunScript(script.skinshortcuts,type=manage&amp;menu=group-moviehub)</onclick>
-		<onfocus condition="String.IsEqual(Skin.String(EmbuarySkinSettingsReturnControl),1407)">Skin.Reset(EmbuarySkinSettingsReturnControl)</onfocus>
-		</control>
-		<control type="button" id="$PARAM[id]08">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,30,home)</onclick>
-			<onclick>SetProperty(SelectorContent,MovieHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31245]</label>
-		</control>
-		<!-- tvshows -->
-		<include content="SkinSettingsHeadlineLabel">
-			<param name="id" value="$PARAM[id]09" />
-			<param name="label" value="$LOCALIZE[31172]" />
-		</include>
-		<control type="button" id="$PARAM[id]10">
-			<include>LargeSettingsButton</include>
-			<label>$LOCALIZE[31244]</label>
-			<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),2.)">RunScript(script.skinshortcuts,type=manage&amp;group=tvshowhub)</onclick>
-		<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">Skin.SetString(EmbuarySkinSettingsReturnControl,1410)</onclick>
-		<onclick condition="String.StartsWith(System.AddonVersion(script.skinshortcuts),3.)">RunScript(script.skinshortcuts,type=manage&amp;menu=group-tvshowhub)</onclick>
-		<onfocus condition="String.IsEqual(Skin.String(EmbuarySkinSettingsReturnControl),1410)">Skin.Reset(EmbuarySkinSettingsReturnControl)</onfocus>
-		</control>
-		<control type="button" id="$PARAM[id]11">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,30,home)</onclick>
-			<onclick>SetProperty(SelectorContent,TVShowHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31245]</label>
-		</control>
 		<!-- library tag hubs -->
 		<include content="SkinSettingsHeadlineLabel">
 			<param name="id" value="$PARAM[id]12" />
 			<param name="label" value="$LOCALIZE[31279]" />
 			<param name="visible" value="[Library.HasContent(movies) | Library.HasContent(tvshows)] + !String.IsEmpty(Window(home).Property(library.tags))" />
 		</include>
-		<control type="button" id="$PARAM[id]13">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,7,home)</onclick>
-			<onclick>SetProperty(SelectorContent,TagMovieHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31281]</label>
-			<visible>Library.HasContent(movies) + !String.IsEmpty(Window(home).Property(library.tags))</visible>
-		</control>
-		<control type="button" id="$PARAM[id]14">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,8,home)</onclick>
-			<onclick>SetProperty(SelectorContent,TagTVShowHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31280]</label>
-			<visible>Library.HasContent(tvshows) + !String.IsEmpty(Window(home).Property(library.tags))</visible>
-		</control>
 		<control type="button" id="$PARAM[id]15">
 			<include>LargeSettingsButton</include>
 			<onclick>SetProperty(PositionCount,13,home)</onclick>
@@ -259,22 +197,6 @@
 			<param name="label" value="$LOCALIZE[31282]" />
 			<param name="visible" value="System.HasAddon(plugin.video.embycon)" />
 		</include>
-		<control type="button" id="$PARAM[id]23">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,5,home)</onclick>
-			<onclick>SetProperty(SelectorContent,EmbyConMovieHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31281]</label>
-			<visible>System.HasAddon(plugin.video.embycon)</visible>
-		</control>
-		<control type="button" id="$PARAM[id]24">
-			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(PositionCount,6,home)</onclick>
-			<onclick>SetProperty(SelectorContent,EmbyConTVShowHubWidgets,home)</onclick>
-			<onclick>ActivateWindow(1110)</onclick>
-			<label>$LOCALIZE[31280]</label>
-			<visible>System.HasAddon(plugin.video.embycon)</visible>
-		</control>
 		<control type="button" id="$PARAM[id]25">
 			<include>LargeSettingsButton</include>
 			<onclick>SetProperty(PositionCount,6,home)</onclick>
@@ -552,16 +474,6 @@
 			<onclick condition="Skin.HasSetting(ShowRandomBackgroundImage)">Skin.ToggleSetting(ShowRandomBackgroundImage)</onclick>
 			<label>$LOCALIZE[31104]</label>
 		</control>
-		<control type="button" id="$PARAM[id]14">
-			<textcolor>$VAR[AccentColor]</textcolor>
-			<texturenofocus colordiffuse="panel_subitem">common/white.jpg</texturenofocus>
-			<include>LargeSettingsButton</include>
-			<onclick>Skin.SetImage(StaticBackgroundImage)</onclick>
-			<label>• $LOCALIZE[573]</label>
-			<label2>$INFO[Skin.String(StaticBackgroundImage)]</label2>
-			<enable>Skin.HasSetting(ShowStaticBackgroundImage)</enable>
-			<visible>Skin.HasSetting(ShowStaticBackgroundImage)</visible>
-		</control>
 		<control type="radiobutton" id="$PARAM[id]15">
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.ToggleSetting(ShowRandomBackgroundImage)</onclick>
@@ -574,7 +486,7 @@
 			<texturenofocus colordiffuse="panel_subitem">common/white.jpg</texturenofocus>
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.SetPath(RandomBackgroundImage)</onclick>
-			<label>• $LOCALIZE[573]</label>
+			<label> $LOCALIZE[573]</label>
 			<label2>$INFO[Skin.String(RandomBackgroundImage)]</label2>
 			<enable>Skin.HasSetting(ShowRandomBackgroundImage)</enable>
 			<visible>Skin.HasSetting(ShowRandomBackgroundImage)</visible>
@@ -615,25 +527,25 @@
 		</control>
 		<control type="button" id="$PARAM[id]19">
 			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(Context.1.Label,1 Ø)</onclick>
+			<onclick>SetProperty(Context.1.Label,1 �)</onclick>
 			<onclick>SetProperty(Context.1.BuiltIn,Skin.SetString(BlurRadius,1)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.2.Label,2 Ø ($LOCALIZE[571]))</onclick>
+			<onclick>SetProperty(Context.2.Label,2 � ($LOCALIZE[571]))</onclick>
 			<onclick>SetProperty(Context.2.BuiltIn,Skin.SetString(BlurRadius,2)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.3.Label,3 Ø)</onclick>
+			<onclick>SetProperty(Context.3.Label,3 �)</onclick>
 			<onclick>SetProperty(Context.3.BuiltIn,Skin.SetString(BlurRadius,3)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.4.Label,4 Ø)</onclick>
+			<onclick>SetProperty(Context.4.Label,4 �)</onclick>
 			<onclick>SetProperty(Context.4.BuiltIn,Skin.SetString(BlurRadius,4)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.5.Label,5 Ø)</onclick>
+			<onclick>SetProperty(Context.5.Label,5 �)</onclick>
 			<onclick>SetProperty(Context.5.BuiltIn,Skin.SetString(BlurRadius,5)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.6.Label,6 Ø)</onclick>
+			<onclick>SetProperty(Context.6.Label,6 �)</onclick>
 			<onclick>SetProperty(Context.6.BuiltIn,Skin.SetString(BlurRadius,6)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.7.Label,7 Ø)</onclick>
+			<onclick>SetProperty(Context.7.Label,7 �)</onclick>
 			<onclick>SetProperty(Context.7.BuiltIn,Skin.SetString(BlurRadius,7)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.8.Label,8 Ø)</onclick>
+			<onclick>SetProperty(Context.8.Label,8 �)</onclick>
 			<onclick>SetProperty(Context.8.BuiltIn,Skin.SetString(BlurRadius,8)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.9.Label,9 Ø)</onclick>
+			<onclick>SetProperty(Context.9.Label,9 �)</onclick>
 			<onclick>SetProperty(Context.9.BuiltIn,Skin.SetString(BlurRadius,9)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.10.Label,10 Ø)</onclick>
+			<onclick>SetProperty(Context.10.Label,10 �)</onclick>
 			<onclick>SetProperty(Context.10.BuiltIn,Skin.SetString(BlurRadius,10)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
 			<onclick>RunScript(script.embuary.scope.helper,action=createcontext)</onclick>
 			<enable>Skin.HasSetting(BlurEnabled)</enable>
@@ -657,7 +569,7 @@
 			<texturenofocus colordiffuse="panel_subitem">common/white.jpg</texturenofocus>
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.SetString(CustomDeviceName_label)</onclick>
-			<label>• $LOCALIZE[21899]</label>
+			<label> $LOCALIZE[21899]</label>
 			<label2>$VAR[HeaderCustomDeviceName]</label2>
 			<visible>Skin.HasSetting(CustomDeviceName)</visible>
 		</control>
@@ -788,13 +700,6 @@
 			<param name="label" value="$INFO[System.AddonTitle(plugin.video.jellyfin)]" />
 			<param name="visible" value="System.HasAddon(plugin.video.jellyfin)" />
 		</include>
-		<control type="button" id="$PARAM[id]24">
-			<include>LargeSettingsButton</include>
-			<label>$INFO[System.AddonTitle(plugin.video.jellyfin)]</label>
-			<label2>$VAR[JellyfinConnectionInfo]</label2>
-			<onclick>ActivateWindow(Videos,plugin://plugin.video.jellyfin/,return)</onclick>
-			<visible>System.HasAddon(plugin.video.jellyfin)</visible>
-		</control>
 		<control type="button" id="$PARAM[id]25">
 			<include>LargeSettingsButton</include>
 			<label>$ADDON[plugin.video.jellyfin 30618]</label>
@@ -1103,7 +1008,7 @@
     			<onclick condition="System.HasAddon(plugin.video.youtube) + !System.AddonIsEnabled(plugin.video.youtube)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=plugin.video.youtube,enable=true)</onclick>
     			<onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
     			<selected>System.AddonIsEnabled(plugin.video.youtube)</selected>
-    			<label>YouTube (Trailer - experimentell) · Lokaler Trailer wird bevorzugt gewählt</label>
+    			<label>YouTube (Trailer - experimentell) � Lokaler Trailer wird bevorzugt gew�hlt</label>
 		</control>
 		<control type="radiobutton" id="$PARAM[id]08">
     		<include>LargeSettingsButton</include>
@@ -1173,3 +1078,5 @@
 	</include>
 
 </includes>
+
+

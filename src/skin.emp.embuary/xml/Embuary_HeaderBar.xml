@@ -43,7 +43,7 @@
 					<itemgap>15</itemgap>
 					<control type="label">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include content="HeaderButton">
 							<param name="color" value="text_header_mainlabel" />
 						</include>
@@ -104,7 +104,8 @@
 					<ondown>SetFocus($PARAM[id])</ondown>
 					<onleft>900</onleft>
 					<onright>6667</onright>
-					<onback condition="Window.IsVisible(addonsettings)">1100</onback>
+					<onback condition="Window.IsVisible(MyVideoNav.xml) + String.Contains(Container.FolderPath,empscope_library=)">ActivateWindow(home)</onback>
+<onback condition="Window.IsVisible(addonsettings)">1100</onback>
 					<include>$PARAM[content]</include>
 				</control>
 				<control type="grouplist" id="6667">
@@ -118,19 +119,20 @@
 					<align>right</align>
 					<onleft>6666</onleft>
 					<ondown>SetFocus($PARAM[id])</ondown>
-					<onback condition="Window.IsVisible(addonsettings)">1100</onback>
+					<onback condition="Window.IsVisible(MyVideoNav.xml) + String.Contains(Container.FolderPath,empscope_library=)">ActivateWindow(home)</onback>
+<onback condition="Window.IsVisible(addonsettings)">1100</onback>
 					<!-- buttons -->
 					<control type="button" id="6668">
 						<font>Material24</font>
 						<include>HeaderButton</include>
-						<label></label>
+						<label>?</label>
 						<include>SearchAction</include>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
 						<visible>!Window.IsVisible(1115)</visible>
 					</control>
 					<control type="button" id="6669">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include>HeaderButton</include>
 						<onclick>SetFocus(4000)</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
@@ -153,7 +155,7 @@
 					</control>
 					<control type="button" id="6670">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include>HeaderButton</include>
 						<onclick>SetFocus(4100)</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
@@ -161,7 +163,7 @@
 					</control>
 					<control type="button" id="6672">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include>HeaderButton</include>
 						<onclick condition="Integer.IsGreater(Playlist.Length(video),1) + !Integer.IsGreater(Playlist.Length(music),1)">ActivateWindow(videoplaylist)</onclick>
 						<onclick condition="!Integer.IsGreater(Playlist.Length(video),1) + Integer.IsGreater(Playlist.Length(music),1)">ActivateWindow(musicplaylist)</onclick>
@@ -175,7 +177,7 @@
 					</control>
 					<control type="button" id="6671">
 						<font>Material22</font>
-						<label></label>
+						<label>?</label>
 						<include>HeaderButton</include>
 						<onclick>ActivateWindow(playercontrols)</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
@@ -183,7 +185,7 @@
 					</control>
 					<control type="button" id="6620">
 						<font>Material24</font>
-						<label>﨣</label>
+						<label>?</label>
 						<include>HeaderButton</include>
 						<onclick>fullscreen</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
@@ -192,7 +194,7 @@
 					<!-- info -->
 					<control type="label">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include content="HeaderButton">
 							<param name="color" value="text_header_mainlabel" />
 						</include>
@@ -200,7 +202,7 @@
 					</control>
 					<control type="label">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include content="HeaderButton">
 							<param name="color" value="text_header_mainlabel" />
 						</include>
@@ -208,7 +210,7 @@
 					</control>
 					<control type="label">
 						<font>Material24</font>
-						<label></label>
+						<label>?</label>
 						<include content="HeaderButton">
 							<param name="color" value="text_header_mainlabel" />
 						</include>
@@ -256,7 +258,7 @@
 							<control type="label">
 								<animation effect="fade" start="20" time="1000" condition="true" pulse="true">Conditional</animation>
 								<font>Material24</font>
-								<label></label>
+								<label>?</label>
 								<height>38</height>
 								<width>38</width>
 								<align>center</align>
@@ -629,3 +631,5 @@
 		</control>
 	</include>
 </includes>
+
+

@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
     <include name="Square_View_52">
-        <param name="layout">SquareLayout</param> <!-- Layout geändert -->
+        <param name="layout">SquareLayout</param> <!-- Layout ge�ndert -->
         <definition>
             <control type="group">
                 <include>Visible_OpenClose</include>
                 <visible>Control.IsVisible(52)</visible>
                 <animation effect="slide" condition="Skin.HasSetting(HidePosterLabels) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels] + ![[Integer.IsGreaterOrEqual(Container(52).CurrentItem,14) + Container.HasParent] | Integer.IsGreaterOrEqual(Container(52).CurrentItem,15) | Container(52).HasPrevious]" time="200" end="0,-53">Conditional</animation>
                 <control id="52" type="panel">
+<onback condition="Window.IsVisible(MyVideoNav.xml) + String.Contains(Container.FolderPath,empscope_library=)">ActivateWindow(home)</onback>
                     <visible>$EXP[SquareViewVisible]</visible>
                     <include>FocusBounce</include>
                     <width>auto</width>
-                    <height>2160</height> <!-- Höhe geändert -->
+                    <height>2160</height> <!-- H�he ge�ndert -->
                     <onright condition="Control.IsVisible(7000)">SetFocus(7000)</onright>
                     <onright condition="!Control.IsVisible(7000) + Control.IsVisible(17)">17</onright>
                     <onright>noop</onright>
@@ -29,13 +30,13 @@
                     <!-- Anpassung der ItemLayouts -->
                     <itemlayout condition="!Skin.HasSetting(HidePosterLabels) | !Window.IsVisible(myvideonav.xml) | $EXP[ForceLabels]" width="300" height="445">
                         <control type="group">
-                            <left>70.5</left> <!-- Position geändert -->
-                            <top>122</top>   <!-- Position geändert -->
+                            <left>70.5</left> <!-- Position ge�ndert -->
+                            <top>122</top>   <!-- Position ge�ndert -->
                             <include content="$PARAM[layout]">
                                 <param name="mainlabel" value="$PARAM[mainlabel]" />
                                 <param name="sublabel" value="$PARAM[sublabel]" />
                                 <param name="thumblabel" value="$PARAM[thumblabel]" />
-                                <!-- Weitere Parameter hier hinzufügen -->
+                                <!-- Weitere Parameter hier hinzuf�gen -->
                                 <param name="focused" value="false" />
                                 <param name="id" value="52" />
                             </include>
@@ -48,17 +49,17 @@
                             <param name="id" value="52"/>
                         </include>
                         <control type="group">
-                            <left>70.5</left> <!-- Position geändert -->
-                            <top>122</top>   <!-- Position geändert -->
+                            <left>70.5</left> <!-- Position ge�ndert -->
+                            <top>122</top>   <!-- Position ge�ndert -->
                             <include content="$PARAM[layout]">
-                                <!-- Weitere Parameter hier hinzufügen -->
+                                <!-- Weitere Parameter hier hinzuf�gen -->
                                 <param name="mainlabel" value="$PARAM[mainlabel]" />
                                 <param name="sublabel" value="$PARAM[sublabel]" />
                                 <param name="thumblabel" value="$PARAM[thumblabel]" />
-                                <!-- Weitere Parameter hier hinzufügen -->
+                                <!-- Weitere Parameter hier hinzuf�gen -->
                                 <param name="focused" value="true" />
                                 <param name="id" value="52" />
-                                <!-- Optional: visible_forced hinzufügen -->
+                                <!-- Optional: visible_forced hinzuf�gen -->
                             </include>
                         </control>
                     </focusedlayout>
@@ -68,3 +69,4 @@
         </definition>
     </include>
 </includes>
+

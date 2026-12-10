@@ -8,6 +8,7 @@
 				<visible>Control.IsVisible(51)</visible>
 				<animation effect="slide" condition="Skin.HasSetting(HidePosterLabels) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels] + ![[Integer.IsGreaterOrEqual(Container(51).CurrentItem,14) + Container.HasParent] | Integer.IsGreaterOrEqual(Container(51).CurrentItem,15) | Container(51).HasPrevious]" time="200" end="0,-53">Conditional</animation>
 				<control id="51" type="panel">
+<onback condition="Window.IsVisible(MyVideoNav.xml) + String.Contains(Container.FolderPath,empscope_library=)">ActivateWindow(home)</onback>
 					<visible>$EXP[PosterViewVisible]</visible>
 					<include>FocusBounce</include>
 					<width>auto</width>
@@ -96,3 +97,4 @@
 		</definition>
 	</include>
 </includes>
+

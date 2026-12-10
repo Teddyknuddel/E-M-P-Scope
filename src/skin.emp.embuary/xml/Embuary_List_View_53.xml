@@ -15,6 +15,7 @@
 				<visible>Control.IsVisible($PARAM[id])</visible>
 				<!-- List -->
 				<control id="$PARAM[id]" type="fixedlist">
+<onback condition="Window.IsVisible(MyVideoNav.xml) + String.Contains(Container.FolderPath,empscope_library=)">ActivateWindow(home)</onback>
 					<visible>$EXP[ListViewVisible]</visible>
 					<animation effect="slide" time="0" end="0,-120" condition="!Container.HasParent + [Integer.IsEqual(Container($PARAM[id]).NumItems,6) | Integer.IsEqual(Container($PARAM[id]).NumItems,5)]">Conditional</animation>
 					<animation effect="slide" time="0" end="0,-240" condition="!Container.HasParent + [Integer.IsEqual(Container($PARAM[id]).NumItems,4) | Integer.IsEqual(Container($PARAM[id]).NumItems,3)]">Conditional</animation>
@@ -202,3 +203,4 @@
 		</definition>
 	</include>
 </includes>
+
