@@ -179,10 +179,10 @@ def openembyconlibrarytab(params):
         path = f"plugin://script.embuary.scope.info/{section}/{tab}?empscope_library={kind}"
     elif tab in ("all", "unplayed") or (tab == "collections" and kind == "movies"):
         path = _library_url(home, library_id, kind, tab)
-    elif tab == "genres":
+    elif tab in ("genres", "tags"):
         item_type = "movie" if kind == "movies" else "tvshow"
         home.setProperty("ListGenres", "plugin://script.embuary.scope.detailansicht/?" + urlencode(
-            {"row": "genres", "item_type": item_type, "parent_id": library_id}))
+            {"row": "library-" + tab, "item_type": item_type, "parent_id": "" if library_id == "all" else library_id}))
         xbmc.executebuiltin("ActivateWindow(1114)")
         return
     else:

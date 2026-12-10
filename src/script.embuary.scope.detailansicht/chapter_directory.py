@@ -44,7 +44,10 @@ def open_directory(handle, arguments):
     query = parse_qs(arguments.lstrip("?"))
     item_id = query.get("item_id", [""])[0]
     kind = query.get("row", [""])[0]
-    if kind == "genres":
+    if kind in ("library-genres", "library-tags"):
+        from genres import open_library_facets
+        open_library_facets(handle, query, kind == "library-tags")
+    elif kind == "genres":
         from genres import open_genres
 
         open_genres(handle, query)

@@ -417,7 +417,13 @@
 			<include>HeaderButton</include>
 			<label>$LOCALIZE[135]</label>
 			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=genres)</onclick>
-			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady] + String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryMenu.genres),true)</visible>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady] + Skin.HasSetting(EmpScopeLibraryGenres)</visible>
+		</control>
+		<control type="button" id="6638">
+			<include>HeaderButton</include>
+			<label>$LOCALIZE[20459]</label>
+			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=tags)</onclick>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady]</visible>
 		</control>
 		<control type="button" id="6633">
 			<include>HeaderButton</include>
@@ -454,7 +460,7 @@
 			<label>$LOCALIZE[31000]</label>
 			<onclick>Dialog.Close(all,true)</onclick>
 			<onclick>ActivateWindow(home)</onclick>
-			<visible>!Window.Is(home)</visible>
+			<visible>!Window.Is(home) + ![Window.IsVisible(MyVideoNav.xml) + [String.Contains(Container.FolderPath,empscope_library=) | String.Contains(Container.FolderPath,empscope_facet=)]] + ![Window.IsVisible(1114) + String.Contains(Window(home).Property(ListGenres),row=library-)]</visible>
 		</control>
 		<control type="button" id="6605">
 			<include>HeaderButton</include>

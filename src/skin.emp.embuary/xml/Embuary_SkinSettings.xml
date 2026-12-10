@@ -230,6 +230,13 @@
 			<onclick>Skin.ToggleSetting(EmpScopeLibraryNowPlaying)</onclick>
 			<visible>System.HasAddon(plugin.video.embycon) + System.HasAddon(script.embuary.scope.info)</visible>
 		</control>
+		<control type="radiobutton" id="$PARAM[id]39">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[135]</label>
+			<selected>Skin.HasSetting(EmpScopeLibraryGenres)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeLibraryGenres)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon)</visible>
+		</control>
 		<control type="radiobutton" id="$PARAM[id]30">
 			<include>LargeSettingsButton</include>
 			<label>$LOCALIZE[31882]</label>

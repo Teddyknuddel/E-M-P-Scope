@@ -51,3 +51,63 @@ def open_genres(handle, query):
         xbmc.log("E.M.P. Scope: Emby-Genres konnten nicht geladen werden.", xbmc.LOGWARNING)
     finally:
         xbmcplugin.endOfDirectory(handle, succeeded=success, cacheToDisc=False)
+
+
+def library_facets(server, user_id, token, item_type, parent_id, tags, opener=None):
+    """Count distinct films or series within the selected library."""
+    from collections import Counter
+    opener = opener or build_opener(NoRedirect())
+    media_type, emby_type = ("tvshows", "Series") if item_type == "tvshow" else ("movies", "Movie")
+    filters = {"IncludeItemTypes": emby_type, "Recursive": "true",
+               "IsMissing": "false", "IsVirtualUnaired": "false"}
+    if parent_id and parent_id != "all":
+        filters["ParentId"] = parent_id
+    counts = Counter()
+    seen = set()
+    offset = 0
+    while True:
+        items = read_items(server, "Users/" + user_id + "/Items", token, opener,
+                           Fields="Tags,Genres", StartIndex=offset, Limit=200, **filters)
+        if not items:
+            break
+        new_ids = 0
+        for item in items:
+            item_id = str(item.get("Id") or "")
+            if not item_id or item_id in seen:
+                continue
+            seen.add(item_id)
+            new_ids += 1
+            raw = (item.get("TagItems") or item.get("Tags") or []) if tags else (item.get("Genres") or [])
+            names = {str(value.get("Name") or "").strip() if isinstance(value, dict)
+                     else str(value).strip() for value in raw}
+            counts.update(name for name in names if name)
+        if len(items) < 200 or not new_ids:
+            break
+        offset += len(items)
+    for name in sorted(counts, key=str.casefold):
+        destination = embycon_content_url(media_type, "Users/{userid}/Items",
+            **({"Tags": name} if tags else {"Genres": name}),
+            CollapseBoxSetItems="false", GroupItemsIntoCollections="false",
+            SortBy="SortName", SortOrder="Ascending", **filters)
+        yield name, counts[name], destination + "&empscope_facet=1"
+
+
+def open_library_facets(handle, query, tags):
+    success = False
+    try:
+        session = emby_session()
+        if not session:
+            return
+        item_type = query.get("item_type", ["movie"])[0]
+        parent_id = query.get("parent_id", [""])[0]
+        entries = []
+        for name, count, destination in library_facets(*session, item_type, parent_id, tags):
+            item = xbmcgui.ListItem(label=f"{name} ({count})", path=destination, offscreen=True)
+            entries.append((destination, item, True))
+        xbmcplugin.setContent(handle, "genres")
+        xbmcplugin.addDirectoryItems(handle, entries)
+        success = True
+    except (OSError, ValueError, RuntimeError):
+        xbmc.log("E.M.P. Scope: Library facets could not be loaded.", xbmc.LOGWARNING)
+    finally:
+        xbmcplugin.endOfDirectory(handle, succeeded=success, cacheToDisc=False)

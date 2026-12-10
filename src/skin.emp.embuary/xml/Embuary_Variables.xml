@@ -754,6 +754,7 @@
 	</variable>
 	<!-- background -->
 	<variable name="GenreListSource">
+		<value condition="String.Contains(Window(home).Property(ListGenres),row=library-)">$INFO[Window(home).Property(ListGenres)]</value>
 		<value condition="$EXP[UseEmbyMovieGenreShortcut]">plugin://script.embuary.scope.detailansicht/?row=genres&amp;item_type=movie</value>
 		<value>$INFO[Window(home).Property(ListGenres)]</value>
 	</variable>
