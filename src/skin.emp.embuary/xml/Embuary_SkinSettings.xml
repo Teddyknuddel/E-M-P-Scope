@@ -527,25 +527,25 @@
 		</control>
 		<control type="button" id="$PARAM[id]19">
 			<include>LargeSettingsButton</include>
-			<onclick>SetProperty(Context.1.Label,1 �)</onclick>
+			<onclick>SetProperty(Context.1.Label,1 Ø)</onclick>
 			<onclick>SetProperty(Context.1.BuiltIn,Skin.SetString(BlurRadius,1)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.2.Label,2 � ($LOCALIZE[571]))</onclick>
+			<onclick>SetProperty(Context.2.Label,2 Ø ($LOCALIZE[571]))</onclick>
 			<onclick>SetProperty(Context.2.BuiltIn,Skin.SetString(BlurRadius,2)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.3.Label,3 �)</onclick>
+			<onclick>SetProperty(Context.3.Label,3 Ø)</onclick>
 			<onclick>SetProperty(Context.3.BuiltIn,Skin.SetString(BlurRadius,3)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.4.Label,4 �)</onclick>
+			<onclick>SetProperty(Context.4.Label,4 Ø)</onclick>
 			<onclick>SetProperty(Context.4.BuiltIn,Skin.SetString(BlurRadius,4)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.5.Label,5 �)</onclick>
+			<onclick>SetProperty(Context.5.Label,5 Ø)</onclick>
 			<onclick>SetProperty(Context.5.BuiltIn,Skin.SetString(BlurRadius,5)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.6.Label,6 �)</onclick>
+			<onclick>SetProperty(Context.6.Label,6 Ø)</onclick>
 			<onclick>SetProperty(Context.6.BuiltIn,Skin.SetString(BlurRadius,6)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.7.Label,7 �)</onclick>
+			<onclick>SetProperty(Context.7.Label,7 Ø)</onclick>
 			<onclick>SetProperty(Context.7.BuiltIn,Skin.SetString(BlurRadius,7)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.8.Label,8 �)</onclick>
+			<onclick>SetProperty(Context.8.Label,8 Ø)</onclick>
 			<onclick>SetProperty(Context.8.BuiltIn,Skin.SetString(BlurRadius,8)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.9.Label,9 �)</onclick>
+			<onclick>SetProperty(Context.9.Label,9 Ø)</onclick>
 			<onclick>SetProperty(Context.9.BuiltIn,Skin.SetString(BlurRadius,9)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
-			<onclick>SetProperty(Context.10.Label,10 �)</onclick>
+			<onclick>SetProperty(Context.10.Label,10 Ø)</onclick>
 			<onclick>SetProperty(Context.10.BuiltIn,Skin.SetString(BlurRadius,10)||RunScript(script.embuary.scope.helper,action=restartservice))</onclick>
 			<onclick>RunScript(script.embuary.scope.helper,action=createcontext)</onclick>
 			<enable>Skin.HasSetting(BlurEnabled)</enable>
@@ -1008,7 +1008,7 @@
     			<onclick condition="System.HasAddon(plugin.video.youtube) + !System.AddonIsEnabled(plugin.video.youtube)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=plugin.video.youtube,enable=true)</onclick>
     			<onclick condition="!System.HasAddon(plugin.video.youtube)">InstallAddon(plugin.video.youtube)</onclick>
     			<selected>System.AddonIsEnabled(plugin.video.youtube)</selected>
-    			<label>YouTube (Trailer - experimentell) � Lokaler Trailer wird bevorzugt gew�hlt</label>
+    			<label>YouTube (Trailer - experimentell) · Lokaler Trailer wird bevorzugt gewählt</label>
 		</control>
 		<control type="radiobutton" id="$PARAM[id]08">
     		<include>LargeSettingsButton</include>

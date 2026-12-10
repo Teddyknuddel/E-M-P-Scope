@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="skin.emp.embuary" version="0.1.72" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
+<addon id="skin.emp.embuary" version="0.1.73" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
 	<requires>
-		<import addon="script.embuary.scope.helper" version="99.0.21" />
+		<import addon="script.embuary.scope.helper" version="99.0.22" />
 		<import addon="script.embuary.scope.info" version="2.0.12" />
 		<import addon="plugin.program.autocompletion" version="1.0.1" />
 		<import addon="script.skinshortcuts" version="2.0.3" />
@@ -22,7 +22,7 @@
 			<icon>resources/icon.png</icon>
 			<fanart>resources/empscope-logo.png</fanart>
 			</assets>
-	<summary lang="de_DE">Embuary-Fork f�r Kodi und EmbyCon</summary><description lang="de_DE">E.M.P. Scope ist ein Embuary-Fork von Teddyknuddel f�r Kodi und EmbyCon (Sualfreds Embuary Reboot). Urspr�ngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.</description><summary lang="en_GB">Embuary fork for Kodi and EmbyCon</summary><source>https://github.com/sualfred/skin.embuary</source><credits lang="de_DE">Urspr�ngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.</credits><credits lang="en_GB">Original Embuary by Sualfred. E.M.P. Scope is developed and maintained by Teddyknuddel.</credits><description lang="en_GB">E.M.P. Scope is Teddyknuddel's Embuary fork for Kodi and EmbyCon (Sualfreds Embuary Reboot). Original Embuary by Sualfred. E.M.P. Scope is developed and maintained by Teddyknuddel.</description></extension>
+	<summary lang="de_DE">Embuary-Fork für Kodi und EmbyCon</summary><description lang="de_DE">E.M.P. Scope ist ein Embuary-Fork von Teddyknuddel für Kodi und EmbyCon (Sualfreds Embuary Reboot). Ursprüngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.</description><summary lang="en_GB">Embuary fork for Kodi and EmbyCon</summary><source>https://github.com/sualfred/skin.embuary</source><credits lang="de_DE">Ursprüngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.</credits><credits lang="en_GB">Original Embuary by Sualfred. E.M.P. Scope is developed and maintained by Teddyknuddel.</credits><description lang="en_GB">E.M.P. Scope is Teddyknuddel's Embuary fork for Kodi and EmbyCon (Sualfreds Embuary Reboot). Original Embuary by Sualfred. E.M.P. Scope is developed and maintained by Teddyknuddel.</description></extension>
 </addon>
 
 

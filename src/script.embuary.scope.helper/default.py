@@ -47,7 +47,7 @@ class Main:
             util = globals()[self.action]
             util(self.params)
         else:
-            DIALOG.ok("Fehler", f"Ung�ltige Aktion: {self.action}")
+            DIALOG.ok("Fehler", f"Ungültige Aktion: {self.action}")
 
 if __name__ == '__main__':
     Main()
