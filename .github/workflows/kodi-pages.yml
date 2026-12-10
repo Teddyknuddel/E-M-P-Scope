@@ -1,4 +1,5 @@
 name: Kodi-Repository bauen und veröffentlichen
+# Explicit release trigger for 0.1.73
 
 on:
   push:
