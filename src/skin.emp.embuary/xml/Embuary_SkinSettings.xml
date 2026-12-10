@@ -232,9 +232,16 @@
 		</control>
 		<control type="radiobutton" id="$PARAM[id]39">
 			<include>LargeSettingsButton</include>
-			<label>$LOCALIZE[135]</label>
-			<selected>Skin.HasSetting(EmpScopeLibraryGenres)</selected>
-			<onclick>Skin.ToggleSetting(EmpScopeLibraryGenres)</onclick>
+			<label>$LOCALIZE[135] ($LOCALIZE[342])</label>
+			<selected>Skin.HasSetting(EmpScopeMovieGenres)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeMovieGenres)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon)</visible>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]40">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[135] ($LOCALIZE[20343])</label>
+			<selected>Skin.HasSetting(EmpScopeSeriesGenres)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeSeriesGenres)</onclick>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
 		</control>
 		<control type="radiobutton" id="$PARAM[id]30">

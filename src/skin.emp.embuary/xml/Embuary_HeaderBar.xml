@@ -417,7 +417,7 @@
 			<include>HeaderButton</include>
 			<label>$LOCALIZE[135]</label>
 			<onclick>RunScript(script.embuary.scope.helper,action=openembyconlibrarytab,tab=genres)</onclick>
-			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady] + Skin.HasSetting(EmpScopeLibraryGenres)</visible>
+			<visible>Window.IsVisible(MyVideoNav.xml) + [String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/) | String.StartsWith(Container.FolderPath,plugin://script.embuary.scope.info/)] + String.Contains(Container.FolderPath,empscope_library=) + !String.IsEmpty(Window(home).Property(EmpScope.EmbyConHub.LibraryId)) + $EXP[EmpScopeEmbyConReady] + [[String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),movies) + Skin.HasSetting(EmpScopeMovieGenres)] | [String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.LibraryKind),tvshows) + Skin.HasSetting(EmpScopeSeriesGenres)]]</visible>
 		</control>
 		<control type="button" id="6638">
 			<include>HeaderButton</include>

@@ -347,5 +347,5 @@
 
 <expression name="EmpScopeEmbyConReady">!String.IsEmpty(Window(home).Property(EmpScopeEmbyConReady))</expression>
 	<expression name="UseEmbyMovieGenreShortcut">[$EXP[EmpScopeEmbyConReady] + String.IsEqual(Window(home).Property(ListGenres),plugin://script.embuary.scope.helper/?info=getgenre&amp;type=movie)]</expression>
-	<expression name="UseEmbyGenreLayout">[$EXP[UseEmbyMovieGenreShortcut] | String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres)]</expression>
+	<expression name="UseEmbyGenreLayout">[$EXP[UseEmbyMovieGenreShortcut] | String.StartsWith(Window(home).Property(ListGenres),plugin://script.embuary.scope.detailansicht/?row=genres) | String.Contains(Window(home).Property(ListGenres),row=library-genres)]</expression>
 </includes>

@@ -84,12 +84,24 @@ def library_facets(server, user_id, token, item_type, parent_id, tags, opener=No
         if len(items) < 200 or not new_ids:
             break
         offset += len(items)
+    artwork = {}
+    if not tags:
+        # Genre entities, not their member films, own the custom Emby pictures.
+        # Query the unscoped catalogue as a fallback; the counted names still
+        # restrict the visible entries to the selected library and media type.
+        for scope in (parent_id, "") if parent_id else ("",):
+            try:
+                for name, image, target in genre_cards(server, user_id, token, item_type, scope, opener):
+                    if image:
+                        artwork.setdefault(name.casefold(), image)
+            except (OSError, ValueError, RuntimeError):
+                continue
     for name in sorted(counts, key=str.casefold):
         destination = embycon_content_url(media_type, "Users/{userid}/Items",
             **({"Tags": name} if tags else {"Genres": name}),
             CollapseBoxSetItems="false", GroupItemsIntoCollections="false",
             SortBy="SortName", SortOrder="Ascending", **filters)
-        yield name, counts[name], destination + "&empscope_facet=1"
+        yield name, counts[name], destination + "&empscope_facet=1", artwork.get(name.casefold(), "")
 
 
 def open_library_facets(handle, query, tags):
@@ -101,8 +113,10 @@ def open_library_facets(handle, query, tags):
         item_type = query.get("item_type", ["movie"])[0]
         parent_id = query.get("parent_id", [""])[0]
         entries = []
-        for name, count, destination in library_facets(*session, item_type, parent_id, tags):
+        for name, count, destination, image in library_facets(*session, item_type, parent_id, tags):
             item = xbmcgui.ListItem(label=f"{name} ({count})", path=destination, offscreen=True)
+            if image:
+                item.setArt({"thumb": image, "landscape": image, "poster": image})
             entries.append((destination, item, True))
         xbmcplugin.setContent(handle, "genres")
         xbmcplugin.addDirectoryItems(handle, entries)
