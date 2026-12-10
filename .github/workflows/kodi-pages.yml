@@ -103,3 +103,5 @@ jobs:
           else
             gh release create kodi "$installer" --repo "$GITHUB_REPOSITORY"               --target "$GITHUB_SHA" --latest --title 'E.M.P. Scope für Kodi'               --notes "Kodi-Dateiquelle: $SITE_URL"kodi/
           fi
+
+# Retry deployment with a fresh artifact run.
