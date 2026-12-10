@@ -19,17 +19,25 @@
 		</control>
 		<include>Background</include>
 		<control type="group" id="50">
+			<include>FullscreenDimensions</include>
 			<include>Window_OpenClose</include>
+			<control type="image">
+				<top>180</top>
+				<left>64</left>
+				<right>64</right>
+				<height>1496</height>
+				<texture colordiffuse="40000000">common/white.jpg</texture>
+			</control>
 			<!-- horizontal -->
 			<control type="group">
 				<include>Visible_OpenClose</include>
 				<visible>Control.IsVisible(10)</visible>
-				<top>168</top>
-				<height>621</height>
+				<top>180</top>
+				<height>1496</height>
 				<control type="epggrid" id="10">
-					<height>621</height>
-					<right>11</right>
-					<left>0</left>
+					<height>1496</height>
+					<right>76</right>
+					<left>64</left>
 					<onback>11</onback>
 					<onleft>900</onleft>
 					<onright>10</onright>
@@ -41,156 +49,167 @@
 					<rulerunit>6</rulerunit>
 					<orientation>vertical</orientation>
 					<viewtype label="19032">list</viewtype>
-					<rulerlayout height="40" width="100">
+					<rulerlayout height="48" width="120">
 						<control type="label">
-							<width>365</width>
-							<height>30</height>
-							<font>Med20</font>
+							<width>520</width>
+							<height>44</height>
+							<font>Med26</font>
 							<label>$INFO[ListItem.Label]</label>
 							<aligny>center</aligny>
 							<textoffsetx>10</textoffsetx>
 						</control>
 					</rulerlayout>
+					<rulerdatelayout height="48" width="540">
+						<control type="label">
+							<left>18</left>
+							<width>504</width>
+							<height>44</height>
+							<font>Med26</font>
+							<label>$INFO[ListItem.Label]</label>
+							<aligny>center</aligny>
+						</control>
+					</rulerdatelayout>
 					<progresstexture colordiffuse="$VAR[AccentColor]" border="0,70,18,14">views/guide/epg_progress.png</progresstexture>
-					<channellayout height="83" width="395">
+					<channellayout height="100" width="540">
 						<control type="image">
-							<width>395</width>
-							<height>83</height>
+							<width>540</width>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label">
-							<left>15</left>
-							<width>50</width>
-							<height>81</height>
+							<left>18</left>
+							<width>62</width>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						</control>
 						<control type="label">
-							<left>68</left>
-							<right>110</right>
-							<height>81</height>
+							<left>82</left>
+							<right>142</right>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelName]</label>
 						</control>
 						<control type="image">
 							<right>10</right>
-							<width>100</width>
-							<height>81</height>
+							<width>126</width>
+							<height>98</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio align="right">keep</aspectratio>
-							<bordersize>10</bordersize>
+							<bordersize>8</bordersize>
 						</control>
 					</channellayout>
-					<focusedchannellayout height="83" width="395">
+					<focusedchannellayout height="100" width="540">
 						<control type="image">
-							<width>395</width>
-							<height>83</height>
+							<width>540</width>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label">
-							<left>15</left>
-							<width>50</width>
-							<height>81</height>
+							<left>18</left>
+							<width>62</width>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						</control>
 						<control type="label">
-							<left>68</left>
-							<right>110</right>
-							<height>81</height>
+							<left>82</left>
+							<right>142</right>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelName]</label>
+							<scroll>true</scroll>
 						</control>
 						<control type="image">
 							<right>10</right>
-							<width>100</width>
-							<height>81</height>
+							<width>126</width>
+							<height>98</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio align="right">keep</aspectratio>
-							<bordersize>10</bordersize>
+							<bordersize>8</bordersize>
 						</control>
 					</focusedchannellayout>
-					<itemlayout height="83" width="60">
+					<itemlayout height="100" width="60">
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="grid_label_inprogress">common/white.jpg</texture>
 							<visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label" id="1">
 							<textoffsetx>25</textoffsetx>
 							<width>50</width>
-							<height>81</height>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="image" id="2">
 							<right>-15</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="50FFFFFF">$VAR[PVRTimerIcon]</texture>
-							<bordersize>30</bordersize>
+							<bordersize>20</bordersize>
 							<aspectratio align="right">keep</aspectratio>
 							<visible>!ListItem.TimerIsActive</visible>
 						</control>
 						<control type="image" id="2">
 							<right>-15</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="red">$VAR[PVRTimerIcon]</texture>
-							<bordersize>30</bordersize>
+							<bordersize>20</bordersize>
 							<aspectratio align="right">keep</aspectratio>
 							<visible>ListItem.TimerIsActive</visible>
 						</control>
 					</itemlayout>
-					<focusedlayout height="83" width="60">
+					<focusedlayout height="100" width="60">
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="grid_label_inprogress">common/white.jpg</texture>
 							<visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100) + !Control.HasFocus(10)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
 							<visible>Control.HasFocus(10)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label" id="1">
 							<textoffsetx>25</textoffsetx>
 							<width>50</width>
-							<height>81</height>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<textcolor>white</textcolor>
 							<shadowcolor>text_shadow</shadowcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="image" id="2">
 							<right>-15</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="50FFFFFF">$VAR[PVRTimerIcon]</texture>
-							<bordersize>30</bordersize>
+							<bordersize>20</bordersize>
 							<aspectratio align="right">keep</aspectratio>
 							<visible>!ListItem.TimerIsActive</visible>
 						</control>
 						<control type="image" id="2">
 							<right>-15</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="white">$VAR[PVRTimerIcon]</texture>
-							<bordersize>30</bordersize>
+							<bordersize>20</bordersize>
 							<aspectratio align="right">keep</aspectratio>
 							<visible>ListItem.TimerIsActive</visible>
 						</control>
@@ -198,22 +217,22 @@
 				</control>
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
-					<top>38</top>
-					<right>11</right>
-					<left>0</left>
+					<top>46</top>
+					<right>76</right>
+					<left>64</left>
 					<height>2</height>
 				</control>
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
 					<bottom>0</bottom>
-					<right>11</right>
-					<left>0</left>
+					<right>76</right>
+					<left>64</left>
 					<height>2</height>
 				</control>
 				<!-- scrollbar -->
 				<control type="scrollbar" id="60">
-					<top>38</top>
-					<right>0</right>
+					<top>46</top>
+					<right>64</right>
 					<bottom>0</bottom>
 					<width>10</width>
 					<orientation>vertical</orientation>
@@ -227,33 +246,33 @@
 			<control type="group">
 				<include>Visible_OpenClose</include>
 				<visible>Control.IsVisible(20)</visible>
-				<top>168</top>
-				<height>619</height>
+				<top>180</top>
+				<height>1496</height>
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
-					<top>40</top>
+					<top>48</top>
 					<bottom>0</bottom>
-					<left>98</left>
+					<left>240</left>
 					<width>2</width>
 				</control>
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
-					<top>40</top>
-					<right>11</right>
-					<left>0</left>
+					<top>48</top>
+					<right>76</right>
+					<left>64</left>
 					<height>2</height>
 				</control>
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
 					<bottom>-2</bottom>
-					<right>11</right>
-					<left>0</left>
+					<right>76</right>
+					<left>64</left>
 					<height>2</height>
 				</control>
 				<control type="epggrid" id="20">
-					<height>619</height>
-					<right>11</right>
-					<left>0</left>
+					<height>1496</height>
+					<right>76</right>
+					<left>64</left>
 					<pagecontrol>70</pagecontrol>
 					<scrolltime tween="quadratic" easing="out">300</scrolltime>
 					<timeblocks>23</timeblocks>
@@ -265,115 +284,116 @@
 					<ondown>10</ondown>
 					<orientation>horizontal</orientation>
 					<viewtype label="19032">list</viewtype>
-					<rulerlayout height="40" width="100">
+					<rulerlayout height="48" width="176">
 						<control type="label">
-							<width>90</width>
-							<height>30</height>
-							<font>Med20</font>
+							<width>166</width>
+							<height>44</height>
+							<font>Med26</font>
 							<label>$INFO[ListItem.Label]</label>
 							<aligny>center</aligny>
 							<align>center</align>
 							<textoffsetx>10</textoffsetx>
 						</control>
 					</rulerlayout>
-					<rulerdatelayout height="40" width="500">
+					<rulerdatelayout height="48" width="540">
 						<control type="label">
-							<width>365</width>
-							<height>30</height>
-							<font>Med20</font>
+							<width>520</width>
+							<height>44</height>
+							<font>Med26</font>
 							<label>$INFO[ListItem.Label]</label>
 							<aligny>center</aligny>
 							<textoffsetx>10</textoffsetx>
 						</control>
 					</rulerdatelayout>
 					<progresstexture colordiffuse="$VAR[AccentColor]" border="14,0,14,18">views/guide/epg_progress_vertical.png</progresstexture>
-					<channellayout height="83" width="395">
+					<channellayout height="100" width="540">
 						<control type="image">
-							<width>395</width>
-							<height>83</height>
+							<width>540</width>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label">
-							<left>15</left>
-							<width>50</width>
-							<height>81</height>
+							<left>18</left>
+							<width>62</width>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						</control>
 						<control type="label">
-							<left>68</left>
-							<right>110</right>
-							<height>81</height>
+							<left>82</left>
+							<right>142</right>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelName]</label>
 						</control>
 						<control type="image">
 							<right>10</right>
-							<width>100</width>
-							<height>81</height>
+							<width>126</width>
+							<height>98</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio align="right">keep</aspectratio>
-							<bordersize>10</bordersize>
+							<bordersize>8</bordersize>
 						</control>
 					</channellayout>
-					<focusedchannellayout height="83" width="395">
+					<focusedchannellayout height="100" width="540">
 						<control type="image">
-							<width>395</width>
-							<height>83</height>
+							<width>540</width>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label">
-							<left>15</left>
-							<width>50</width>
-							<height>81</height>
+							<left>18</left>
+							<width>62</width>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelNumberLabel]</label>
 						</control>
 						<control type="label">
-							<left>68</left>
-							<right>110</right>
-							<height>81</height>
+							<left>82</left>
+							<right>142</right>
+							<height>98</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<label>$INFO[ListItem.ChannelName]</label>
+							<scroll>true</scroll>
 						</control>
 						<control type="image">
 							<right>10</right>
-							<width>100</width>
-							<height>81</height>
+							<width>126</width>
+							<height>98</height>
 							<texture background="true">$INFO[ListItem.Icon]</texture>
 							<aspectratio align="right">keep</aspectratio>
-							<bordersize>10</bordersize>
+							<bordersize>8</bordersize>
 						</control>
 					</focusedchannellayout>
-					<itemlayout height="83" width="395">
+					<itemlayout height="100" width="540">
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="grid_label_inprogress">common/white.jpg</texture>
 							<visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label" id="1">
 							<textoffsetx>15</textoffsetx>
 							<height>50</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<textcolor>white</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<visible>![ListItem.TimerIsActive | ListItem.HasTimer | ListItem.HasTimerSchedule | ListItem.HasRecording | ListItem.IsRecording | ListItem.HasTimerSchedule]</visible>
 						</control>
 						<control type="label" id="1">
-							<width>355</width>
+							<width>485</width>
 							<textoffsetx>15</textoffsetx>
 							<height>50</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<textcolor>white</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<visible>[ListItem.TimerIsActive | ListItem.HasTimer | ListItem.HasTimerSchedule | ListItem.HasRecording | ListItem.IsRecording | ListItem.HasTimerSchedule]</visible>
@@ -381,7 +401,7 @@
 						<control type="image">
 							<top>-15</top>
 							<right>-5</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="50FFFFFF">$VAR[PVRTimerIcon]</texture>
 							<bordersize>20</bordersize>
@@ -391,7 +411,7 @@
 						<control type="image">
 							<top>-15</top>
 							<right>-5</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="red">$VAR[PVRTimerIcon]</texture>
 							<bordersize>20</bordersize>
@@ -399,36 +419,36 @@
 							<visible>ListItem.TimerIsActive</visible>
 						</control>
 					</itemlayout>
-					<focusedlayout height="83" width="395">
+					<focusedlayout height="100" width="540">
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="grid_label_inprogress">common/white.jpg</texture>
 							<visible>Integer.IsGreater(ListItem.Progress,0) + Integer.IsLess(ListItem.Progress,100) + !Control.HasFocus(20)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
 							<visible>Control.HasFocus(20)</visible>
 						</control>
 						<control type="image" id="2">
-							<height>83</height>
+							<height>100</height>
 							<texture border="3,3,3,3" colordiffuse="grid_border">views/guide/epg_tile.png</texture>
 						</control>
 						<control type="label" id="1">
 							<textoffsetx>15</textoffsetx>
 							<height>50</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<textcolor>white</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<visible>![ListItem.TimerIsActive | ListItem.HasTimer | ListItem.HasTimerSchedule | ListItem.HasRecording | ListItem.IsRecording | ListItem.HasTimerSchedule]</visible>
 						</control>
 						<control type="label" id="1">
-							<width>355</width>
+							<width>485</width>
 							<textoffsetx>15</textoffsetx>
 							<height>50</height>
 							<aligny>center</aligny>
-							<font>Reg22</font>
+							<font>Reg28</font>
 							<textcolor>white</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<visible>[ListItem.TimerIsActive | ListItem.HasTimer | ListItem.HasTimerSchedule | ListItem.HasRecording | ListItem.IsRecording | ListItem.HasTimerSchedule]</visible>
@@ -436,7 +456,7 @@
 						<control type="image">
 							<top>-15</top>
 							<right>-5</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="50FFFFFF">$VAR[PVRTimerIcon]</texture>
 							<bordersize>20</bordersize>
@@ -446,7 +466,7 @@
 						<control type="image">
 							<top>-15</top>
 							<right>-5</right>
-							<height>83</height>
+							<height>100</height>
 							<width>64</width>
 							<texture colordiffuse="white">$VAR[PVRTimerIcon]</texture>
 							<bordersize>20</bordersize>
@@ -458,14 +478,14 @@
 				<control type="image">
 					<texture colordiffuse="grid_border">common/white.jpg</texture>
 					<bottom>-2</bottom>
-					<right>11</right>
-					<left>0</left>
+					<right>76</right>
+					<left>64</left>
 					<height>2</height>
 				</control>
 				<!-- scrollbar -->
 				<control type="scrollbar" id="70">
-					<right>0</right>
-					<top>40</top>
+					<right>64</right>
+					<top>48</top>
 					<width>10</width>
 					<bottom>-2</bottom>
 					<orientation>vertical</orientation>
@@ -477,9 +497,9 @@
 			</control>
 			<!-- Channel groups -->
 			<control type="fixedlist" id="11">
-				<top>100</top>
-				<left>20</left>
-				<right>20</right>
+				<top>90</top>
+				<left>64</left>
+				<right>64</right>
 				<onleft>900</onleft>
 				<onright>noop</onright>
 				<onup>6666</onup>
@@ -488,33 +508,50 @@
 				<scrolltime>200</scrolltime>
 				<focusposition>0</focusposition>
 				<movement>7</movement>
-				<itemlayout height="44" width="240">
+				<itemlayout height="66" width="360">
 					<control type="label">
-						<textoffsetx>50</textoffsetx>
-						<height>42</height>
+						<left>18</left>
+						<width>316</width>
+						<height>62</height>
+						<aligny>center</aligny>
 						<align>left</align>
-						<font>Reg24</font>
+						<font>Reg30</font>
 						<label>$INFO[ListItem.Label]</label>
-						<textcolor>disabled</textcolor>
+						<textcolor>text_white</textcolor>
 					</control>
 				</itemlayout>
-				<focusedlayout height="44" width="240">
+				<focusedlayout height="66" width="360">
+					<control type="image">
+						<width>340</width>
+						<height>66</height>
+						<texture colordiffuse="black_diffuse">common/white.jpg</texture>
+					</control>
+					<control type="image">
+						<top>62</top>
+						<width>340</width>
+						<height>4</height>
+						<texture colordiffuse="$VAR[AccentColor]">common/white.jpg</texture>
+					</control>
 					<control type="label">
-						<textoffsetx>50</textoffsetx>
-						<height>42</height>
+						<left>18</left>
+						<width>316</width>
+						<height>62</height>
+						<aligny>center</aligny>
 						<align>left</align>
 						<scroll>true</scroll>
-						<font>Reg24</font>
-						<textcolor>text_white</textcolor>
+						<font>Reg30</font>
+						<textcolor>white</textcolor>
 						<label>$INFO[ListItem.Label]</label>
 						<visible>!Control.HasFocus(11)</visible>
 					</control>
 					<control type="label">
-						<textoffsetx>50</textoffsetx>
-						<height>42</height>
+						<left>18</left>
+						<width>316</width>
+						<height>62</height>
+						<aligny>center</aligny>
 						<align>left</align>
 						<scroll>true</scroll>
-						<font>Reg24</font>
+						<font>Reg30</font>
 						<label>$INFO[ListItem.Label]</label>
 						<textcolor>$VAR[AccentColor]</textcolor>
 						<visible>Control.HasFocus(11)</visible>
@@ -524,22 +561,29 @@
 			<!-- Info -->
 			<control type="group">
 				<include>Window_OpenClose</include>
-				<bottom>0</bottom>
-				<height>250</height>
+				<top>1700</top>
+				<left>64</left>
+				<right>64</right>
+				<height>412</height>
 				<control type="image">
-					<top>5</top>
-					<left>70</left>
-					<width>284</width>
-					<height>160</height>
+					<width>100%</width>
+					<height>100%</height>
+					<texture colordiffuse="black_diffuse">common/white.jpg</texture>
+				</control>
+				<control type="image">
+					<top>38</top>
+					<left>40</left>
+					<width>288</width>
+					<height>164</height>
 					<aspectratio align="center" aligny="top">keep</aspectratio>
 					<texture>$INFO[ListItem.Icon]</texture>
 					<visible>!String.StartsWith(ListItem.Icon,Default) + String.IsEqual(Container.ListItem.Icon,ListItem.Icon)</visible>
 				</control>
 				<control type="image">
-					<top>1</top>
-					<left>66</left>
-					<width>292</width>
-					<height>168</height>
+					<top>34</top>
+					<left>36</left>
+					<width>296</width>
+					<height>172</height>
 					<aspectratio align="center" aligny="top">keep</aspectratio>
 					<texture>$INFO[ListItem.Icon]</texture>
 					<bordersize>4</bordersize>
@@ -547,62 +591,69 @@
 					<visible>!String.StartsWith(ListItem.Icon,Default) + !String.IsEqual(Container.ListItem.Icon,ListItem.Icon)</visible>
 				</control>
 				<control type="label">
-					<left>380</left>
-					<right>70</right>
-					<height>30</height>
-					<font>Med24</font>
+					<top>22</top>
+					<left>368</left>
+					<right>42</right>
+					<height>66</height>
+					<font>Med40</font>
+					<textcolor>white</textcolor>
 					<label fallback="19055">$INFO[ListItem.EpgEventTitle]$VAR[ListItemEpisodeName, - ]</label>
 				</control>
 				<control type="grouplist">
-					<top>33</top>
-					<height>30</height>
-					<left>380</left>
-					<right>70</right>
-					<itemgap>5</itemgap>
+					<top>94</top>
+					<height>46</height>
+					<left>368</left>
+					<right>42</right>
+					<itemgap>10</itemgap>
 					<orientation>horizontal</orientation>
 					<control type="label">
 						<width>auto</width>
-						<height>24</height>
+						<height>44</height>
 						<label>$INFO[ListItem.Date]$INFO[ListItem.Endtime, - ]   </label>
-						<font>Reg22</font>
+						<font>Reg28</font>
+						<textcolor>text_white</textcolor>
 						<visible>!String.IsEmpty(ListItem.Date)</visible>
 					</control>
 					<control type="label">
 						<width>auto</width>
-						<height>24</height>
+						<height>44</height>
 						<label>$VAR[DurationMinutes]   </label>
-						<font>Reg22</font>
+						<font>Reg28</font>
+						<textcolor>text_white</textcolor>
 						<visible>!String.IsEmpty(ListItem.Duration)</visible>
 					</control>
 					<control type="label">
 						<width>auto</width>
-						<height>24</height>
+						<height>44</height>
 						<label>$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ]   </label>
-						<font>Reg22</font>
+						<font>Reg28</font>
+						<textcolor>text_white</textcolor>
 						<visible>!String.IsEmpty(ListItem.ChannelNumberLabel)</visible>
 					</control>
 					<control type="label">
 						<width>auto</width>
-						<height>24</height>
+						<height>44</height>
 						<label>$INFO[ListItem.Channelname]   </label>
-						<font>Reg22</font>
+						<font>Reg28</font>
+						<textcolor>text_white</textcolor>
 						<visible>!String.IsEmpty(ListItem.Channelname)</visible>
 					</control>
 					<control type="label">
 						<width>auto</width>
-						<height>24</height>
+						<height>44</height>
 						<label>$INFO[ListItem.Genre,$LOCALIZE[515]: ]   </label>
-						<font>Reg22</font>
+						<font>Reg28</font>
+						<textcolor>text_white</textcolor>
 						<visible>!String.IsEmpty(ListItem.Genre)</visible>
 					</control>
 				</control>
 				<control type="textbox">
-					<left>380</left>
-					<top>68</top>
-					<right>70</right>
-					<height>98</height>
-					<font>Light24</font>
-					<align>justify</align>
+					<left>368</left>
+					<top>153</top>
+					<right>42</right>
+					<height>250</height>
+					<font>Reg30</font>
+					<textcolor>white</textcolor>
 					<label>$INFO[ListItem.Plot]</label>
 					<autoscroll>false</autoscroll>
 				</control>
