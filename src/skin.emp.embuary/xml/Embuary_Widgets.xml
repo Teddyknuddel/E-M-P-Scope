@@ -976,6 +976,11 @@
 						<include content="$PARAM[content]">
 							<param name="nr" value="$PARAM[nr]" />
 						</include>
+						<item>
+							<label>$LOCALIZE[134]</label>
+							<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;favorite=0&amp;empscope_library=music,return)</onclick>
+							<visible>Window.IsVisible(1122) + System.HasAddon(plugin.video.embycon)</visible>
+						</item>
 					</content>
 				</control>
 				<include content="ListMask">

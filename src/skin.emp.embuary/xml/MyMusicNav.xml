@@ -4,7 +4,7 @@
 	<defaultcontrol>52</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<views>52,50,53</views>
-	<menucontrol>6670</menucontrol>
+	<menucontrol>10700</menucontrol>
 	<include content="PropertyIncludes">
 		<param name="ShowHeader" value="true"/>
 	</include>
@@ -101,5 +101,35 @@
 		<include content="SidePanel">
 			<param name="onright">70</param>
 		</include>
+		<control type="button" id="10700">
+			<left>2440</left><top>0</top><width>280</width><height>58</height>
+			<font>Med20</font><textcolor>text_header</textcolor><focusedcolor>white</focusedcolor><label>$LOCALIZE[31005]</label><align>center</align><aligny>center</aligny>
+			<texturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">items/button.png</texturefocus><texturenofocus border="10" colordiffuse="$VAR[LightButtonAccentColor]">items/button.png</texturenofocus>
+			<onclick>Skin.SetString(EmpScopeMusicView,52)</onclick>
+			<onclick>Container.SetViewMode(52)</onclick>
+			<onleft>10702</onleft><onright>10701</onright>
+			<ondown condition="Control.IsVisible(52)">52</ondown><ondown condition="Control.IsVisible(50)">50</ondown><ondown condition="Control.IsVisible(53)">53</ondown>
+			<onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(53)">53</onback>
+		</control>
+		<control type="button" id="10701">
+			<left>2730</left><top>0</top><width>280</width><height>58</height>
+			<font>Med20</font><textcolor>text_header</textcolor><focusedcolor>white</focusedcolor><label>$LOCALIZE[31004]</label><align>center</align><aligny>center</aligny>
+			<texturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">items/button.png</texturefocus><texturenofocus border="10" colordiffuse="$VAR[LightButtonAccentColor]">items/button.png</texturenofocus>
+			<onclick>Skin.SetString(EmpScopeMusicView,50)</onclick>
+			<onclick>Container.SetViewMode(50)</onclick>
+			<onleft>10700</onleft><onright>10702</onright>
+			<ondown condition="Control.IsVisible(52)">52</ondown><ondown condition="Control.IsVisible(50)">50</ondown><ondown condition="Control.IsVisible(53)">53</ondown>
+			<onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(53)">53</onback>
+		</control>
+		<control type="button" id="10702">
+			<left>3020</left><top>0</top><width>280</width><height>58</height>
+			<font>Med20</font><textcolor>text_header</textcolor><focusedcolor>white</focusedcolor><label>$LOCALIZE[535]</label><align>center</align><aligny>center</aligny>
+			<texturefocus border="10" colordiffuse="$VAR[ButtonAccentColor]">items/button.png</texturefocus><texturenofocus border="10" colordiffuse="$VAR[LightButtonAccentColor]">items/button.png</texturenofocus>
+			<onclick>Skin.SetString(EmpScopeMusicView,53)</onclick>
+			<onclick>Container.SetViewMode(53)</onclick>
+			<onleft>10701</onleft><onright>10700</onright>
+			<ondown condition="Control.IsVisible(52)">52</ondown><ondown condition="Control.IsVisible(50)">50</ondown><ondown condition="Control.IsVisible(53)">53</ondown>
+			<onback condition="Control.IsVisible(52)">52</onback><onback condition="Control.IsVisible(50)">50</onback><onback condition="Control.IsVisible(53)">53</onback>
+		</control>
 	</controls>
 </window>

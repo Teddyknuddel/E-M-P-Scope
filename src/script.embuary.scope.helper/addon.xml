@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="script.embuary.scope.helper" name="E.M.P. Scope Helper" version="99.0.28" provider-name="Teddyknuddel">
+<addon id="script.embuary.scope.helper" name="E.M.P. Scope Helper" version="99.0.29" provider-name="Teddyknuddel">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="script.module.pil" version="1.1.7" />

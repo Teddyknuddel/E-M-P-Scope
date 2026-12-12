@@ -33,7 +33,7 @@ def list_tracks(params, handle):
     success = False
     try:
         parent = params.get("parent_id", "")
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", parent):
+        if parent and not re.fullmatch(r"[A-Za-z0-9_-]+", parent):
             raise ValueError("Invalid music library")
         home = xbmcgui.Window(10000)
         addon = xbmcaddon.Addon("plugin.video.embycon")
@@ -50,10 +50,12 @@ def list_tracks(params, handle):
         address = urlsplit(server)
         if not address.hostname or address.username or address.path or address.query or address.fragment:
             raise ValueError("Invalid Emby address")
-        filters = {"ParentId": parent, "Recursive": "true", "IncludeItemTypes": "Audio",
+        filters = {"Recursive": "true", "IncludeItemTypes": "Audio",
                    "SortBy": "Name", "SortOrder": "Ascending", "ImageTypeLimit": 1,
                    "EnableImageTypes": "Primary,Backdrop", "Fields": "Genres",
                    "Limit": 500}
+        if parent:
+            filters["ParentId"] = parent
         if params.get("favorite") == "1":
             filters["Filters"] = "IsFavorite"
         endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
