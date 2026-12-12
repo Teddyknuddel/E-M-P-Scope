@@ -93,32 +93,29 @@ def _layout_write(path, layout):
 
 
 def musicview(params):
-    """Keep EmbyCon's own saved music view in sync with the skin."""
+    """Apply the skin's music view without relying on EmbyCon's settings."""
     mode = params.get("mode", "")
-    if mode not in ("50", "52", "53"):
+    if mode in ("50", "52", "53"):
+        xbmc.executebuiltin(f"Skin.SetString(EmpScopeMusicView,{mode})")
+        xbmc.executebuiltin(f"Container.SetViewMode({mode})")
         return
-    if not xbmc.getCondVisibility("Window.IsVisible(MyMusicNav.xml)"):
-        return
-    try:
-        if xbmc.getCondVisibility("String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/)"):
-            for content in ("artists", "albums", "songs"):
-                if xbmc.getCondVisibility(f"Container.Content({content})"):
-                    xbmcaddon.Addon(EMBYCON).setSetting("view-" + content, mode)
-                    break
-    except Exception as error:
-        xbmc.log(f"E.M.P. Scope: music view could not be saved ({type(error).__name__})", xbmc.LOGWARNING)
-
-
-def _init_music_views():
-    if xbmc.getCondVisibility("Skin.HasSetting(EmpScopeMusicViewsInitialized)"):
-        return
-    try:
-        addon = xbmcaddon.Addon(EMBYCON)
-        for content in ("artists", "albums", "songs"):
-            addon.setSetting("view-" + content, "52")
-        xbmc.executebuiltin("Skin.SetBool(EmpScopeMusicViewsInitialized)")
-    except Exception as error:
-        xbmc.log(f"E.M.P. Scope: music view defaults could not be saved ({type(error).__name__})", xbmc.LOGWARNING)
+    monitor = xbmc.Monitor()
+    # OnLoad may execute before the plugin has populated the music window.
+    for _ in range(30):
+        if monitor.waitForAbort(0.2):
+            return
+        if not xbmc.getCondVisibility("Window.IsActive(music)"):
+            continue
+        if xbmc.getCondVisibility("Container.Content(artists) | Container.Content(albums) | Container.Content(songs)"):
+            if monitor.waitForAbort(0.6):
+                return
+            if not xbmc.getCondVisibility("Window.IsActive(music)"):
+                return
+            mode = xbmc.getInfoLabel("Skin.String(EmpScopeMusicView)")
+            if mode not in ("50", "52", "53"):
+                mode = "52"
+            xbmc.executebuiltin(f"Container.SetViewMode({mode})")
+            return
 
 
 def openembyconhub(params):
@@ -130,8 +127,6 @@ def openembyconhub(params):
     library = _library(home, index)
     if library:
         library_id, kind, _ = library
-        if kind == "music":
-            _init_music_views()
         try:
             layout = _layout_read(_layout_path(home, library_id, kind), *OPTIONS[kind][:2])
         except OSError as error:

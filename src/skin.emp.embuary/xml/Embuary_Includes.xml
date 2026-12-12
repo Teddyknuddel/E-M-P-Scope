@@ -1370,14 +1370,14 @@
     				<label>Poster mit Beschreibung</label>
     				<onclick>Container.SetViewMode(60)</onclick>
     				<selected>Control.IsVisible(60)</selected>
-    				<visible>$EXP[MovieViewVisible]</visible>
+    				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[MovieViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]02">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[20021]</label>
 				<onclick>Container.SetViewMode(51)</onclick>
 				<selected>Control.IsVisible(51)</selected>
-				<visible>$EXP[PosterViewVisible]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[PosterViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]03">
 				<textcolor>$VAR[AccentColor]</textcolor>
@@ -1386,7 +1386,7 @@
 				<label>• $LOCALIZE[31198]</label>
 				<onclick>Skin.ToggleSetting(HidePosterLabels)</onclick>
 				<selected>Skin.HasSetting(HidePosterLabels)</selected>
-				<visible>Control.IsVisible(51) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Control.IsVisible(51) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]04">
 				<include content="ContextButton" />
@@ -1403,28 +1403,28 @@
 				<label>• $LOCALIZE[31198]</label>
 				<onclick>Skin.ToggleSetting(HideWideLabels)</onclick>
 				<selected>Skin.HasSetting(HideWideLabels)</selected>
-				<visible>Control.IsVisible(50) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Control.IsVisible(50) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]06">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31199]</label>
 				<onclick>Container.SetViewMode(56)</onclick>
 				<selected>Control.IsVisible(56)</selected>
-				<visible>$EXP[SetViewVisible]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[SetViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]07">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31199]</label>
 				<onclick>Container.SetViewMode(57)</onclick>
 				<selected>Control.IsVisible(57)</selected>
-				<visible>Window.IsVisible(tvchannels) | Window.IsVisible(tvrecordings)</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Window.IsVisible(tvchannels) | Window.IsVisible(tvrecordings)]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]08">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[20020]</label>
 				<onclick>Container.SetViewMode(58)</onclick>
 				<selected>Control.IsVisible(58)</selected>
-				<visible>$EXP[BannerViewVisible]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[BannerViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]09">
 				<textcolor>$VAR[AccentColor]</textcolor>
@@ -1433,7 +1433,7 @@
 				<label>• $LOCALIZE[31198]</label>
 				<onclick>Skin.ToggleSetting(HideBannerLabels)</onclick>
 				<selected>Skin.HasSetting(HideBannerLabels)</selected>
-				<visible>Control.IsVisible(58) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Control.IsVisible(58) + Window.IsVisible(myvideonav.xml) + !$EXP[ForceLabels]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]10">
 				<include content="ContextButton" />
@@ -1448,14 +1448,14 @@
 				<label>$LOCALIZE[20373]</label>
 				<onclick>Container.SetViewMode(54)</onclick>
 				<selected>Control.IsVisible(54)</selected>
-				<visible>$EXP[SeasonViewVisible]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[SeasonViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]12">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31199]</label>
 				<onclick>Container.SetViewMode(55)</onclick>
 				<selected>Control.IsVisible(55)</selected>
-				<visible>$EXP[EpisodeSlideViewVisible]</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[EpisodeSlideViewVisible]]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]13">
 				<include content="ContextButton" />
@@ -1470,21 +1470,21 @@
 				<label>$LOCALIZE[31220]</label>
 				<onclick>Container.SetViewMode(10)</onclick>
 				<selected>Control.IsVisible(10)</selected>
-				<visible>Window.IsVisible(MyPVRguide.xml)</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Window.IsVisible(MyPVRguide.xml)]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]15">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31219]</label>
 				<onclick>Container.SetViewMode(20)</onclick>
 				<selected>Control.IsVisible(20)</selected>
-				<visible>Window.IsVisible(MyPVRguide.xml)</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [Window.IsVisible(MyPVRguide.xml)]</visible>
 			</control>
 			<control type="radiobutton" id="$PARAM[id]16">
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31994]</label>
 				<onclick>Container.SetViewMode(59)</onclick>
 				<selected>Control.IsVisible(59)</selected>
-				<visible>$EXP[EpisodeViewVisible] | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(tvchannels)</visible>
+				<visible>!Window.IsVisible(MyMusicNav.xml) + [$EXP[EpisodeViewVisible] | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(tvchannels)]</visible>
 			</control>
 		</definition>
 	</include>

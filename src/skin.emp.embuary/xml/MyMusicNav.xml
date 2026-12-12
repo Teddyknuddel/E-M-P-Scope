@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+	<onload>RunScript(script.embuary.scope.helper,action=musicview)</onload>
 	<defaultcontrol always="true">52</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<views>52,50,53</views>
@@ -53,6 +54,11 @@
 						<label>$LOCALIZE[580]: $LOCALIZE[584]</label>
 						<altlabel>$LOCALIZE[580]: $LOCALIZE[585]</altlabel>
 					</control>
+					<control type="button" id="4010">
+						<include content="ContextButton"/>
+						<label>$LOCALIZE[582]</label>
+						<onclick>SetFocus(4100)</onclick>
+					</control>
 					<control type="button" id="3">
 						<include content="ContextButton"/>
 					</control>
@@ -84,12 +90,12 @@
 			</control>
 		</control>
 		<!-- View select -->
-		<include>ViewSelector</include>
+		<include content="ViewSelector"><param name="onback">70</param></include>
 		<!-- header bar -->
 		<include content="HeaderBar">
 			<param name="id">70</param>
 			<param name="auto_hide">false</param>
-			<param name="hide_header">$EXP[HideHeaderBasedOnContainer]</param>
+			<param name="hide_header">false</param>
 		</include>
 		<!-- side panel -->
 		<include content="SidePanel">
