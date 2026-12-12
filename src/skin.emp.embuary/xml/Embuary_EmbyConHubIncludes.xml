@@ -207,11 +207,11 @@
 		</item>
 		<item>
 			<label>$LOCALIZE[134]</label>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=audio&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3DAudio%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
+			<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;parent_id=$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]&amp;favorite=0&amp;empscope_library=music,return)</onclick>
 		</item>
 		<item>
 			<label>$LOCALIZE[31214]</label>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=audio&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3DAudio%26Filters%3DIsFavorite%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
+			<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;parent_id=$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]&amp;favorite=1&amp;empscope_library=music,return)</onclick>
 		</item>
 		<include condition="!String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.Index),$PARAM[nr])" content="EmbyConHub_MusicMenu_albums">
 			<param name="nr" value="$PARAM[nr]"/>

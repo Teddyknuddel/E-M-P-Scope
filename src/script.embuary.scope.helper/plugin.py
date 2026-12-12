@@ -18,7 +18,10 @@ class Main:
         self._parse_argv()
         self.info = self.params.get('info')
         self.action = self.params.get('action')
-        if self.info:
+        if self.info == 'embymusictracks':
+            from resources.lib.emby_music_tracks import list_tracks
+            list_tracks(self.params, int(sys.argv[1]))
+        elif self.info:
             self.getinfos()
         elif self.action:
             self.actions()

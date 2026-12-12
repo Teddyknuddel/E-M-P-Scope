@@ -17,7 +17,8 @@
                     <onright condition="!Control.IsVisible(7000) + Control.IsVisible(17)">17</onright>
                     <onright>noop</onright>
                     <ondown>noop</ondown>
-                    <onup>SetFocus(6666)</onup>
+                    <onup condition="Window.IsVisible(MyMusicNav.xml)">SetFocus(6670)</onup>
+					<onup condition="!Window.IsVisible(MyMusicNav.xml)">SetFocus(6666)</onup>
                     <onleft>900</onleft>
                     <include>ScrollTime</include>
                     <orientation>vertical</orientation>

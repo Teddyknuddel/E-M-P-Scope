@@ -157,7 +157,8 @@
 						<font>Material24</font>
 						<label>?</label>
 						<include>HeaderButton</include>
-						<onclick>SetFocus(4100)</onclick>
+						<onclick condition="Window.IsVisible(MyMusicNav.xml)">RunScript(script.embuary.scope.helper,action=musicview,mode=choose)</onclick>
+						<onclick condition="!Window.IsVisible(MyMusicNav.xml)">SetFocus(4100)</onclick>
 						<visible>!Window.IsVisible(loginscreen) + !$EXP[InfoDialogActive]</visible>
 						<visible>[Window.IsVisible(MyMusicNav.xml) | Integer.IsGreater(Container(4100).NumItems,1)] + !Skin.HasSetting(KioskMode) + !$EXP[SeasonEpisodeList]</visible>
 					</control>

@@ -95,6 +95,19 @@ def _layout_write(path, layout):
 def musicview(params):
     """Apply the skin's music view without relying on EmbyCon's settings."""
     mode = params.get("mode", "")
+    if mode == "choose":
+        modes = ("52", "50", "53")
+        current = xbmc.getInfoLabel("Skin.String(EmpScopeMusicView)")
+        for candidate in modes:
+            if xbmc.getCondVisibility(f"Control.IsVisible({candidate})"):
+                current = candidate
+                break
+        choice = xbmcgui.Dialog().select(xbmc.getLocalizedString(582),
+            [_skin_text(31005), _skin_text(31004), xbmc.getLocalizedString(535)],
+            preselect=modes.index(current) if current in modes else 0)
+        if choice < 0:
+            return
+        mode = modes[choice]
     if mode in ("50", "52", "53"):
         xbmc.executebuiltin(f"Skin.SetString(EmpScopeMusicView,{mode})")
         xbmc.executebuiltin(f"Container.SetViewMode({mode})")

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
 	<onload>RunScript(script.embuary.scope.helper,action=musicview)</onload>
-	<defaultcontrol always="true">52</defaultcontrol>
+	<defaultcontrol>52</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
 	<views>52,50,53</views>
-	<menucontrol>6666</menucontrol>
+	<menucontrol>6670</menucontrol>
 	<include content="PropertyIncludes">
 		<param name="ShowHeader" value="true"/>
 	</include>
@@ -57,7 +57,7 @@
 					<control type="button" id="4010">
 						<include content="ContextButton"/>
 						<label>$LOCALIZE[582]</label>
-						<onclick>SetFocus(4100)</onclick>
+						<onclick>RunScript(script.embuary.scope.helper,action=musicview,mode=choose)</onclick>
 					</control>
 					<control type="button" id="3">
 						<include content="ContextButton"/>
