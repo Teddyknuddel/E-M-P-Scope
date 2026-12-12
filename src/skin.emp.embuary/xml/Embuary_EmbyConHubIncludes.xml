@@ -198,8 +198,20 @@
 	<!-- Music template -->
 	<include name="EmbyConHub_MusicMenu">
 		<item>
+			<label>$LOCALIZE[38043]</label>
+			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FArtists%2FAlbumArtists%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26UserId%3D%7Buserid%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
+		</item>
+		<item>
 			<label>$LOCALIZE[133]</label>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</onclick>
+			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FArtists%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26UserId%3D%7Buserid%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
+		</item>
+		<item>
+			<label>$LOCALIZE[134]</label>
+			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=audio&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3DAudio%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
+		</item>
+		<item>
+			<label>$LOCALIZE[31214]</label>
+			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=audio&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3DAudio%26Filters%3DIsFavorite%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
 		</item>
 		<include condition="!String.IsEqual(Window(home).Property(EmpScope.EmbyConHub.Index),$PARAM[nr])" content="EmbyConHub_MusicMenu_albums">
 			<param name="nr" value="$PARAM[nr]"/>
@@ -217,10 +229,11 @@
 	<include name="EmbyConHub_MusicMenu_albums">
 		<item>
 			<label>$LOCALIZE[132]</label>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicAlbums&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fUsers%2f%7buserid%7d%2fItems%3fRecursive%3dtrue%26ParentId%3d$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3dMusicAlbum%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26SortBy%3dName%26SortOrder%3dAscending%26format%3djson,return)</onclick>
+			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicAlbums&amp;mode=GET_CONTENT&amp;url=%7Bserver%7D%2Femby%2FUsers%2F%7Buserid%7D%2FItems%3FRecursive%3Dtrue%26ParentId%3D$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].id)]%26IncludeItemTypes%3DMusicAlbum%26Fields%3D%7Bfield_filters%7D%26ImageTypeLimit%3D1%26EnableImageTypes%3DPrimary%2CBackdrop%2CBanner%2CThumb%26SortBy%3DName%26SortOrder%3DAscending%26format%3Djson&amp;empscope_library=music,return)</onclick>
 		</item>
 	</include>
 	<include name="EmbyConHubMusicTemplate">
+		<control type="label" id="198"><include>HiddenObject</include><label>music</label></control>
 		<control type="label" id="199">
 			<include>HiddenObject</include>
 			<label>$INFO[Window(home).Property(plugin.video.embycon-view_item.$PARAM[nr].Name)]</label>

@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="skin.emp.embuary" version="0.1.83" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
+<addon id="skin.emp.embuary" version="0.1.84" name="Embuary Reboot - E.M.P. Scope" provider-name="sualfred, Teddyknuddel">
 	<requires>
-		<import addon="script.embuary.scope.helper" version="99.0.25" />
+		<import addon="script.embuary.scope.helper" version="99.0.26" />
 		<import addon="script.embuary.scope.info" version="2.0.12" />
 		<import addon="plugin.program.autocompletion" version="1.0.1" />
 		<import addon="script.skinshortcuts" version="2.0.3" />

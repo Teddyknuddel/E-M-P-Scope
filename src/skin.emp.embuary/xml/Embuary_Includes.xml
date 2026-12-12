@@ -1392,6 +1392,7 @@
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31004]</label>
 				<onclick>Container.SetViewMode(50)</onclick>
+				<onclick condition="Window.IsVisible(MyMusicNav.xml)">RunScript(script.embuary.scope.helper,action=musicview,mode=50)</onclick>
 				<selected>Control.IsVisible(50)</selected>
 				<visible>$EXP[WideViewVisible]</visible>
 			</control>
@@ -1438,6 +1439,7 @@
 				<include content="ContextButton" />
 				<label>$LOCALIZE[31005]</label>
 				<onclick>Container.SetViewMode(52)</onclick>
+				<onclick condition="Window.IsVisible(MyMusicNav.xml)">RunScript(script.embuary.scope.helper,action=musicview,mode=52)</onclick>
 				<selected>Control.IsVisible(52)</selected>
 				<visible>$EXP[SquareViewVisible]</visible>
 			</control>
@@ -1459,6 +1461,7 @@
 				<include content="ContextButton" />
 				<label>$LOCALIZE[535]</label>
 				<onclick>Container.SetViewMode(53)</onclick>
+				<onclick condition="Window.IsVisible(MyMusicNav.xml)">RunScript(script.embuary.scope.helper,action=musicview,mode=53)</onclick>
 				<selected>Control.IsVisible(53)</selected>
 				<visible>$EXP[ListViewVisible]</visible>
 			</control>

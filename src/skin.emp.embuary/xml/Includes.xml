@@ -161,7 +161,7 @@
 	</expression>
 
 	<!-- Views -->
-	<expression name="WideViewVisible">[!$EXP[SeasonEpisodeList] + [
+	<expression name="WideViewVisible">[Window.IsVisible(MyMusicNav.xml) | [!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -180,7 +180,7 @@
 		]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	</expression>
+	]</expression>
 
 	<expression name="PosterViewVisible">[!$EXP[SeasonEpisodeList] + [
     		[
@@ -239,7 +239,7 @@
 		]]
 	</expression>
 
-	<expression name="SquareViewVisible">[Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [[!$EXP[SeasonEpisodeList] + [
+	<expression name="SquareViewVisible">[Window.IsVisible(MyMusicNav.xml) | [Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [[!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -256,14 +256,14 @@
 		]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	]]</expression>
+	]]]</expression>
 
 	<expression name="SeasonViewVisible">[!$EXP[SeasonEpisodeList] + [
 		Container.Content(seasons)
 		]]
 	</expression>
 
-	<expression name="ListViewVisible">[!$EXP[SeasonEpisodeList] + [
+	<expression name="ListViewVisible">[Window.IsVisible(MyMusicNav.xml) | [!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -275,7 +275,7 @@
 		| [Container.Content(seasons) + String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.emby)]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	</expression>
+	]</expression>
 
 	<expression name="SeasonEpisodeList">[
 		Window.IsVisible(MyVideoNav.xml)

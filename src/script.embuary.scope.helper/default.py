@@ -10,7 +10,7 @@ from resources.lib.helper import *
 from resources.lib.utils import *
 from resources.lib.cinema_mode import *
 from resources.lib.embycon_translation import check_translation
-from resources.lib.embycon_hubs import editembyconhub, openembyconhub, openembyconlibrarytab, openalllibrary
+from resources.lib.embycon_hubs import editembyconhub, openembyconhub, openembyconlibrarytab, openalllibrary, musicview
 
 ########################
 

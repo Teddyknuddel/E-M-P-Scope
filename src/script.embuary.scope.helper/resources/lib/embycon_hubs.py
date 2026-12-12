@@ -92,6 +92,35 @@ def _layout_write(path, layout):
             temp_path.unlink(missing_ok=True)
 
 
+def musicview(params):
+    """Keep EmbyCon's own saved music view in sync with the skin."""
+    mode = params.get("mode", "")
+    if mode not in ("50", "52", "53"):
+        return
+    if not xbmc.getCondVisibility("Window.IsVisible(MyMusicNav.xml)"):
+        return
+    try:
+        if xbmc.getCondVisibility("String.StartsWith(Container.FolderPath,plugin://plugin.video.embycon/)"):
+            for content in ("artists", "albums", "songs"):
+                if xbmc.getCondVisibility(f"Container.Content({content})"):
+                    xbmcaddon.Addon(EMBYCON).setSetting("view-" + content, mode)
+                    break
+    except Exception as error:
+        xbmc.log(f"E.M.P. Scope: music view could not be saved ({type(error).__name__})", xbmc.LOGWARNING)
+
+
+def _init_music_views():
+    if xbmc.getCondVisibility("Skin.HasSetting(EmpScopeMusicViewsInitialized)"):
+        return
+    try:
+        addon = xbmcaddon.Addon(EMBYCON)
+        for content in ("artists", "albums", "songs"):
+            addon.setSetting("view-" + content, "52")
+        xbmc.executebuiltin("Skin.SetBool(EmpScopeMusicViewsInitialized)")
+    except Exception as error:
+        xbmc.log(f"E.M.P. Scope: music view defaults could not be saved ({type(error).__name__})", xbmc.LOGWARNING)
+
+
 def openembyconhub(params):
     index = params.get("index", "")
     if index not in tuple(map(str, range(30))):
@@ -101,6 +130,8 @@ def openembyconhub(params):
     library = _library(home, index)
     if library:
         library_id, kind, _ = library
+        if kind == "music":
+            _init_music_views()
         try:
             layout = _layout_read(_layout_path(home, library_id, kind), *OPTIONS[kind][:2])
         except OSError as error:
