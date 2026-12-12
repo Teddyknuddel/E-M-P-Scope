@@ -14,6 +14,7 @@ from resources.lib.helper import *
 from resources.lib.image import *
 from resources.lib.player_monitor import PlayerMonitor
 from resources.lib.embycon_translation import check_translation
+from resources.lib.embycon_music_fix import check_music_fix
 
 ########################
 
@@ -99,6 +100,7 @@ class Service(xbmc.Monitor):
 
         while not self.abortRequested() and not self.restart:
             self.check_skin_change()
+            check_music_fix()
             check_translation()
             self.waitForAbort(5)
 
@@ -121,6 +123,7 @@ class Service(xbmc.Monitor):
         while not self.abortRequested() and not self.restart:
 
             self.check_skin_change()
+            check_music_fix()
             check_translation()
 
             ''' Only run timed tasks if screensaver is inactive and no media is playing '''
