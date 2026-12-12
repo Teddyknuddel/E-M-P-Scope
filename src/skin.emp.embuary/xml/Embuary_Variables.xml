@@ -764,6 +764,10 @@
 		<value condition="Skin.HasSetting(HideBackground) + Skin.HasSetting(ShowStaticBackgroundImage) + !String.IsEmpty(Skin.String(StaticBackgroundImage))">$INFO[Skin.String(StaticBackgroundImage)]</value>
 		<value condition="Skin.HasSetting(HideBackground) + Skin.HasSetting(ShowRandomBackgroundImage) + !String.IsEmpty(Skin.String(RandomBackgroundImage))">$INFO[Control.GetLabel(100001)]</value>
 		<value condition="Skin.HasSetting(HideBackground)" />
+		<!-- Music must never use mixed video fanart fallback. -->
+		<value condition="[Window.IsVisible(1122) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(DialogMusicInfo.xml) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | String.Contains(Container.FolderPath,empscope_library=music)] + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="[Window.IsVisible(1122) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(DialogMusicInfo.xml) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | String.Contains(Container.FolderPath,empscope_library=music)] + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.Art(artist.fanart))">$INFO[ListItem.Art(artist.fanart)]</value>
+		<value condition="[Window.IsVisible(1122) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(DialogMusicInfo.xml) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | String.Contains(Container.FolderPath,empscope_library=music)]" />
 		<!-- based on listitems -->
 		<value condition="Window.IsVisible(script-embuary-video.xml) + !String.IsEmpty(Container(10051).ListItem.Art(fanart))">$INFO[Container(10051).ListItem.Art(fanart)]</value>
 		<value condition="[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(script-embuary-person.xml)] + !String.IsEmpty(Container(2003).ListItem.Icon) + !Container.OnNext + !Container.OnPrevious">$INFO[Container(2003).ListItem.Icon]</value>
@@ -786,6 +790,7 @@
 		<value>$INFO[Window(home).Property(plugin.video.embycon-random-gb)]</value>
 	</variable>
 	<variable name="BackgroundImage">
+		<value condition="[Window.IsVisible(1122) | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(DialogMusicInfo.xml) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | String.Contains(Container.FolderPath,empscope_library=music)]">$VAR[BackgroundSource]</value>
 		<value condition="!Skin.HasSetting(BlurEnabled)">$VAR[BackgroundSource]</value>
 		<value>$INFO[Window(home).Property(listitem_blurred)]</value>
 	</variable>
