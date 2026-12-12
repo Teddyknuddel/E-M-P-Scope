@@ -13,6 +13,7 @@ from resources.lib.utils import split
 from resources.lib.helper import *
 from resources.lib.image import *
 from resources.lib.player_monitor import PlayerMonitor
+from resources.lib.embycon_translation import check_translation
 
 ########################
 
@@ -98,6 +99,7 @@ class Service(xbmc.Monitor):
 
         while not self.abortRequested() and not self.restart:
             self.check_skin_change()
+            check_translation()
             self.waitForAbort(5)
 
         self.stop()
@@ -119,6 +121,7 @@ class Service(xbmc.Monitor):
         while not self.abortRequested() and not self.restart:
 
             self.check_skin_change()
+            check_translation()
 
             ''' Only run timed tasks if screensaver is inactive and no media is playing '''
             if not self.screensaver and not xbmc.Player().isPlaying():
