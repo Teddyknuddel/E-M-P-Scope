@@ -218,6 +218,7 @@
 			<onclick>RunScript(script.embuary.scope.helper,action=editembyconhub)</onclick>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
 		</control>
+		<control type="button" id="$PARAM[id]97"><include>LargeSettingsButton</include><label>EmbyCon - Deutsch / German</label><onclick>RunScript(script.embuary.scope.helper,action=check_translation)</onclick><visible>System.HasAddon(plugin.video.embycon)</visible></control>
 		<control type="radiobutton" id="$PARAM[id]26">
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.ToggleSetting(HideEmbyConLabel)</onclick>
