@@ -239,7 +239,7 @@
 		]]
 	</expression>
 
-	<expression name="SquareViewVisible">[!$EXP[SeasonEpisodeList] + [
+	<expression name="SquareViewVisible">[Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [[!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -256,7 +256,7 @@
 		]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	</expression>
+	]]</expression>
 
 	<expression name="SeasonViewVisible">[!$EXP[SeasonEpisodeList] + [
 		Container.Content(seasons)
