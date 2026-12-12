@@ -1,21 +1,32 @@
 # coding: utf-8
 import os
 import json
+import time
 import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
 _prompted = False
+_started = time.monotonic()
+_home_since = None
 
 def check_translation(params=None):
-    global _prompted
+    global _prompted, _home_since
     manual = params is not None
     if not manual and (xbmc.getSkinDir() != 'skin.emp.embuary' or
                        xbmc.getLanguage(xbmc.ISO_639_1).lower() != 'de' or
                        not xbmc.getCondVisibility('Window.IsActive(home)') or
-                       xbmc.Player().isPlaying()):
+                       xbmc.Player().isPlaying() or
+                       xbmc.getCondVisibility('Window.IsVisible(progressdialog) | Window.IsVisible(yesnodialog) | Window.IsVisible(selectdialog) | Window.IsVisible(busydialog) | Window.IsVisible(addoninformation)')):
+        _home_since = None
         return
+    if not manual:
+        now = time.monotonic()
+        if _home_since is None:
+            _home_since = now
+        if now - _started < 45 or now - _home_since < 15:
+            return
     try:
         emby = xbmcaddon.Addon('plugin.video.embycon')
         helper = xbmcaddon.Addon('script.embuary.scope.helper')
