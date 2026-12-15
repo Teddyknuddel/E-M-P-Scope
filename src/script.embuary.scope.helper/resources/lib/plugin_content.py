@@ -1014,6 +1014,17 @@ class PluginContent(object):
     ''' jump to letter for smsjump navigation
     '''
     def jumptoletter(self):
+        if self.params.get('absolute') == 'true':
+            from resources.lib.letter_navigation import ALPHABET, letter_targets
+            _, targets = letter_targets()
+            if len(targets) < 2:
+                return
+            for letter in ALPHABET:
+                if letter in targets:
+                    item = xbmcgui.ListItem(label=letter, offscreen=True)
+                    path = 'plugin://script.embuary.scope.helper/?action=smsjump&absolute=true&letter=' + ('0' if letter == '#' else letter)
+                    self.li.append((path, item, False))
+            return
         if xbmc.getInfoLabel('Container.NumItems'):
             all_letters = []
             for i in range(int(xbmc.getInfoLabel('Container.NumItems'))):

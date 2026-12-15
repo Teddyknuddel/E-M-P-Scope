@@ -29,6 +29,86 @@ def image(server, item_id, tag, kind="Primary"):
         {"Tag": tag, "MaxWidth": 640 if kind == "Primary" else 1920})
 
 
+
+def fetch_pages(opener, endpoint, filters, token, monitor):
+    """Read each page, even when a page has no matching artists."""
+    filters = dict(filters, Limit=500)
+    start = 0
+    while not monitor.abortRequested():
+        filters["StartIndex"] = start
+        req = Request(endpoint + urlencode(filters), headers={"X-Emby-Token": token})
+        with opener.open(req, timeout=15) as response:
+            data = json.load(response)
+        items = data.get("Items") or []
+        if not isinstance(items, list):
+            raise ValueError("Invalid Emby response")
+        yield from items
+        start += len(items)
+        total = data.get("TotalRecordCount")
+        if not items or (total is not None and start >= number(total)) or len(items) < 500:
+            break
+
+
+def artist_refs(item, kind):
+    return item.get("AlbumArtists" if kind == "album" else "ArtistItems") or []
+
+
+def list_artists(params, handle, server, user, token, parent, kind):
+    """Use actual audio relationships, never stale or global artist records."""
+    opener = build_opener(NoRedirect())
+    monitor = xbmc.Monitor()
+    scope = {"ParentId": parent} if parent else {}
+    endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
+    tracks = {"Recursive": "true", "IncludeItemTypes": "Audio",
+              "Fields": "ArtistItems,AlbumArtists", "EnableImages": "false", **scope}
+    active = {}
+    seen_tracks = set()
+    for item in fetch_pages(opener, endpoint, tracks, token, monitor):
+        track_id = str(item.get("Id") or "")
+        if not track_id or track_id in seen_tracks or item.get("Type") != "Audio":
+            continue
+        seen_tracks.add(track_id)
+        for ref in artist_refs(item, kind):
+            iid = str(ref.get("Id") or "")
+            name = str(ref.get("Name") or "").strip()
+            if iid and name:
+                active[iid] = name
+    # Images and display names are resolved by ID from the same user/library.
+    endpoint = f"{server}/emby/Artists" + ("/AlbumArtists" if kind == "album" else "") + "?"
+    filters = {"UserId": user, "Recursive": "true", "IncludeItemTypes": "Audio",
+               "ImageTypeLimit": 1, "EnableImageTypes": "Primary,Backdrop", **scope}
+    metadata = {}
+    if active and not monitor.abortRequested():
+        for item in fetch_pages(opener, endpoint, filters, token, monitor):
+            iid = str(item.get("Id") or "")
+            if iid in active:
+                metadata[iid] = item
+    if monitor.abortRequested():
+        return False
+    xbmcplugin.setContent(handle, "artists")
+    xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
+    rows = []
+    for iid, name in sorted(active.items(), key=lambda entry: (entry[1].casefold(), entry[0])):
+        item = metadata.get(iid, {})
+        li = xbmcgui.ListItem(label=name, offscreen=True)
+        tag = li.getMusicInfoTag()
+        tag.setMediaType("artist")
+        tag.setArtist(name)
+        primary = image(server, iid, (item.get("ImageTags") or {}).get("Primary"))
+        li.setArt({key: primary for key in ("thumb", "poster", "icon") if primary})
+        li.setProperty("id", iid)
+        li.setProperty("ItemType", "MusicArtist")
+        li.setProperty("IsPlayable", "false")
+        li.setContentLookup(False)
+        path = "plugin://script.embuary.scope.helper/?" + urlencode({
+            "info": "embymusictracks", "parent_id": parent, "artist_id": iid,
+            "artist_kind": kind, "empscope_library": "music"})
+        rows.append((path, li, True))
+    if rows:
+        xbmcplugin.addDirectoryItems(handle, rows)
+    return not monitor.abortRequested()
+
+
 def list_tracks(params, handle):
     success = False
     try:
@@ -50,12 +130,22 @@ def list_tracks(params, handle):
         address = urlsplit(server)
         if not address.hostname or address.username or address.path or address.query or address.fragment:
             raise ValueError("Invalid Emby address")
+        artist_list = params.get("artist_list", "")
+        if artist_list in ("artist", "album"):
+            success = list_artists(params, handle, server, user, token, parent, artist_list)
+            return
+        artist_id = params.get("artist_id", "")
+        artist_kind = params.get("artist_kind", "artist")
+        if artist_id and (not re.fullmatch(r"[A-Za-z0-9_-]+", artist_id) or artist_kind not in ("artist", "album")):
+            raise ValueError("Invalid artist selection")
         filters = {"Recursive": "true", "IncludeItemTypes": "Audio",
                    "SortBy": "Name", "SortOrder": "Ascending", "ImageTypeLimit": 1,
-                   "EnableImageTypes": "Primary,Backdrop", "Fields": "Genres",
+                   "EnableImageTypes": "Primary,Backdrop", "Fields": "Genres,ArtistItems,AlbumArtists",
                    "Limit": 500}
         if parent:
             filters["ParentId"] = parent
+        if artist_id:
+            filters["AlbumArtistIds" if artist_kind == "album" else "ArtistIds"] = artist_id
         if params.get("favorite") == "1":
             filters["Filters"] = "IsFavorite"
         endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
@@ -75,6 +165,8 @@ def list_tracks(params, handle):
             items = data.get("Items") or []
             rows = []
             for item in items:
+                if artist_id and not any(str(ref.get("Id") or "") == artist_id for ref in artist_refs(item, artist_kind)):
+                    continue
                 item_id = str(item.get("Id") or "")
                 if not item_id or item_id in seen:
                     continue
@@ -109,7 +201,7 @@ def list_tracks(params, handle):
             if rows:
                 xbmcplugin.addDirectoryItems(handle, rows)
             start += len(items)
-            if not items or not rows or (data.get("TotalRecordCount") is not None and start >= number(data.get("TotalRecordCount"))) or len(items) < 500:
+            if not items or (data.get("TotalRecordCount") is not None and start >= number(data.get("TotalRecordCount"))) or len(items) < 500:
                 break
         success = not monitor.abortRequested()
     except Exception as exc:

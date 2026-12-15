@@ -123,8 +123,8 @@
 					<height>100%</height>
 					<onup condition="$EXP[EpisodeViewVisible]">100</onup>
 					<onup condition="!$EXP[EpisodeViewVisible]">6666</onup>
-					<onright condition="Control.IsVisible(17)">SetFocus(17)</onright>
-					<onright condition="!Control.IsVisible(17) + Control.IsVisible(7000)">SetFocus(7000)</onright>
+					<onright condition="Control.IsVisible(7000)">SetFocus(7000)</onright>
+					<onright condition="!Control.IsVisible(7000) + Control.IsVisible(17)">SetFocus(17)</onright>
 					<onright condition="!Control.IsVisible(17) + !Control.IsVisible(7000)">SetFocus(6666)</onright>
 					<ondown>noop</ondown>
 					<onleft condition="Window.IsVisible(musicplaylist)">100</onleft>

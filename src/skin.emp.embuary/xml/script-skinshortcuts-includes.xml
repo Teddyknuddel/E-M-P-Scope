@@ -2720,9 +2720,9 @@
 			<property name="defaultID">embuary_musichub_embycon_artists</property>
 			<property name="isDefault">true</property>
 			<visible>[System.HasAddon(plugin.video.embycon)] + String.IsEqual(Container(100).ListItem.Property(submenuVisibility),musichub)</visible>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</onclick>
-			<property name="path">ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</property>
-			<property name="list">plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson</property>
+			<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</onclick>
+			<property name="path">ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</property>
+			<property name="list">plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="group">musichub</property>
 			<property name="isSubmenu">True</property>
@@ -4213,9 +4213,9 @@
 			<property name="defaultID">embuary_musichub_embycon_artists</property>
 			<property name="isDefault">true</property>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</onclick>
-			<property name="path">ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</property>
-			<property name="list">plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson</property>
+			<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</onclick>
+			<property name="path">ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</property>
+			<property name="list">plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="group">musichub</property>
 			<property name="isSubmenu">True</property>
@@ -4377,9 +4377,9 @@
 			<property name="defaultID">embuary_musichub_embycon_artists</property>
 			<property name="isDefault">true</property>
 			<visible>[System.HasAddon(plugin.video.embycon)] + String.IsEqual(Window(10000).Property(submenuVisibility),musichub)</visible>
-			<onclick>ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</onclick>
-			<property name="path">ActivateWindow(music,plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson,return)</property>
-			<property name="list">plugin://plugin.video.embycon/?media_type=MusicArtists&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fArtists%2fAlbumArtists%3fRecursive%3dtrue%26ImageTypeLimit%3d1%26EnableImageTypes%3dPrimary%2cBackdrop%2cBanner%2cThumb%26format%3djson</property>
+			<onclick>ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</onclick>
+			<property name="path">ActivateWindow(music,plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music,return)</property>
+			<property name="list">plugin://script.embuary.scope.helper/?info=embymusictracks&amp;artist_list=artist&amp;empscope_library=music</property>
 			<visible>String.IsEqual(System.ProfileName,Master user)</visible>
 			<property name="group">musichub</property>
 			<property name="isSubmenu">True</property>

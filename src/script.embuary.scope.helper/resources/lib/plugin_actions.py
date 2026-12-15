@@ -33,13 +33,18 @@ class PluginActions(object):
         go_to_path(path)
 
     def smsjump(self):
-        letter = self.params.get('letter').upper()
+        letter = self.params.get('letter', '').upper()
         jumpcmd = None
 
         try:
             xbmcplugin.setResolvedUrl(handle=int(sys.argv[1]), succeeded=False, listitem=xbmcgui.ListItem())
         except Exception:
             pass
+
+        if self.params.get('absolute') == 'true':
+            from resources.lib.letter_navigation import jump
+            jump('#' if letter == '0' else letter)
+            return
 
         if letter == '0':
             jumpcmd = 'lastpage' if xbmc.getInfoLabel('Container.SortOrder') == 'Descending' else 'firstpage'
