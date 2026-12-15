@@ -8,6 +8,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
+from resources.lib.embycon_fanart_fix import check_fanart_fix
 
 _last_check = -60.0
 _original = re.compile(rb"(?m)^( {8})info_tag_music\.setTrack\(item_details\.track_number\)(\r?\n)")
@@ -26,6 +27,7 @@ def check_music_fix():
         if not xbmc.getCondVisibility("System.HasAddon(plugin.video.embycon)"):
             return
         emby = xbmcaddon.Addon("plugin.video.embycon")
+        check_fanart_fix(emby)
         target = Path(xbmcvfs.translatePath(emby.getAddonInfo("path"))) / "resources" / "lib" / "item_functions.py"
         original = target.read_bytes()
         patched, count = _original.subn(_replacement, original)

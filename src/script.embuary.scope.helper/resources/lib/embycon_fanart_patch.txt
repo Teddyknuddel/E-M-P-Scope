@@ -1,0 +1,65 @@
+# EMP_SCOPE_MUSIC_FANART_V1
+import json
+import re
+import time
+
+_emp_music_artist_cache = {}
+
+
+def _emp_music_artist_fanart(item, server, maxwidth, download_utils):
+    """Use the real track artists, never unrelated library backgrounds."""
+    try:
+        refs = item.get("ArtistItems") or []
+        if item.get("Type") == "MusicAlbum" and not refs:
+            refs = item.get("AlbumArtists") or []
+        if not refs:
+            return ""
+        ids = []
+        for ref in refs:
+            if not isinstance(ref, dict) or not ref.get("Id"):
+                continue
+            name = re.sub(r"[^a-z0-9]", "", str(ref.get("Name", "")).casefold())
+            if name in ("va", "various", "variousartists", "unknownartist"):
+                continue
+            ids.append(str(ref["Id"]))
+        if not ids:
+            return ""
+        identity = (server, download_utils.get_user_id())
+        now = time.monotonic()
+        cached = _emp_music_artist_cache.get(identity)
+        if cached is None or now >= cached[0]:
+            artists = {}
+            start = 0
+            try:
+                while True:
+                    result = json.loads(download_utils.download_url(
+                        "{server}/emby/Artists?Recursive=true&IncludeItemTypes=Audio"
+                        "&UserId={userid}&EnableImageTypes=Backdrop&ImageTypeLimit=1"
+                        "&Limit=1000&StartIndex=" + str(start) + "&format=json",
+                        suppress=True))
+                    if not isinstance(result, dict) or not isinstance(result.get("Items"), list):
+                        raise ValueError("Invalid artist response")
+                    batch = result["Items"]
+                    for artist in batch:
+                        if artist.get("Type") == "MusicArtist" and artist.get("Id") and artist.get("BackdropImageTags"):
+                            artists[str(artist["Id"])] = artist
+                    start += len(batch)
+                    if not batch or start >= int(result.get("TotalRecordCount", start)):
+                        break
+                    if start > 100000:
+                        raise ValueError("Artist list too large")
+                cached = (now + 300, artists)
+            except Exception:
+                cached = (now + 30, cached[1] if cached else {})
+            _emp_music_artist_cache[identity] = cached
+        for artist_id in ids:
+            artist = cached[1].get(artist_id)
+            if artist:
+                return download_utils.get_artwork(artist, "Backdrop", parent=False,
+                                                   server=server, maxwidth=maxwidth)
+    except Exception:
+        # Artwork is optional. Playback and browsing must remain functional.
+        pass
+    return ""
+
+
