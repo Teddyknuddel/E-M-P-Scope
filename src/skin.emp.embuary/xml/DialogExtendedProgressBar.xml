@@ -10,7 +10,7 @@
 		</control>
 		<control type="group">
 			<include>Animation_ScrollbarIsVisible</include>
-			<visible>!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(visualisation)</visible>
+			<visible>!Window.IsVisible(fullscreenvideo) + !Window.IsVisible(visualisation) + [Skin.HasSetting(EmpScopeShowPvrProgress) | ![String.IsEqual(Control.GetLabel(30),$LOCALIZE[19004]) | String.IsEqual(Control.GetLabel(30),$LOCALIZE[19235]) | String.IsEqual(Control.GetLabel(30),$LOCALIZE[19239])]]</visible>
 			<animation effect="slide" start="0,0" end="0,80" tween="sine" easing="inout" time="500">WindowCLose</animation>
 			<animation effect="slide" start="0,80" end="0,0" tween="sine" easing="inout" time="500">WindowOpen</animation>
 			<animation effect="slide" start="0,0" end="0,80" tween="sine" easing="inout" time="500">Hidden</animation>
@@ -69,15 +69,6 @@
 					<align>right</align>
 					<font>Med20</font>
 					<textcolor>text_header_mainlabel</textcolor>
-				</control>
-				<control type="label" id="30">
-					<height>58</height>
-					<width>auto</width>
-					<aligny>center</aligny>
-					<align>right</align>
-					<font>Med20</font>
-					<textcolor>text_header_mainlabel</textcolor>
-					<label></label>
 				</control>
 				<control type="label" id="31">
 					<height>58</height>
