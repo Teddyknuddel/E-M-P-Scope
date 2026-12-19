@@ -1,5 +1,6 @@
 """Music tracks from Emby; playback remains with EmbyCon."""
 import json
+import html
 import re
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -109,6 +110,114 @@ def list_artists(params, handle, server, user, token, parent, kind):
     return not monitor.abortRequested()
 
 
+def disc_names(overview):
+    """Read the explicit CD directory exported by MusikWerkstatt."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "\n", str(overview or "")))
+    names = {}
+    in_section = False
+    for line in plain.splitlines():
+        line = line.strip()
+        if line == "E.M.P. Scope - CD-Verzeichnis":
+            in_section = True
+            continue
+        if line == "E.M.P. Scope - Ende CD-Verzeichnis":
+            return names if in_section else {}
+        if in_section and line:
+            match = re.fullmatch(r"CD ([1-9][0-9]{0,3}) - (.{1,400})", line)
+            if not match or int(match[1]) in names:
+                return {}
+            names[int(match[1])] = match[2]
+    return {}
+
+
+def music_url(**params):
+    return "plugin://script.embuary.scope.helper/?" + urlencode({
+        "info": "embymusictracks", "empscope_library": "music", **params})
+
+
+def list_albums(handle, server, user, token, parent):
+    opener = build_opener(NoRedirect())
+    monitor = xbmc.Monitor()
+    endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
+    filters = {"Recursive": "true", "IncludeItemTypes": "MusicAlbum",
+               "SortBy": "Name", "SortOrder": "Ascending", "ImageTypeLimit": 1,
+               "EnableImageTypes": "Primary,Backdrop", "Fields": "AlbumArtists"}
+    if parent:
+        filters["ParentId"] = parent
+    xbmcplugin.setContent(handle, "albums")
+    xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
+    seen = set()
+    for item in fetch_pages(opener, endpoint, filters, token, monitor):
+        iid = str(item.get("Id") or "")
+        if not iid or iid in seen or item.get("Type") != "MusicAlbum":
+            continue
+        seen.add(iid)
+        name = str(item.get("Name") or "")
+        li = xbmcgui.ListItem(label=name, offscreen=True)
+        tag = li.getMusicInfoTag()
+        tag.setMediaType("album")
+        tag.setAlbum(name)
+        artist = str(item.get("AlbumArtist") or "")
+        tag.setArtist(artist)
+        tag.setAlbumArtist(artist)
+        primary = image(server, iid, (item.get("ImageTags") or {}).get("Primary"))
+        art = {key: primary for key in ("thumb", "poster", "icon") if primary}
+        backdrops = item.get("BackdropImageTags") or []
+        if backdrops:
+            art["fanart"] = image(server, iid, backdrops[0], "Backdrop/0")
+        li.setArt(art)
+        li.setProperty("id", iid)
+        li.setProperty("ItemType", "MusicAlbum")
+        li.setContentLookup(False)
+        xbmcplugin.addDirectoryItem(handle, music_url(album_id=iid), li, True)
+    return not monitor.abortRequested()
+
+
+def album_disc_selection(handle, server, user, token, album_id):
+    """Return True when the album has a directory of named discs."""
+    opener = build_opener(NoRedirect())
+    endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items/{quote(album_id, safe='')}"
+    req = Request(endpoint, headers={"X-Emby-Token": token})
+    with opener.open(req, timeout=15) as response:
+        album = json.load(response)
+    if album.get("Type") != "MusicAlbum":
+        raise ValueError("Invalid album selection")
+    names = disc_names(album.get("Overview"))
+    if not names:
+        return False
+    endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
+    monitor = xbmc.Monitor()
+    discs = {}
+    for item in fetch_pages(opener, endpoint, {"ParentId": album_id,
+            "Recursive": "true", "IncludeItemTypes": "Audio", "ImageTypeLimit": 1},
+            token, monitor):
+        if item.get("Type") != "Audio":
+            continue
+        disc = number(item.get("ParentIndexNumber")) or 1
+        primary = image(server, item.get("Id"), (item.get("ImageTags") or {}).get("Primary"))
+        if disc not in discs or not discs[disc]:
+            discs[disc] = primary
+    if monitor.abortRequested():
+        raise ValueError("Music listing aborted")
+    if not discs:
+        return False
+    primary = image(server, album_id, (album.get("ImageTags") or {}).get("Primary"))
+    xbmcplugin.setContent(handle, "albums")
+    xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_NONE)
+    for disc in sorted(discs):
+        label = "CD " + str(disc) + (" - " + names[disc] if disc in names else "")
+        li = xbmcgui.ListItem(label=label, offscreen=True)
+        tag = li.getMusicInfoTag()
+        tag.setMediaType("album")
+        tag.setAlbum(label)
+        tag.setAlbumArtist(str(album.get("AlbumArtist") or ""))
+        picture = discs[disc] or primary
+        li.setArt({key: picture for key in ("thumb", "poster", "icon") if picture})
+        li.setContentLookup(False)
+        xbmcplugin.addDirectoryItem(handle, music_url(album_id=album_id, disc=str(disc)), li, True)
+    return True
+
+
 def list_tracks(params, handle):
     success = False
     try:
@@ -130,6 +239,20 @@ def list_tracks(params, handle):
         address = urlsplit(server)
         if not address.hostname or address.username or address.path or address.query or address.fragment:
             raise ValueError("Invalid Emby address")
+        if params.get("album_list") == "1":
+            success = list_albums(handle, server, user, token, parent)
+            return
+        album_id = params.get("album_id", "")
+        selected_disc = params.get("disc", "")
+        if album_id:
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", album_id):
+                raise ValueError("Invalid album selection")
+            if selected_disc and not re.fullmatch(r"[1-9][0-9]{0,3}", selected_disc):
+                raise ValueError("Invalid disc selection")
+            if not selected_disc and album_disc_selection(handle, server, user, token, album_id):
+                success = True
+                return
+            parent = album_id
         artist_list = params.get("artist_list", "")
         if artist_list in ("artist", "album"):
             success = list_artists(params, handle, server, user, token, parent, artist_list)
@@ -144,6 +267,8 @@ def list_tracks(params, handle):
                    "Limit": 500}
         if parent:
             filters["ParentId"] = parent
+        if album_id:
+            filters["SortBy"] = "ParentIndexNumber,IndexNumber,Name"
         if artist_id:
             filters["AlbumArtistIds" if artist_kind == "album" else "ArtistIds"] = artist_id
         if params.get("favorite") == "1":
@@ -151,6 +276,8 @@ def list_tracks(params, handle):
         endpoint = f"{server}/emby/Users/{quote(user, safe='')}/Items?"
         opener = build_opener(NoRedirect())
         xbmcplugin.setContent(handle, "songs")
+        if album_id:
+            xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_NONE)
         xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
         xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_ARTIST)
         xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_ALBUM)
@@ -165,6 +292,8 @@ def list_tracks(params, handle):
             items = data.get("Items") or []
             rows = []
             for item in items:
+                if selected_disc and (number(item.get("ParentIndexNumber")) or 1) != int(selected_disc):
+                    continue
                 if artist_id and not any(str(ref.get("Id") or "") == artist_id for ref in artist_refs(item, artist_kind)):
                     continue
                 item_id = str(item.get("Id") or "")
@@ -177,6 +306,8 @@ def list_tracks(params, handle):
                 tag.setMediaType("song")
                 tag.setTitle(name)
                 tag.setTrack(number(item.get("IndexNumber")))
+                if hasattr(tag, "setDisc"):
+                    tag.setDisc(number(item.get("ParentIndexNumber")) or 1)
                 tag.setDuration(number(item.get("RunTimeTicks")) // 10000000)
                 tag.setYear(number(item.get("ProductionYear")))
                 tag.setAlbum(str(item.get("Album") or ""))
