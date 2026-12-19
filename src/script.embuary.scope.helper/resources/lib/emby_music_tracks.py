@@ -135,6 +135,41 @@ def music_url(**params):
         "info": "embymusictracks", "empscope_library": "music", **params})
 
 
+def primary_image(server, item):
+    """Resolve the actual Emby image owner, including inherited artwork."""
+    tags = item.get("ImageTags") or {}
+    inherited = item.get("PrimaryImageTag")
+    owner = item.get("PrimaryImageItemId")
+    if inherited:
+        return image(server, owner or item.get("Id"), inherited)
+    return image(server, owner or item.get("Id"), tags.get("Primary"))
+
+
+def album_track_covers(opener, endpoint, token, monitor, parent, album_ids, server):
+    """One paginated, library-scoped audio query for all missing album covers."""
+    if not album_ids:
+        return {}
+    filters = {"Recursive": "true", "IncludeItemTypes": "Audio",
+               "EnableImageTypes": "Primary", "ImageTypeLimit": 1,
+               "SortBy": "SortName"}
+    if parent:
+        filters["ParentId"] = parent
+    covers = {}
+    for track in fetch_pages(opener, endpoint, filters, token, monitor):
+        aid = str(track.get("AlbumId") or "")
+        if track.get("Type") != "Audio" or aid not in album_ids or aid in covers:
+            continue
+        owner = track.get("PrimaryImageItemId")
+        if owner and str(owner) not in (aid, str(track.get("Id"))):
+            continue
+        picture = primary_image(server, track)
+        if picture:
+            covers[aid] = picture
+        if album_ids <= covers.keys():
+            break
+    return covers
+
+
 def list_albums(handle, server, user, token, parent):
     opener = build_opener(NoRedirect())
     monitor = xbmc.Monitor()
@@ -146,12 +181,23 @@ def list_albums(handle, server, user, token, parent):
         filters["ParentId"] = parent
     xbmcplugin.setContent(handle, "albums")
     xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_LABEL)
-    seen = set()
+    albums = {}
     for item in fetch_pages(opener, endpoint, filters, token, monitor):
         iid = str(item.get("Id") or "")
-        if not iid or iid in seen or item.get("Type") != "MusicAlbum":
-            continue
-        seen.add(iid)
+        if iid and item.get("Type") == "MusicAlbum":
+            albums.setdefault(iid, item)
+    if monitor.abortRequested():
+        return False
+    primary = {iid: primary_image(server, item) for iid, item in albums.items()}
+    missing = {iid for iid, picture in primary.items() if not picture}
+    try:
+        fallback = album_track_covers(opener, endpoint, token, monitor, parent, missing, server)
+    except Exception as exc:
+        xbmc.log("E.M.P. Scope: album cover lookup failed: " + type(exc).__name__, xbmc.LOGWARNING)
+        fallback = {}
+    if monitor.abortRequested():
+        return False
+    for iid, item in albums.items():
         name = str(item.get("Name") or "")
         li = xbmcgui.ListItem(label=name, offscreen=True)
         tag = li.getMusicInfoTag()
@@ -160,8 +206,8 @@ def list_albums(handle, server, user, token, parent):
         artist = str(item.get("AlbumArtist") or "")
         tag.setArtist(artist)
         tag.setAlbumArtist(artist)
-        primary = image(server, iid, (item.get("ImageTags") or {}).get("Primary"))
-        art = {key: primary for key in ("thumb", "poster", "icon") if primary}
+        picture = primary[iid] or fallback.get(iid, "")
+        art = {key: picture for key in ("thumb", "poster", "icon", "album.thumb") if picture}
         backdrops = item.get("BackdropImageTags") or []
         if backdrops:
             art["fanart"] = image(server, iid, backdrops[0], "Backdrop/0")
@@ -194,14 +240,14 @@ def album_disc_selection(handle, server, user, token, album_id):
         if item.get("Type") != "Audio":
             continue
         disc = number(item.get("ParentIndexNumber")) or 1
-        primary = image(server, item.get("Id"), (item.get("ImageTags") or {}).get("Primary"))
+        primary = primary_image(server, item)
         if disc not in discs or not discs[disc]:
             discs[disc] = primary
     if monitor.abortRequested():
         raise ValueError("Music listing aborted")
     if not discs:
         return False
-    primary = image(server, album_id, (album.get("ImageTags") or {}).get("Primary"))
+    primary = primary_image(server, album)
     xbmcplugin.setContent(handle, "albums")
     xbmcplugin.addSortMethod(handle, xbmcplugin.SORT_METHOD_NONE)
     for disc in sorted(discs):
@@ -212,7 +258,7 @@ def album_disc_selection(handle, server, user, token, album_id):
         tag.setAlbum(label)
         tag.setAlbumArtist(str(album.get("AlbumArtist") or ""))
         picture = discs[disc] or primary
-        li.setArt({key: picture for key in ("thumb", "poster", "icon") if picture})
+        li.setArt({key: picture for key in ("thumb", "poster", "icon", "album.thumb") if picture})
         li.setContentLookup(False)
         xbmcplugin.addDirectoryItem(handle, music_url(album_id=album_id, disc=str(disc)), li, True)
     return True
