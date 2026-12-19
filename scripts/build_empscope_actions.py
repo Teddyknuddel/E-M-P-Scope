@@ -63,7 +63,9 @@ def unpack_sources(bundle, src):
 
 def package_files(folder):
     return {path.relative_to(folder.parent).as_posix(): path.read_bytes()
-            for path in sorted(folder.rglob("*")) if path.is_file()}
+            for path in sorted(folder.rglob("*")) if path.is_file()
+            and "__pycache__" not in path.relative_to(folder).parts
+            and path.suffix not in (".pyc", ".pyo")}
 
 
 def fingerprint(files):

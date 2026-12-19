@@ -34,7 +34,7 @@ jobs:
           curl -fsSL --retry 3 "$SEED_URL" -o "$RUNNER_TEMP/seed.zip"
           printf '%s  %s\n' "$SEED_SHA256" "$RUNNER_TEMP/seed.zip" | sha256sum --check
       - name: Regressionstests für Musikbilder und Arrow
-        run: python3 -m unittest discover -s scripts -p "test_*.py"
+        run: python3 -B -m unittest discover -s scripts -p "test_*.py"
       - name: Repository aus Git-Quellen bauen
         run: python3 scripts/build_empscope_actions.py build "$RUNNER_TEMP/seed.zip" src _site
       - uses: actions/upload-artifact@v6
