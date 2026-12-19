@@ -946,7 +946,14 @@
 						<height>WidgetPixel280$PARAM[widget_size]</height>
 						<texture colordiffuse="$VAR[ThumbFallbackColor]">common/white.jpg</texture>
 						<aspectratio>stretch</aspectratio>
-						<visible>String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)</visible>
+						<visible>![Container.Content(albums) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.Property(ItemType),MusicAlbum)] + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]</visible>
+					</control>
+					<control type="image">
+						<width>WidgetPixel280$PARAM[widget_size]</width>
+						<height>WidgetPixel280$PARAM[widget_size]</height>
+						<texture colordiffuse="thumb_background">common/white.jpg</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>[Container.Content(albums) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.Property(ItemType),MusicAlbum)] + [String.IsEmpty(ListItem.Icon) | String.StartsWith(ListItem.Icon,Default)]</visible>
 					</control>
 					<control type="image">
 						<width>WidgetPixel280$PARAM[widget_size]</width>
