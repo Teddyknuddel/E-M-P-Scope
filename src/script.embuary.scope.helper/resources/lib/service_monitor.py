@@ -15,6 +15,7 @@ from resources.lib.image import *
 from resources.lib.player_monitor import PlayerMonitor
 from resources.lib.embycon_translation import check_translation
 from resources.lib.embycon_music_fix import check_music_fix
+from resources.lib.music_views import MusicViewTracker
 
 ########################
 
@@ -32,6 +33,7 @@ class Service(xbmc.Monitor):
     def __init__(self):
         self.player_monitor = False
         self.restart = False
+        self.music_views = MusicViewTracker()
         self.screensaver = False
         self.current_skin = xbmc.getSkinDir()
         self.service_enabled = ADDON.getSettingBool('service')
@@ -95,6 +97,20 @@ class Service(xbmc.Monitor):
             DIALOG.notification(ADDON_ID, ADDON.getLocalizedString(32006))
             self.__init__()
 
+    def wait_with_music_views(self, seconds):
+        """Keep the existing timed-task interval but observe music navigation during waits."""
+        deadline = time.monotonic() + max(0.0, seconds)
+        while not self.abortRequested() and not self.restart:
+            try:
+                self.music_views.tick()
+            except Exception as error:
+                log('Music view: %s' % type(error).__name__, force=True)
+                self.music_views = MusicViewTracker()
+                return self.waitForAbort(max(0.0, deadline - time.monotonic()))
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or self.waitForAbort(min(0.25, remaining)):
+                return
+
     def keep_alive(self):
         log('Service: Disabled', force=True)
 
@@ -102,7 +118,7 @@ class Service(xbmc.Monitor):
             self.check_skin_change()
             check_music_fix()
             check_translation()
-            self.waitForAbort(5)
+            self.wait_with_music_views(5)
 
         self.stop()
 
@@ -173,7 +189,7 @@ class Service(xbmc.Monitor):
                 else:
                     widget_refresh += service_interval
 
-            self.waitForAbort(service_interval)
+            self.wait_with_music_views(service_interval)
 
         self.stop()
 

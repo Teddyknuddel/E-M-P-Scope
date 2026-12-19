@@ -12,6 +12,8 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from resources.lib.music_views import MODES, LEGACY, music_context, preferred, choose_view
+
 
 EMBYCON = "plugin.video.embycon"
 PREFIX = "EmpScope.EmbyConHub"
@@ -93,42 +95,24 @@ def _layout_write(path, layout):
 
 
 def musicview(params):
-    """Apply the skin's music view without relying on EmbyCon's settings."""
+    """Save a music view for its content type; the service applies it on navigation."""
     mode = params.get("mode", "")
+    context = music_context()
     if mode == "choose":
-        modes = ("52", "50", "53")
-        current = xbmc.getInfoLabel("Skin.String(EmpScopeMusicView)")
-        for candidate in modes:
-            if xbmc.getCondVisibility(f"Control.IsVisible({candidate})"):
+        current = preferred(context[1]) if context else xbmc.getInfoLabel("Skin.String(%s)" % LEGACY)
+        for candidate in MODES:
+            if xbmc.getCondVisibility("Control.IsVisible(%s)" % candidate):
                 current = candidate
                 break
         choice = xbmcgui.Dialog().select(xbmc.getLocalizedString(582),
             [_skin_text(31005), _skin_text(31004), xbmc.getLocalizedString(535)],
-            preselect=modes.index(current) if current in modes else 0)
+            preselect=MODES.index(current) if current in MODES else 0)
         if choice < 0:
             return
-        mode = modes[choice]
-    if mode in ("50", "52", "53"):
-        xbmc.executebuiltin(f"Skin.SetString(EmpScopeMusicView,{mode})")
-        xbmc.executebuiltin(f"Container.SetViewMode({mode})")
+        mode = MODES[choice]
+    if context and music_context() != context:
         return
-    monitor = xbmc.Monitor()
-    # OnLoad may execute before the plugin has populated the music window.
-    for _ in range(30):
-        if monitor.waitForAbort(0.2):
-            return
-        if not xbmc.getCondVisibility("Window.IsActive(music)"):
-            continue
-        if xbmc.getCondVisibility("Container.Content(artists) | Container.Content(albums) | Container.Content(songs)"):
-            if monitor.waitForAbort(0.6):
-                return
-            if not xbmc.getCondVisibility("Window.IsActive(music)"):
-                return
-            mode = xbmc.getInfoLabel("Skin.String(EmpScopeMusicView)")
-            if mode not in ("50", "52", "53"):
-                mode = "52"
-            xbmc.executebuiltin(f"Container.SetViewMode({mode})")
-            return
+    choose_view(mode, context)
 
 
 def openembyconhub(params):
