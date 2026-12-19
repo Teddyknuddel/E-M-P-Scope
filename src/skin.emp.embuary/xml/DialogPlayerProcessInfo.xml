@@ -6,16 +6,13 @@
     <animation effect="fade" end="0" start="100" time="150">WindowClose</animation>
     <controls>
 
-        <!-- Global background -->
+        <!-- Translucent existing gradient: preserve the movie behind the PPI. -->
         <control type="group">
             <top>-1000</top>
             <width>4000</width>
             <height>4160</height>
             <control type="image">
-                <texture colordiffuse="FF000000">common/gradient1.png</texture>
-            </control>
-            <control type="image">
-                <texture colordiffuse="80000000">common/gradient1.png</texture>
+                <texture colordiffuse="C008131B">common/gradient1.png</texture>
             </control>
         </control>
         <!-- Codec logos -->
@@ -35,7 +32,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
 				<!-- Video -->
                 <control type="label">
@@ -43,7 +41,8 @@
                     <top>-15</top>
                     <left>60</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>	
 	
                 <!-- Display mode -->
@@ -51,6 +50,7 @@
                     <top>40</top>
                     <label>$LOCALIZE[31500]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.displaymode))</visible>
                 </control>
@@ -59,7 +59,8 @@
                     <top>40</top>
                     <label>$INFO[Player.Process(amlogic.displaymode)]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.displaymode))</visible>
                 </control>
 
@@ -68,6 +69,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31501]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -75,7 +77,8 @@
                     <top>100</top>
                     <label>$INFO[Player.Process(video.width.raw)]x$INFO[Player.Process(video.height.raw)]$INFO[Player.Process(videoscantype)] $INFO[Player.Process(videofps)] FPS</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
                 <control type="label">
@@ -83,7 +86,8 @@
                     <top>100</top>
                     <label>$INFO[Player.Process(videowidth)]x$INFO[Player.Process(videoheight)]$INFO[Player.Process(videoscantype)] $INFO[Player.Process(videofps)] FPS</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
 
@@ -92,6 +96,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31523]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.pixformat))</visible>
                 </control>
@@ -100,6 +105,7 @@
                     <top>160</top>
                     <label>[COLOR dialog_fg_90]$INFO[Player.Process(amlogic.pixformat)][/COLOR]$VAR[DVTunnelVar, [COLOR dialog_fg_70](,)[/COLOR]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.pixformat))</visible>
                 </control>
 			
@@ -108,6 +114,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31504]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.bit.depth))</visible>
                 </control>
@@ -116,6 +123,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31523] (Source):</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.bit.depth))</visible>
                 </control>
@@ -125,6 +133,7 @@
                     <top>220</top>
                     <label>$INFO[Player.Process(video.bit.depth)]-bit</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.bit.depth))</visible>
                 </control>
@@ -135,6 +144,7 @@
                     <top>220</top>
                     <label>$INFO[Player.Process(pixformat)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.bit.depth))</visible>
                     <visible>!String.IsEmpty(Player.Process(pixformat))</visible>
@@ -147,6 +157,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.bit.depth))</visible>
                     <visible>String.IsEmpty(Player.Process(pixformat)) | String.IsEqual(Player.Process(pixformat),unknown)</visible>
@@ -157,6 +168,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31524]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -164,6 +176,7 @@
                     <top>280</top>
                     <label>$INFO[Player.Process(videodar)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>				
                 <!-- Decoder -->
@@ -171,6 +184,7 @@
                     <top>340</top>
                     <label>$LOCALIZE[31505]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -178,13 +192,15 @@
                     <top>340</top>
                     <label>[UPPERCASE]$INFO[Player.Process(videodecoder)][/UPPERCASE] $VAR[VideoDecoder,(,)]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                 </control>				
                 <!-- Codec -->
                 <control type="label">
                     <top>400</top>
                     <label>$LOCALIZE[31546]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -192,13 +208,15 @@
                     <top>400</top>
                     <label>[UPPERCASE]$INFO[VideoPlayer.VideoCodec][/UPPERCASE]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                 </control>				
                 <!-- Deinterlacing -->
                 <control type="label">
                     <top>460</top>
                     <label>$LOCALIZE[31531]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -206,6 +224,7 @@
                     <top>460</top>
                     <label>[CAPITALIZE]$INFO[Player.Process(deintmethod)][/CAPITALIZE]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>				
                 <!-- Bitrate -->
@@ -213,6 +232,7 @@
                     <top>520</top>
                     <label>$LOCALIZE[31547]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
 
@@ -222,6 +242,7 @@
                     <top>520</top>
                     <label>$INFO[Player.Process(video.live.mibit.rate),, $LOCALIZE[31503]] $INFO[VideoPlayer.VideoMibitRate,- [COLOR dialog_fg_70](Ø , $LOCALIZE[31503])[/COLOR]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.live.mibit.rate))</visible>
                 </control>
@@ -232,6 +253,7 @@
                     <top>520</top>
                     <label>$INFO[Player.Process(videolivebitrate)] $INFO[VideoPlayer.VideoBitrate,- [COLOR dialog_fg_70](Ø , $LOCALIZE[31512])[/COLOR]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.live.mibit.rate))</visible>
                     <visible>!String.IsEmpty(Player.Process(videolivebitrate))</visible>
@@ -243,6 +265,7 @@
                     <top>520</top>
                     <label>$INFO[VideoPlayer.VideoBitrate,, $LOCALIZE[31512]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.live.mibit.rate))</visible>
                     <visible>String.IsEmpty(Player.Process(videolivebitrate))</visible>
@@ -255,6 +278,7 @@
                     <top>520</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.live.mibit.rate))</visible>
                     <visible>String.IsEmpty(Player.Process(videolivebitrate))</visible>
@@ -270,7 +294,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
 
                 <control type="label">
@@ -278,7 +303,8 @@
                     <top>-15</top>
                     <left>60</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
 
                 <!-- p3i / CPM playback pipeline -->
@@ -286,6 +312,7 @@
                     <top>40</top>
                     <label>$LOCALIZE[31506]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -297,6 +324,7 @@
                     <width>45</width>
                     <label>$VAR[VS10ModeVar]</label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
 
@@ -307,6 +335,7 @@
                     <width>660</width>
                     <label>$INFO[Player.Process(amlogic.vs10.mode)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
@@ -316,6 +345,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31548]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -326,7 +356,8 @@
                     <align>left</align>
                     <label>$VAR[DVHDRSummaryVar]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <scroll>true</scroll>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -335,6 +366,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31502]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -343,6 +375,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(amlogic.eoft_gamut)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -351,6 +384,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31527]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -360,7 +394,8 @@
                     <width>705</width>
                     <label>$VAR[CPMSourceHDRVar]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <scroll>true</scroll>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -370,6 +405,7 @@
                     <top>40</top>
                     <label>HDR / DV:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -380,7 +416,8 @@
                     <width>705</width>
                     <label>$INFO[VideoPlayer.HdrType]$INFO[VideoPlayer.HdrDetail, ,]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <scroll>true</scroll>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>!String.IsEmpty(VideoPlayer.HdrType)</visible>
@@ -392,6 +429,7 @@
                     <width>705</width>
                     <label>$INFO[Player.Process(amlogic.eoft_gamut)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
@@ -404,6 +442,7 @@
                     <top>40</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>String.IsEmpty(VideoPlayer.HdrType)</visible>
@@ -415,6 +454,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31502]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>!String.IsEmpty(Player.Process(amlogic.eoft_gamut))</visible>
@@ -426,6 +466,7 @@
                     <width>705</width>
                     <label>$INFO[Player.Process(amlogic.eoft_gamut)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
@@ -437,6 +478,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31513]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -446,6 +488,7 @@
                     <top>280</top>
                     <label>$INFO[Player.Time] $INFO[Player.Duration,/ ,] [COLOR dialog_fg_70]$INFO[Player.Progress, (,%)][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>!String.IsEmpty(Player.Duration)</visible>
@@ -457,6 +500,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>String.IsEmpty(Player.Duration) | PVR.IsPlayingTV</visible>
@@ -467,6 +511,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31513]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                 </control>
@@ -476,6 +521,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Time] $INFO[Player.Duration,/ ,] [COLOR dialog_fg_70]$INFO[Player.Progress, (,%)][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>!String.IsEmpty(Player.Duration)</visible>
@@ -487,6 +533,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.width.raw))</visible>
                     <visible>String.IsEmpty(Player.Duration) | PVR.IsPlayingTV</visible>
@@ -507,7 +554,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- HDR Static Metadata -->
                 <control type="label">
@@ -515,13 +563,15 @@
                     <top>-15</top>
                     <left>54</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- HDR10 MDL -->
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31525]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -531,6 +581,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.min.lum)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.lum)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -539,6 +590,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31526]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -548,6 +600,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.max.cll)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.fall)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -561,7 +614,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>				
                 <!-- System -->
                 <control type="label">
@@ -569,13 +623,15 @@
                     <top>-15</top>
                     <left>60</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>				
                 <!-- Memory usage -->
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31534]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -583,6 +639,7 @@
                     <top>40</top>
                     <label>$INFO[system.memory(used.percent)] ($INFO[system.memory(used)] [COLOR dialog_fg_70]|[/COLOR] $INFO[system.memory(total)])</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>				
                 <!-- Processor -->
@@ -590,6 +647,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31514]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -597,6 +655,7 @@
                     <left>480</left>
                     <label>$INFO[System.CPUTemperature]$INFO[System.CpuAltUsage, [COLOR FF404040]|[/COLOR] ,]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>				
                 <!-- AML FPS -->
@@ -604,6 +663,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31536]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -612,6 +672,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(amlogic.video.fps.info)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -620,6 +681,7 @@
                     <top>160</top>
                     <label>-&gt;</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -628,6 +690,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(amlogic.video.fps.drop)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -635,6 +698,7 @@
                     <top>160</top>
                     <label>Video / GUI FPS:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -643,6 +707,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(videofps),, FPS] [COLOR dialog_fg_70]|[/COLOR] $INFO[System.FPS,, FPS]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(amlogic.video.fps.info))</visible>
                 </control>
@@ -651,6 +716,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31555]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -658,6 +724,7 @@
                     <top>220</top>
                     <label>$INFO[System.FPS] FPS</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>				
                 <!-- Player cache -->
@@ -665,6 +732,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31532]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -672,6 +740,7 @@
                     <top>280</top>
                     <label>$INFO[Player.CacheLevel,,%]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="group">
@@ -692,6 +761,7 @@
                     <top>340</top>
                     <label>$LOCALIZE[31508]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -699,6 +769,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(video.queue.level)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.queue.level))</visible>
                 </control>
@@ -707,6 +778,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(videoqueuelevel)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.queue.level))</visible>
                     <visible>!String.IsEmpty(Player.Process(videoqueuelevel))</visible>
@@ -716,6 +788,7 @@
                     <left>480</left>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.queue.level))</visible>
                     <visible>String.IsEmpty(Player.Process(videoqueuelevel))</visible>
@@ -754,6 +827,7 @@
                     <top>400</top>
                     <label>$LOCALIZE[31509]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -761,6 +835,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(video.queue.data.level)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.queue.data.level))</visible>
                 </control>
@@ -769,6 +844,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(videoqueuedatalevel)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.queue.data.level))</visible>
                     <visible>!String.IsEmpty(Player.Process(videoqueuedatalevel))</visible>
@@ -778,6 +854,7 @@
                     <left>480</left>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.queue.data.level))</visible>
                     <visible>String.IsEmpty(Player.Process(videoqueuedatalevel))</visible>
@@ -816,6 +893,7 @@
                     <top>460</top>
                     <label>$LOCALIZE[31510]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -823,6 +901,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(audio.queue.level)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(audio.queue.level))</visible>
                 </control>
@@ -831,6 +910,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(audioqueuelevel)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.queue.level))</visible>
                     <visible>!String.IsEmpty(Player.Process(audioqueuelevel))</visible>
@@ -840,6 +920,7 @@
                     <left>480</left>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.queue.level))</visible>
                     <visible>String.IsEmpty(Player.Process(audioqueuelevel))</visible>
@@ -878,6 +959,7 @@
                     <top>520</top>
                     <label>$LOCALIZE[31511]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -885,6 +967,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(audio.queue.data.level)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(audio.queue.data.level))</visible>
                 </control>
@@ -893,6 +976,7 @@
                     <left>480</left>
                     <label>$INFO[Player.Process(audioqueuedatalevel)]%</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.queue.data.level))</visible>
                     <visible>!String.IsEmpty(Player.Process(audioqueuedatalevel))</visible>
@@ -902,6 +986,7 @@
                     <left>480</left>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.queue.data.level))</visible>
                     <visible>String.IsEmpty(Player.Process(audioqueuedatalevel))</visible>
@@ -946,7 +1031,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
 
                 <control type="label">
@@ -954,13 +1040,15 @@
                     <top>-15</top>
                     <left>68</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
 
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31546]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -969,7 +1057,8 @@
                     <width>705</width>
                     <label>$VAR[AudioCodecVar] $VAR[AudioChannelsVar] $VAR[AudioCodecSpatialVar]$INFO[Player.Process(audiodecoder), | ,]$INFO[Player.Process(audiochannelssink), (Sink: ,)]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <scroll>true</scroll>
                 </control>
 
@@ -977,6 +1066,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31551]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -984,6 +1074,7 @@
                     <top>100</top>
                     <label>$INFO[Player.Process(audiobitspersample),,-bit] $INFO[Player.Process(audio.sample.rate),[COLOR dialog_fg_70]/[/COLOR] , kHz]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(audio.sample.rate))</visible>
                 </control>
@@ -992,6 +1083,7 @@
                     <top>100</top>
                     <label>$INFO[Player.Process(audiobitspersample),,-bit] $INFO[Player.Process(audiosamplerate),[COLOR dialog_fg_70]/[/COLOR] , Hz]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.sample.rate))</visible>
                     <visible>!String.IsEmpty(Player.Process(audiosamplerate))</visible>
@@ -1001,6 +1093,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.sample.rate))</visible>
                     <visible>String.IsEmpty(Player.Process(audiosamplerate))</visible>
@@ -1011,6 +1104,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31547]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
 
@@ -1020,6 +1114,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(audio.live.kibit.rate),, $LOCALIZE[31512]] $INFO[VideoPlayer.AudioKibitRate,- [COLOR dialog_fg_70](Ø , $LOCALIZE[31512])[/COLOR]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(audio.live.kibit.rate))</visible>
                 </control>
@@ -1030,6 +1125,7 @@
                     <top>160</top>
                     <label>$INFO[Player.Process(audiolivebitrate)] $INFO[VideoPlayer.AudioBitrate,- [COLOR dialog_fg_70](Ø , $LOCALIZE[31512])[/COLOR]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.live.kibit.rate))</visible>
                     <visible>!String.IsEmpty(Player.Process(audiolivebitrate))</visible>
@@ -1041,6 +1137,7 @@
                     <top>160</top>
                     <label>$INFO[VideoPlayer.AudioBitrate,, $LOCALIZE[31512]]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.live.kibit.rate))</visible>
                     <visible>String.IsEmpty(Player.Process(audiolivebitrate))</visible>
@@ -1053,6 +1150,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(audio.live.kibit.rate))</visible>
                     <visible>String.IsEmpty(Player.Process(audiolivebitrate))</visible>
@@ -1063,6 +1161,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31552]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1070,6 +1169,7 @@
                     <top>220</top>
                     <label>[UPPERCASE]$INFO[VideoPlayer.AudioLanguage][/UPPERCASE]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
                     <visible>String.IsEmpty(VideoPlayer.AudioLanguageEx)</visible>
@@ -1080,6 +1180,7 @@
                     <width>705</width>
                     <label>[UPPERCASE]$INFO[VideoPlayer.AudioLanguage][/UPPERCASE] | $INFO[VideoPlayer.AudioLanguageEx]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                     <visible>!String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
@@ -1090,6 +1191,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(VideoPlayer.AudioLanguage)</visible>
                 </control>
@@ -1098,6 +1200,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31553]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1106,6 +1209,7 @@
                     <width>700</width>
                     <label>$VAR[SubtitleVar] $VAR[SubtitleNameVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <scroll>true</scroll>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>VideoPlayer.SubtitlesEnabled</visible>
@@ -1116,6 +1220,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[1223]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>VideoPlayer.HasSubtitles + !VideoPlayer.SubtitlesEnabled</visible>
                 </control>
@@ -1124,6 +1229,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!VideoPlayer.HasSubtitles</visible>
                 </control>
@@ -1138,7 +1244,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- DV Configuration -->
                 <control type="label">
@@ -1146,13 +1253,15 @@
                     <top>-15</top>
                     <left>54</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- Metadata -->
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31515]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1162,7 +1271,8 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.meta.version)]$VAR[DVConfigVersionVar, [COLOR dialog_fg_70](DV v,)[/COLOR]]</label>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_90</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>FFBFE9CD</textcolor>
                     <scroll>true</scroll>
                 </control>
                 <!-- N/A -->
@@ -1173,6 +1283,7 @@
                     <align>left</align>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.Contains(Player.Process(video.dovi.meta.version),CM) + String.IsEmpty(Player.Process(video.dovi.version.major))</visible>
                 </control>
@@ -1181,6 +1292,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31516]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1190,6 +1302,7 @@
                     <align>left</align>
                     <label>$VAR[DVProfileDetailVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1198,6 +1311,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31517]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1207,6 +1321,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.level)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>!String.IsEmpty(Player.Process(video.dovi.level)) + !String.IsEqual(Player.Process(video.dovi.level),0)</visible>
                 </control>
@@ -1219,6 +1334,7 @@
                     <align>left</align>
                     <label>$LOCALIZE[31533]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <visible>String.IsEmpty(Player.Process(video.dovi.level)) | String.IsEqual(Player.Process(video.dovi.level),0)</visible>
                 </control>
@@ -1227,6 +1343,7 @@
                     <top>220</top>
                     <label>$LOCALIZE[31518]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1236,6 +1353,7 @@
                     <align>left</align>
                     <label>$VAR[RPUPresentVar]</label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <!-- Base Layer -->
@@ -1243,6 +1361,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31519]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1252,6 +1371,7 @@
                     <align>left</align>
                     <label>$VAR[BLPresentVar]</label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <!-- Enhancement Layer -->
@@ -1259,6 +1379,7 @@
                     <top>340</top>
                     <label>$LOCALIZE[31520]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1268,6 +1389,7 @@
                     <align>left</align>
                     <label>$VAR[DVELPresentDetailVar]</label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1276,6 +1398,7 @@
                     <top>400</top>
                     <label>$LOCALIZE[31521]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1285,6 +1408,7 @@
                     <align>left</align>
                     <label>$VAR[DVELDetailVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1301,7 +1425,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- DV Levels Metadata -->
                 <control type="label">
@@ -1309,13 +1434,15 @@
                     <top>-15</top>
                     <left>54</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- HDR10 MDL -->
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31525]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1325,6 +1452,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.min.lum)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.lum)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1333,6 +1461,7 @@
                     <top>100</top>
                     <label>$LOCALIZE[31526]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1342,6 +1471,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.max.cll)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.fall)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1350,6 +1480,7 @@
                     <top>190</top>
                     <label>$LOCALIZE[31541]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1359,6 +1490,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.source.min.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.source.max.nits)] [COLOR dialog_fg_70]$LOCALIZE[31540] |[/COLOR] $VAR[DVSourcePQVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1367,6 +1499,7 @@
                     <top>250</top>
                     <label>$LOCALIZE[31542]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1376,6 +1509,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l6.max.cll)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l6.max.fall)] [COLOR dialog_fg_70]$LOCALIZE[31540] |[/COLOR] $VAR[DVL6LumVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1384,6 +1518,7 @@
                     <top>340</top>
                     <label>$LOCALIZE[31543]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1393,6 +1528,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l1.min.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.max.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.avg.nits)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1401,6 +1537,7 @@
                     <top>400</top>
                     <label>$LOCALIZE[31544]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1410,6 +1547,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l1.min.pq)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.max.pq)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.avg.pq)] [COLOR dialog_fg_70]$LOCALIZE[31545][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1426,7 +1564,8 @@
                     <label></label>
                     <top>-15</top>
                     <font>font_tiny_iconic</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- DV Levels Metadata -->
                 <control type="label">
@@ -1434,13 +1573,15 @@
                     <top>-15</top>
                     <left>54</left>
                     <font>font_tiny</font>
-                    <textcolor>dialog_fg_100</textcolor>
+                    <shadowcolor>FF000000</shadowcolor>
+                    <textcolor>$VAR[PlayerAccentColor]</textcolor>
                 </control>
                 <!-- HDR10 MDL -->
                 <control type="label">
                     <top>40</top>
                     <label>$LOCALIZE[31525]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1450,6 +1591,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.min.lum)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.lum)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1458,6 +1600,7 @@
                     <top>90</top>
                     <label>$LOCALIZE[31526]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1467,6 +1610,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.hdr.max.cll)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.hdr.max.fall)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1475,6 +1619,7 @@
                     <top>160</top>
                     <label>$LOCALIZE[31541]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1484,6 +1629,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.source.min.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.source.max.nits)] [COLOR dialog_fg_70]$LOCALIZE[31540] |[/COLOR] $VAR[DVSourcePQVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1492,6 +1638,7 @@
                     <top>210</top>
                     <label>$LOCALIZE[31542]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1501,6 +1648,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l6.max.cll)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l6.max.fall)] [COLOR dialog_fg_70]$LOCALIZE[31540] |[/COLOR] $VAR[DVL6LumVar]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1509,6 +1657,7 @@
                     <top>280</top>
                     <label>$LOCALIZE[31543]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1518,6 +1667,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l1.min.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.max.nits)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.avg.nits)] [COLOR dialog_fg_70]$LOCALIZE[31540][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1526,6 +1676,7 @@
                     <top>330</top>
                     <label>$LOCALIZE[31544]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1535,6 +1686,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l1.min.pq)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.max.pq)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l1.avg.pq)] [COLOR dialog_fg_70]$LOCALIZE[31545][/COLOR]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1543,6 +1695,7 @@
                     <top>400</top>
                     <label>$LOCALIZE[31567]:</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <control type="label">
@@ -1552,6 +1705,7 @@
                     <align>left</align>
                     <label>$INFO[Player.Process(video.dovi.l5.left.offset)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l5.right.offset)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l5.top.offset)] [COLOR dialog_fg_70]|[/COLOR] $INFO[Player.Process(video.dovi.l5.bottom.offset)]</label>
                     <font>font_tiny</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                     <scroll>true</scroll>
                 </control>
@@ -1561,6 +1715,7 @@
                     <top>400</top>
                     <label></label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
                 <!-- Arrows: Top to bottom with line icon -->
@@ -1570,6 +1725,7 @@
                     <angle>180</angle>
                     <label></label>
                     <font>font_tiny_iconic</font>
+                    <shadowcolor>FF000000</shadowcolor>
                     <textcolor>dialog_fg_90</textcolor>
                 </control>
             </control>
