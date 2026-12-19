@@ -6,14 +6,13 @@
     <animation effect="fade" end="0" start="100" time="150">WindowClose</animation>
     <controls>
 
-        <!-- Translucent existing gradient: preserve the movie behind the PPI. -->
-        <control type="group">
-            <top>-1000</top>
-            <width>4000</width>
-            <height>4160</height>
-            <control type="image">
-                <texture colordiffuse="C008131B">common/gradient1.png</texture>
-            </control>
+        <!-- Readability panel behind the existing bottom-half PPI, 75% opaque. -->
+        <control type="image">
+            <left>0</left>
+            <top>1020</top>
+            <width>3840</width>
+            <height>1140</height>
+            <texture colordiffuse="C0000000">common/white.jpg</texture>
         </control>
         <!-- Codec logos -->
         <include condition="Skin.HasSetting(ppi.useleftCodecLogos)">CodecLogosLeftPPI</include>
