@@ -522,7 +522,7 @@
 			<texturenofocus colordiffuse="panel_subitem">common/white.jpg</texturenofocus>
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.SetPath(RandomBackgroundImage)</onclick>
-			<label> $LOCALIZE[573]</label>
+			<label>• $LOCALIZE[573]</label>
 			<label2>$INFO[Skin.String(RandomBackgroundImage)]</label2>
 			<enable>Skin.HasSetting(ShowRandomBackgroundImage)</enable>
 			<visible>Skin.HasSetting(ShowRandomBackgroundImage)</visible>
@@ -605,7 +605,7 @@
 			<texturenofocus colordiffuse="panel_subitem">common/white.jpg</texturenofocus>
 			<include>LargeSettingsButton</include>
 			<onclick>Skin.SetString(CustomDeviceName_label)</onclick>
-			<label> $LOCALIZE[21899]</label>
+			<label>• $LOCALIZE[21899]</label>
 			<label2>$VAR[HeaderCustomDeviceName]</label2>
 			<visible>Skin.HasSetting(CustomDeviceName)</visible>
 		</control>
@@ -641,7 +641,13 @@
 			<label>$LOCALIZE[512]</label>
 			<label2>[COLOR $VAR[AccentColor]]ID: $VAR[StartUpWindow][/COLOR]</label2>
 		</control>
-	<control type="radiobutton" id="$PARAM[id]81"><include>LargeSettingsButton</include><label>Techniklogos auf Postern anzeigen</label><onclick>Skin.ToggleSetting(EmpScopeShowPosterMediaLogos)</onclick><selected>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</selected></control><control type="radiobutton" id="$PARAM[id]82"><include>LargeSettingsButton</include><label>HDR-Abzeichen auf Poster anzeigen</label><onclick>Skin.ToggleSetting(EmpScopeShowPosterHDRBadge)</onclick><selected>Skin.HasSetting(EmpScopeShowPosterHDRBadge)</selected></control></include>
+	<control type="radiobutton" id="$PARAM[id]83">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31887]</label>
+			<onclick>Skin.ToggleSetting(EmpScopeShowPvrProgress)</onclick>
+			<selected>Skin.HasSetting(EmpScopeShowPvrProgress)</selected>
+		</control>
+		<control type="radiobutton" id="$PARAM[id]81"><include>LargeSettingsButton</include><label>Techniklogos auf Postern anzeigen</label><onclick>Skin.ToggleSetting(EmpScopeShowPosterMediaLogos)</onclick><selected>Skin.HasSetting(EmpScopeShowPosterMediaLogos)</selected></control><control type="radiobutton" id="$PARAM[id]82"><include>LargeSettingsButton</include><label>HDR-Abzeichen auf Poster anzeigen</label><onclick>Skin.ToggleSetting(EmpScopeShowPosterHDRBadge)</onclick><selected>Skin.HasSetting(EmpScopeShowPosterHDRBadge)</selected></control></include>
 
 	<!-- playback / media -->
 	<include name="SkinSettingsPlaybackMedia">

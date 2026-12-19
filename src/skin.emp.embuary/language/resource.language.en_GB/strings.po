@@ -2603,3 +2603,7 @@ msgstr "All titles"
 msgctxt "#31886"
 msgid "Unwatched"
 msgstr "Unwatched"
+
+msgctxt "#31887"
+msgid "Show PVR background progress"
+msgstr "Show PVR background progress"
