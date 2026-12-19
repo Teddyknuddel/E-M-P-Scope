@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,11 +30,23 @@ UPSTREAM = '''def get_art(
 
 
 class Download:
+    def __init__(self):
+        self.calls = []
+        self.pages = []
+
+    def get_user_id(self):
+        return "user"
+
+    def download_url(self, url, suppress=False):
+        self.calls.append(url)
+        return json.dumps(self.pages.pop(0))
+
     def get_artwork(self, item, kind, parent, server, maxwidth):
         return "parent-fanart" if parent else "own-fanart"
 
     def image_url(self, item_id, kind, index, width, height, tag, server):
-        return f"{server}/Items/{item_id}/Images/{kind}?MaxWidth={width}"
+        assert tag, "Never request a tagless image"
+        return f"{server}/Items/{item_id}/Images/{kind}?MaxWidth={width}&Tag={tag}"
 
 
 class MusicArtTest(unittest.TestCase):
@@ -42,30 +55,72 @@ class MusicArtTest(unittest.TestCase):
                                 MODULE.with_name("embycon_fanart_patch.txt").read_text(encoding="utf-8") + '\n')
         old = fix.single_insert(old, fix.ART_ANCHOR, fix.ART_CODE_V1)
         new = fix.patch_art(old)
+        v2 = fix.single_upgrade(old, fix.ART_CODE_V1, fix.ART_CODE_V2)
+        self.assertEqual(new, fix.patch_art(v2))
         self.assertEqual(new, fix.patch_art(UPSTREAM))
         self.assertEqual(new, fix.patch_art(new))
 
-    def test_album_without_tag_and_existing_cover(self):
+    def test_album_direct_and_inherited_covers(self):
         namespace = {}
         exec(compile(fix.patch_art(UPSTREAM), "<test>", "exec"), namespace)
         get_art = namespace["get_art"]
         download = Download()
-        for thumb in ("", "existing"):
-            item = {"Id": "123", "Type": "MusicAlbum", "thumb": thumb}
-            art = get_art(item, "http://example.test/emby", 400, download)
-            expected = thumb or "http://example.test/emby/Items/123/Images/Primary?MaxWidth=400"
+        base = {"Id": "123", "Type": "MusicAlbum"}
+        server = "http://example.test/emby"
+        for item, expected in (
+            (dict(base, thumb="existing"), "existing"),
+            (dict(base, PrimaryImageItemId="track7", PrimaryImageTag="abc"),
+             server + "/Items/track7/Images/Primary?MaxWidth=400&Tag=abc"),
+            (dict(base, PrimaryImageTag="def"),
+             server + "/Items/123/Images/Primary?MaxWidth=400&Tag=def"),
+        ):
+            art = get_art(item, server, 400, download)
             self.assertEqual(art["thumb"], expected)
             self.assertEqual(art["poster"], expected)
             self.assertEqual(art["album.thumb"], expected)
             self.assertEqual(art["fanart"], "own-fanart")
+        self.assertEqual(download.calls, [])
         self.assertEqual(get_art({"Type": "Movie", "thumb": "poster"}, "", 400, download),
                          {"thumb": "poster", "poster": "", "fanart": "parent-fanart"})
 
+    def test_album_track_fallback_and_cache(self):
+        namespace = {}
+        exec(compile(fix.patch_art(UPSTREAM), "<test>", "exec"), namespace)
+        get_art = namespace["get_art"]
+        download = Download()
+        download.pages = [
+            {"Items": [{"Type": "Audio", "Id": "trackA", "AlbumId": "123",
+                        "ImageTags": {"Primary": "embedded"}},
+                       {"Type": "Audio", "Id": "trackB", "AlbumId": "456",
+                        "PrimaryImageItemId": "artist", "PrimaryImageTag": "wrong"}],
+             "TotalRecordCount": 3},
+            {"Items": [{"Type": "Audio", "Id": "trackC", "AlbumId": "789",
+                        "ImageTags": {"Primary": "second-page"}}], "TotalRecordCount": 3},
+        ]
+        server = "http://example.test/emby"
+        for album, expected in (("123", "trackA/Images/Primary?MaxWidth=400&Tag=embedded"),
+                                ("789", "trackC/Images/Primary?MaxWidth=400&Tag=second-page"),
+                                ("456", ""), ("missing", "")):
+            art = get_art({"Id": album, "Type": "MusicAlbum"}, server, 400, download)
+            self.assertEqual(art["thumb"], server + "/Items/" + expected if expected else "")
+        self.assertEqual(len(download.calls), 2)
+        self.assertIn("StartIndex=2", download.calls[1])
+
+    def test_album_missing_image_and_server_failure(self):
+        namespace = {}
+        exec(compile(fix.patch_art(UPSTREAM), "<test>", "exec"), namespace)
+        download = Download()
+        download.pages = [{"error": "server unavailable"}]
+        art = namespace["get_art"]({"Id": "123", "Type": "MusicAlbum"}, "server", 400, download)
+        self.assertEqual(art["thumb"], "")
+        self.assertEqual(art["fanart"], "own-fanart")
+
     def test_cache_upgrade(self):
-        old = fix.CACHE_ANCHOR + fix.CACHE_CODE.replace("emp-music-art-v2", "emp-music-fanart-v1")
-        new = fix.patch_cache(old)
-        self.assertIn("emp-music-art-v2", new)
-        self.assertEqual(new, fix.patch_cache(new))
+        for old_version in ("emp-music-art-v2", "emp-music-fanart-v1"):
+            old = fix.CACHE_ANCHOR + fix.CACHE_CODE.replace("emp-music-art-v3", old_version)
+            new = fix.patch_cache(old)
+            self.assertIn("emp-music-art-v3", new)
+            self.assertEqual(new, fix.patch_cache(new))
 
     def test_skin_xml(self):
         skin = ROOT / "src/skin.emp.embuary"

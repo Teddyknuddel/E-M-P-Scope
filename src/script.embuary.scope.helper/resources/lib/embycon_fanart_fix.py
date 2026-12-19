@@ -6,7 +6,8 @@ import pathlib
 
 MARKER = '# EMP_SCOPE_MUSIC_FANART_V1'
 CACHE_MARKER = '# EMP_SCOPE_MUSIC_FANART_CACHE_V1'
-ALBUM_MARKER = '# EMP_SCOPE_ALBUM_COVER_V2'
+ALBUM_MARKER = '# EMP_SCOPE_ALBUM_COVER_V3'
+ALBUM_MARKER_V2 = '# EMP_SCOPE_ALBUM_COVER_V2'
 ART_ANCHOR = '    if not art["fanart"]:\n        art["fanart"] = download_utils.get_artwork('
 ART_CODE_V1 = '''    # EMP_SCOPE_MUSIC_FANART_V1: only music, preserve all other artwork code.
     if item_type in ("MusicArtist", "MusicAlbum", "Audio"):
@@ -16,7 +17,7 @@ ART_CODE_V1 = '''    # EMP_SCOPE_MUSIC_FANART_V1: only music, preserve all other
         return art
 
 '''
-ALBUM_CODE = '''        # EMP_SCOPE_ALBUM_COVER_V2: Emby may expose generated primary art without a tag.
+ALBUM_CODE_V2 = '''        # EMP_SCOPE_ALBUM_COVER_V2: Emby may expose generated primary art without a tag.
         if item_type == "MusicAlbum":
             cover = art["thumb"] or art["poster"]
             if not cover and item.get("Id"):
@@ -26,11 +27,86 @@ ALBUM_CODE = '''        # EMP_SCOPE_ALBUM_COVER_V2: Emby may expose generated pr
             if cover:
                 art["thumb"] = art["poster"] = art["album.thumb"] = cover
 '''
+ART_CODE_V2 = ART_CODE_V1.replace('        set_artwork(["fanart"]', ALBUM_CODE_V2 + '        set_artwork(["fanart"]', 1)
+ALBUM_CODE = '''        # EMP_SCOPE_ALBUM_COVER_V3: resolve the actual tagged Emby image source.
+        if item_type == "MusicAlbum":
+            cover = art["thumb"] or art["poster"]
+            if not cover:
+                cover = _emp_album_cover(item, server, maxwidth, download_utils)
+            if cover:
+                art["thumb"] = art["poster"] = art["album.thumb"] = cover
+'''
 ART_CODE = ART_CODE_V1.replace('        set_artwork(["fanart"]', ALBUM_CODE + '        set_artwork(["fanart"]', 1)
+ALBUM_HELPER = '''# EMP_SCOPE_ALBUM_SOURCE_V3
+_emp_album_track_cache = {}
+
+
+def _emp_album_cover(item, server, maxwidth, download_utils):
+    """Use server-declared primary art, then genuine artwork from a track of this album."""
+    try:
+        album_id = item.get("Id")
+        if not album_id:
+            return ""
+        tag = item.get("PrimaryImageTag")
+        if tag:
+            source_id = item.get("PrimaryImageItemId") or album_id
+            return download_utils.image_url(str(source_id), "Primary", 0, maxwidth, 0, tag, server)
+        identity = (server, download_utils.get_user_id())
+        now = time.monotonic()
+        cached = _emp_album_track_cache.get(identity)
+        if cached is None or now >= cached[0]:
+            tracks = {}
+            start = 0
+            try:
+                while True:
+                    payload = json.loads(download_utils.download_url(
+                        "{server}/emby/Users/{userid}/Items?Recursive=true"
+                        "&IncludeItemTypes=Audio&EnableImageTypes=Primary&ImageTypeLimit=1"
+                        "&EnableTotalRecordCount=true&SortBy=SortName&Limit=1000&StartIndex="
+                        + str(start) + "&format=json", suppress=True))
+                    if not isinstance(payload, dict) or not isinstance(payload.get("Items"), list):
+                        raise ValueError("Invalid audio response")
+                    batch = payload["Items"]
+                    for track in batch:
+                        if track.get("Type") != "Audio" or not track.get("AlbumId"):
+                            continue
+                        tid = track.get("Id")
+                        tags = track.get("ImageTags") or {}
+                        tag = tags.get("Primary")
+                        if not tag:
+                            tag = track.get("PrimaryImageTag")
+                            tid = track.get("PrimaryImageItemId") or tid
+                        if not tid or not tag:
+                            continue
+                        aid = str(track["AlbumId"])
+                        # Prefer a real track source, not a generic artist or other album.
+                        # An inherited source is accepted only when it is this track or album.
+                        if str(tid) not in (str(track.get("Id")), aid):
+                            continue
+                        tracks.setdefault(aid, (str(tid), tag))
+                    start += len(batch)
+                    if not batch or start >= int(payload.get("TotalRecordCount", start)):
+                        break
+                    if start >= 100000:
+                        break
+                cached = (now + 300, tracks)
+            except Exception:
+                cached = (now + 30, cached[1] if cached else tracks)
+            _emp_album_track_cache[identity] = cached
+        source = cached[1].get(str(album_id))
+        if source:
+            return download_utils.image_url(source[0], "Primary", 0, maxwidth, 0, source[1], server)
+    except Exception:
+        # Optional artwork must never block music browsing.
+        pass
+    return ""
+
+
+'''
 CACHE_ANCHOR = '        line = user_id + "|" + str(server) + "|" + url\n'
 CACHE_CODE = '''        # EMP_SCOPE_MUSIC_FANART_CACHE_V1: discard stale artwork references only for music lists.
         if any(part in url.lower() for part in ("/artists", "musicartist", "musicalbum", "artistids", "albumartistids", "includeitemtypes=audio", "media_type=audio")):
-            line += "|emp-music-art-v2"
+            line += "|emp-music-art-v3"
 '''
 
 
@@ -51,18 +127,23 @@ def patch_art(text):
         if text.count(MARKER) != 2 or '_emp_music_artist_fanart(item, server, maxwidth, download_utils)' not in text:
             raise ValueError('Incomplete existing fanart patch')
         if ALBUM_MARKER in text:
+            if '# EMP_SCOPE_ALBUM_SOURCE_V3' not in text:
+                raise ValueError('Incomplete existing album patch')
             return text
-        return single_upgrade(text, ART_CODE_V1, ART_CODE)
+        old = ART_CODE_V2 if ALBUM_MARKER_V2 in text else ART_CODE_V1
+        text = single_upgrade(text, old, ART_CODE)
+        return single_insert(text, 'def get_art(\n', ALBUM_HELPER)
     snippet = pathlib.Path(__file__).with_name('embycon_fanart_patch.txt').read_text(encoding='utf-8')
-    text = single_insert(text, 'def get_art(\n', snippet + '\n')
+    text = single_insert(text, 'def get_art(\n', snippet + '\n' + ALBUM_HELPER)
     return single_insert(text, ART_ANCHOR, ART_CODE)
 
 
 def patch_cache(text):
     if CACHE_MARKER in text:
-        if '|emp-music-art-v2' in text:
+        if '|emp-music-art-v3' in text:
             return text
-        return single_upgrade(text, '|emp-music-fanart-v1', '|emp-music-art-v2')
+        old = '|emp-music-art-v2' if '|emp-music-art-v2' in text else '|emp-music-fanart-v1'
+        return single_upgrade(text, old, '|emp-music-art-v3')
     if text.count(CACHE_ANCHOR) != 1:
         # This optimization is optional on future EmbyCon versions.
         return text

@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.92[/B]
+
+- Albumcover: Emby-Bild-ID und Bild-Tag auswerten, bei fehlendem Albumcover ein vorhandenes Titelbild desselben Albums verwenden. Keine Bildanfragen ohne gültigen Tag. Musikcache erneuern.
+- Album artwork: resolve Emby primary image ID and tag, fall back to a track image from the same album, avoid tagless requests and refresh the music cache.
+
 [B]E.M.P. Scope 0.1.91[/B]
 
 - Albumcover: primäre Emby-Bilder auch ohne ImageTag anfordern; zusätzliche Artwork-Fallbacks für die Kachelansicht.
