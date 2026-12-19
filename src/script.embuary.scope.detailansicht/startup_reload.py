@@ -15,35 +15,10 @@ SKIN_ID = "skin.emp.embuary"
 DETAILS_ID = "script.embuary.scope.detailansicht"
 WATCHED_ADDONS = (SKIN_ID, DETAILS_ID, "script.embuary.scope.helper", "plugin.video.embycon")
 BUSY_WINDOWS = (
-    "Window.IsVisible(progressdialog) | "
+    "Window.IsVisible(progressdialog) | Window.IsVisible(extendedprogressdialog) | "
     "Window.IsVisible(busydialog) | Window.IsVisible(busydialognocancel) | "
     "System.ScreenSaverActive"
 )
-
-
-PVR_PROGRESS_DIALOG = 10151
-PVR_PROGRESS_HEADINGS = (19004, 19235, 19239)
-
-
-def pvr_background_progress():
-    """Only allow the non-modal PVR progress, not scans, installs or errors."""
-    if (not xbmc.getCondVisibility("Window.IsVisible(extendedprogressdialog)")
-            or xbmc.getCondVisibility("Skin.HasSetting(EmpScopeShowPvrProgress)")):
-        return False
-    try:
-        heading = xbmcgui.Window(PVR_PROGRESS_DIALOG).getControl(30).getLabel()
-        return bool(heading) and heading in {xbmc.getLocalizedString(i) for i in PVR_PROGRESS_HEADINGS}
-    except (RuntimeError, AttributeError, TypeError):
-        return False
-
-
-def startup_busy():
-    if xbmc.getCondVisibility(BUSY_WINDOWS):
-        return True
-    is_pvr = pvr_background_progress()
-    if xbmcgui.getCurrentWindowDialogId() not in ((NO_MODAL_DIALOG, PVR_PROGRESS_DIALOG) if is_pvr else (NO_MODAL_DIALOG,)):
-        return True
-    return xbmc.getCondVisibility("Window.IsVisible(extendedprogressdialog)") and not is_pvr
 
 
 def kodi_process():
@@ -143,7 +118,8 @@ class StartupReload:
             return
 
         if (skin != SKIN_ID or xbmcgui.getCurrentWindowId() != 10000
-                or startup_busy() or player.isPlaying()
+                or xbmcgui.getCurrentWindowDialogId() != NO_MODAL_DIALOG
+                or xbmc.getCondVisibility(BUSY_WINDOWS) or player.isPlaying()
                 or xbmc.getCondVisibility("Skin.HasSetting(EmpScopeEmbyConLoginPending)")):
             self.home_since = None
             return
