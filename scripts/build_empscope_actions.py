@@ -20,6 +20,10 @@ EMBYCON = "plugin.video.embycon"
 EMBYCON_REPOSITORY = "repository.embycon"
 EMBYCON_BOOTSTRAP = "repository.embycon-0.0.2.zip"
 EMBYCON_BOOTSTRAP_SHA256 = "4df77089f080ef90b82374303870ede863715dbc6c811b9c8e3cdd3fd4e5e5be"
+ARROW_ID = "script.module.arrow"
+ARROW_VERSION = "1.3.2"
+ARROW_ZIP = f"{ARROW_ID}-{ARROW_VERSION}.zip"
+ARROW_SHA256 = "b1ba5dd03e30de609e479cd8868c575d3f387169c715ffc61895a8cc05582f0d"
 
 
 def sources_manifest(folder):
@@ -90,6 +94,37 @@ def add_embycon_repository(catalog, packages):
     catalog.append(manifest)
 
 
+def add_arrow_package(src, catalog, packages):
+    """Publish the explicitly checked-in Arrow archive, including its catalog entry."""
+    data = (src / ARROW_ZIP).read_bytes()
+    if hashlib.sha256(data).hexdigest() != ARROW_SHA256:
+        raise ValueError("Unexpected Arrow archive checksum")
+    target = packages / ARROW_ID
+    target.mkdir(parents=True, exist_ok=True)
+    with ZipFile(BytesIO(data)) as archive:
+        manifest = ET.fromstring(archive.read(f"{ARROW_ID}/addon.xml"))
+        if (archive.testzip() or manifest.get("id") != ARROW_ID
+                or manifest.get("version") != ARROW_VERSION
+                or not any(name.startswith(f"{ARROW_ID}/lib/arrow/") for name in archive.namelist())):
+            raise ValueError("Invalid Arrow package")
+        icon = manifest.findtext("./extension[@point='xbmc.addon.metadata']/assets/icon")
+        if icon:
+            path = target / icon
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(archive.read(f"{ARROW_ID}/{icon}"))
+    for entry in catalog.findall(f"./addon[@id='{ARROW_ID}']"):
+        catalog.remove(entry)
+    catalog.append(manifest)
+    (target / ARROW_ZIP).write_bytes(data)
+    for dependency in manifest.findall("./requires/import"):
+        required = dependency.get("addon")
+        if required.startswith("xbmc."):
+            continue
+        available = catalog.find(f"./addon[@id='{required}']")
+        if available is None or version_tuple(available.get("version")) < version_tuple(dependency.get("version")):
+            raise ValueError(f"Arrow: missing or outdated dependency {required}")
+
+
 def build_site(bundle, src, site):
     if not (src / SKIN_ID / "addon.xml").is_file():
         raise ValueError("The E.M.P. Scope sources must be checked in")
@@ -99,6 +134,7 @@ def build_site(bundle, src, site):
     packages = site / "packages"
     catalog = ET.parse(packages / "addons.xml").getroot()
     add_embycon_repository(catalog, packages)
+    add_arrow_package(src, catalog, packages)
     known = {addon.get("id"): addon for addon in catalog}
     fingerprints = {}
 

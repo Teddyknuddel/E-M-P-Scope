@@ -1,3 +1,10 @@
+[B]E.M.P. Scope 0.1.91[/B]
+
+- Albumcover: primäre Emby-Bilder auch ohne ImageTag anfordern; zusätzliche Artwork-Fallbacks für die Kachelansicht.
+- Arrow 1.3.2 samt Abhängigkeiten im Repository-Build prüfen und bereitstellen.
+- Album artwork: request primary Emby artwork even without an image tag; extra tile artwork fallbacks.
+- Validate and publish Arrow 1.3.2 and its dependencies during repository builds.
+
 [B]E.M.P. Scope 0.1.22[/B]
 
 Ursprüngliches Embuary von Sualfred. E.M.P. Scope wird von Teddyknuddel entwickelt und gepflegt.

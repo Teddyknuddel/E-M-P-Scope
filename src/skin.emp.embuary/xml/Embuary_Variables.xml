@@ -905,6 +905,9 @@
 	<variable name="IconSquare">
 		<value condition="Window.IsVisible(MyPVRRecordings.xml) + !String.IsEqual(ListItem.ActualIcon,ListItem.Icon)">$INFO[ListItem.ActualIcon]</value>
 		<value condition="!String.IsEmpty(ListItem.Art(thumb)) + !String.StartsWith(ListItem.Art(thumb),Default)">$INFO[ListItem.Art(thumb)]</value>
+		<!-- Album artwork can be supplied under different keys by music providers. -->
+		<value condition="[Container.Content(albums) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.Property(type),MusicAlbum)] + !String.IsEmpty(ListItem.Art(album.thumb)) + !String.StartsWith(ListItem.Art(album.thumb),Default)">$INFO[ListItem.Art(album.thumb)]</value>
+		<value condition="[Container.Content(albums) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.Property(type),MusicAlbum)] + !String.IsEmpty(ListItem.Art(poster)) + !String.StartsWith(ListItem.Art(poster),Default)">$INFO[ListItem.Art(poster)]</value>
 		<value condition="!String.StartsWith(ListItem.Icon,Default)">$INFO[ListItem.Icon]</value>
 	</variable>
 	<variable name="IconBigList">
