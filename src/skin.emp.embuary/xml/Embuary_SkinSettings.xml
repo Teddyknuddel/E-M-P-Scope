@@ -252,6 +252,13 @@
 			<onclick>Skin.ToggleSetting(EmpScopeSeriesGenres)</onclick>
 			<visible>System.HasAddon(plugin.video.embycon)</visible>
 		</control>
+		<control type="radiobutton" id="$PARAM[id]43">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31989]</label>
+			<selected>Skin.HasSetting(EmpScopeHideGenreLabels)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeHideGenreLabels)</onclick>
+			<visible>System.HasAddon(plugin.video.embycon)</visible>
+		</control>
 		<control type="radiobutton" id="$PARAM[id]41">
 			<include>LargeSettingsButton</include>
 			<label>$LOCALIZE[20459] ($LOCALIZE[342])</label>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <includes>
 	<include name="Genre_View">
 		<control type="group">
@@ -35,7 +35,82 @@
 						</include>
 					</control>
 				</itemlayout>
-				<itemlayout condition="$EXP[UseEmbyGenreLayout] | String.Contains(Window(home).Property(ListGenres),row=library-tags)" width="470" height="347"><control type="group"><left>70</left><top>122</top><control type="image"><width>442</width><height>252</height><texture colordiffuse="AC263547">common/white.jpg</texture></control><control type="image"><left>4</left><top>4</top><width>434</width><height>244</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Art(thumb)]</texture></control><control type="label"><top>257</top><width>442</width><height>47</height><font>Reg27</font><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label></control></control></itemlayout><focusedlayout width="257" height="445" condition="![$EXP[UseEmbyGenreLayout] | String.Contains(Window(home).Property(ListGenres),row=library-tags)]">
+				<itemlayout condition="$EXP[UseEmbyGenreLayout] + !String.Contains(Window(home).Property(ListGenres),row=library-tags) + !Skin.HasSetting(EmpScopeHideGenreLabels)" width="626" height="408">
+					<control type="group">
+						<left>56</left>
+						<top>116</top>
+						<control type="image">
+							<width>598</width>
+							<height>340</height>
+							<texture colordiffuse="AC263547">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>590</width>
+							<height>332</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="label">
+							<top>344</top>
+							<width>598</width>
+							<height>51</height>
+							<font>Reg32</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<itemlayout condition="$EXP[UseEmbyGenreLayout] + !String.Contains(Window(home).Property(ListGenres),row=library-tags) + Skin.HasSetting(EmpScopeHideGenreLabels)" width="750" height="408">
+					<control type="group">
+						<left>73</left>
+						<top>116</top>
+						<control type="image">
+							<width>696</width>
+							<height>395</height>
+							<texture colordiffuse="AC263547">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>688</width>
+							<height>387</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+					</control>
+				</itemlayout>
+				<itemlayout condition="String.Contains(Window(home).Property(ListGenres),row=library-tags)" width="470" height="347">
+					<control type="group">
+						<left>70</left>
+						<top>122</top>
+						<control type="image">
+							<width>442</width>
+							<height>252</height>
+							<texture colordiffuse="AC263547">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>434</width>
+							<height>244</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="label">
+							<top>257</top>
+							<width>442</width>
+							<height>47</height>
+							<font>Reg27</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="257" height="445" condition="![$EXP[UseEmbyGenreLayout] | String.Contains(Window(home).Property(ListGenres),row=library-tags)]">
 					<include content="SetPropertyOnFocus">
 						<param name="id" value="51" />
 					</include>
@@ -53,7 +128,105 @@
 						</include>
 					</control>
 				</focusedlayout>
-				<focusedlayout condition="$EXP[UseEmbyGenreLayout] | String.Contains(Window(home).Property(ListGenres),row=library-tags)" width="470" height="347"><control type="group"><left>70</left><top>122</top><control type="image"><left>-4</left><top>-4</top><width>450</width><height>260</height><texture colordiffuse="FF61C953">common/white.jpg</texture></control><control type="image"><width>442</width><height>252</height><texture colordiffuse="FF18282F">common/white.jpg</texture></control><control type="image"><left>4</left><top>4</top><width>434</width><height>244</height><aspectratio>keep</aspectratio><texture background="true">$INFO[ListItem.Art(thumb)]</texture></control><control type="label"><top>257</top><width>442</width><height>47</height><font>Med30</font><align>center</align><aligny>center</aligny><label>$INFO[ListItem.Label]</label><textcolor>FFCBF5C4</textcolor></control></control></focusedlayout><content>$PARAM[content]</content>
+				<focusedlayout condition="$EXP[UseEmbyGenreLayout] + !String.Contains(Window(home).Property(ListGenres),row=library-tags) + !Skin.HasSetting(EmpScopeHideGenreLabels)" width="626" height="408">
+					<control type="group">
+						<left>56</left>
+						<top>116</top>
+						<control type="image">
+							<left>-4</left>
+							<top>-4</top>
+							<width>606</width>
+							<height>348</height>
+							<texture colordiffuse="FF61C953">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<width>598</width>
+							<height>340</height>
+							<texture colordiffuse="FF18282F">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>590</width>
+							<height>332</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="label">
+							<top>344</top>
+							<width>598</width>
+							<height>51</height>
+							<font>Med36</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<textcolor>FFCBF5C4</textcolor>
+						</control>
+					</control>
+				</focusedlayout>
+				<focusedlayout condition="$EXP[UseEmbyGenreLayout] + !String.Contains(Window(home).Property(ListGenres),row=library-tags) + Skin.HasSetting(EmpScopeHideGenreLabels)" width="750" height="408">
+					<control type="group">
+						<left>73</left>
+						<top>116</top>
+						<control type="image">
+							<left>-4</left>
+							<top>-4</top>
+							<width>704</width>
+							<height>403</height>
+							<texture colordiffuse="FF61C953">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<width>696</width>
+							<height>395</height>
+							<texture colordiffuse="FF18282F">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>688</width>
+							<height>387</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+					</control>
+				</focusedlayout>
+				<focusedlayout condition="String.Contains(Window(home).Property(ListGenres),row=library-tags)" width="470" height="347">
+					<control type="group">
+						<left>70</left>
+						<top>122</top>
+						<control type="image">
+							<left>-4</left>
+							<top>-4</top>
+							<width>450</width>
+							<height>260</height>
+							<texture colordiffuse="FF61C953">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<width>442</width>
+							<height>252</height>
+							<texture colordiffuse="FF18282F">common/white.jpg</texture>
+						</control>
+						<control type="image">
+							<left>4</left>
+							<top>4</top>
+							<width>434</width>
+							<height>244</height>
+							<aspectratio>keep</aspectratio>
+							<texture background="true">$INFO[ListItem.Art(thumb)]</texture>
+						</control>
+						<control type="label">
+							<top>257</top>
+							<width>442</width>
+							<height>47</height>
+							<font>Med30</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[ListItem.Label]</label>
+							<textcolor>FFCBF5C4</textcolor>
+						</control>
+					</control>
+				</focusedlayout>
+				<content>$PARAM[content]</content>
 			</control>
 		</control>
 	</include>
