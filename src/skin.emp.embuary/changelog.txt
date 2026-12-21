@@ -1,3 +1,32 @@
+[B]E.M.P. Scope 0.1.101[/B]
+
+- Das Änderungsprotokoll fasst die bislang fehlenden Änderungen bis 0.1.100 zusammen.
+- The changelog now covers the missing changes through 0.1.100.
+
+[B]E.M.P. Scope 0.1.100[/B]
+
+- Die Genre-Wand für Filme und Serien zeigt sechs größere Kacheln pro Reihe. Wer die Namen bereits auf den Bildern hat, kann unter „Skin-Einstellungen → Startmenü und Hubs → Genre-Bezeichnungen ausblenden“ auf fünf noch größere Bilder pro Reihe wechseln. Die Tag-Ansicht bleibt unverändert.
+- Movie and TV genres now use six larger tiles per row. If your artwork already includes the names, turn on “Hide genre labels” under Skin settings → Home and hubs for five even larger images per row. The tag view is unchanged.
+
+[B]E.M.P. Scope 0.1.98 – 0.1.99[/B]
+
+- Die Player Process Info (PPI) verwendet die Farben des Skins. Eine abgedunkelte, halbtransparente Fläche hinter den technischen Angaben verbessert die Lesbarkeit bei hellen Filmszenen.
+- Player Process Info (PPI) now uses the skin colours. A dark translucent panel keeps playback details legible over bright scenes.
+
+[B]E.M.P. Scope 0.1.97[/B]
+
+- Kodi merkt sich die Musikansicht je Inhaltstyp. Wer etwa für Alben die Kachelansicht wählt, muss sie beim Wechsel in einen anderen Albumordner nicht erneut einstellen.
+- Music views are remembered by content type. For example, choosing a grid for albums also applies to other album folders.
+
+[B]E.M.P. Scope 0.1.93 – 0.1.96[/B]
+
+- Mehrfachalben zeigen verfügbare CD-Namen an. Die Anzeige der Albumcover in dieser Ansicht wurde korrigiert.
+- Der PVR-Start läuft im Hintergrund. Die Fortschrittsanzeige lässt sich über „PVR-Fortschritt anzeigen“ einblenden.
+- Ein Fehler beim Start von Kodi wurde behoben.
+- Multi-disc albums show disc names when available. Album covers have been restored in this view.
+- PVR starts in the background. Enable “Show PVR background progress” to see its progress.
+- Fixed a crash during Kodi startup.
+
 [B]E.M.P. Scope 0.1.92[/B]
 
 - Albumcover: Emby-Bild-ID und Bild-Tag auswerten, bei fehlendem Albumcover ein vorhandenes Titelbild desselben Albums verwenden. Keine Bildanfragen ohne gültigen Tag. Musikcache erneuern.
@@ -9,6 +38,38 @@
 - Arrow 1.3.2 samt Abhängigkeiten im Repository-Build prüfen und bereitstellen.
 - Album artwork: request primary Emby artwork even without an image tag; extra tile artwork fallbacks.
 - Validate and publish Arrow 1.3.2 and its dependencies during repository builds.
+
+[B]E.M.P. Scope 0.1.82 – 0.1.90[/B]
+
+- Die deutsche Übersetzung von EmbyCon wurde erweitert. Die Musiksammlung bietet direkten Zugriff auf Interpreten und Titel sowie eine alphabetische Navigation.
+- Musik-Widgets starten Titel direkt. Fehlende Titelnummern werden abgefangen. Die Musikansichten verwenden eigene Hintergrundbilder.
+- Expanded the German translation of EmbyCon. The music library offers direct access to artists and songs with alphabetical navigation.
+- Music widgets play songs directly. Missing track numbers are handled safely. Music views use their own background artwork.
+
+[B]E.M.P. Scope 0.1.69 – 0.1.81[/B]
+
+- Filme und Serien öffnen direkt die jeweilige Bibliothek. Auch ältere Verknüpfungen überspringen die bisherige Widget-Zwischenseite.
+- Genres und Tags lassen sich für Filme und Serien getrennt einblenden. Die Kachelansicht nutzt die in Emby hinterlegten Bilder.
+- Movies and TV shows open their libraries directly. Older shortcuts also skip the intermediate widget screen.
+- Genres and tags can be shown separately for movies and TV shows. The grid uses artwork from Emby.
+
+[B]E.M.P. Scope 0.1.53 – 0.1.68[/B]
+
+- Die Programmübersicht für Live-TV bietet mehr Platz für Sendungen. Live-TV und Aufnahmen haben neue Kacheln.
+- Größere Startseitenkacheln, eine größere Bildschirmtastatur und mehr Platz im Add-on-Browser erleichtern die Bedienung. Die „Große Liste“ steht auch für Staffeln zur Verfügung.
+- Die Detailansicht bietet bei passenden Inhalten die nächste Folge oder weitere Filmversionen an.
+- The TV guide gives programmes more space. Live TV and recordings have new tiles.
+- Larger home tiles, a bigger on-screen keyboard and a roomier add-on browser improve navigation. The large list is also available for seasons.
+- Details offer the next episode or alternate movie versions when available.
+
+[B]E.M.P. Scope 0.1.23 – 0.1.52[/B]
+
+- Filme und Folgen lassen sich aus Bibliotheken, Sammlungen und Widgets direkt in der Detailansicht öffnen. Dort sind verfügbare Extras und Trailer erreichbar. Lokale Trailer haben Vorrang. „Zur Serie“ führt von einer Folge zur Serienübersicht.
+- Auf der Startseite folgt das Hintergrundbild der aktiven Auswahl. EmbyCon-Widgets laden nach der Anmeldung nach, darunter „Als Nächstes“.
+- Die Medieninformationen zeigen verfügbare HDR-Angaben und Dolby-Vision-Profile aus Emby.
+- Open movie and episode details from libraries, collections and widgets. Extras and trailers appear when available, with local trailers preferred. Episodes link back to the series overview.
+- Home fanart follows the selected item. EmbyCon widgets, including Next Up, refresh after sign-in.
+- Media information shows HDR details and Dolby Vision profiles when supplied by Emby.
 
 [B]E.M.P. Scope 0.1.22[/B]
 
