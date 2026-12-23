@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.104[/B]
+
+- Die Restzeit im Player verwendet jetzt einen normalen Bindestrich, damit vor der Zeit kein Kästchen erscheint.
+- The player now uses a standard hyphen before the remaining time to avoid a missing character box.
+
 [B]E.M.P. Scope 0.1.103[/B]
 
 - Unter Skin-Einstellungen → Player lässt sich rechts am Fortschrittsbalken die Restzeit statt der Gesamtlaufzeit anzeigen. Die verstrichene Zeit links und „Endet um“ bleiben sichtbar.
