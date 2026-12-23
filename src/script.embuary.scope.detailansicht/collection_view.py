@@ -12,7 +12,7 @@ from episode_playback import EpisodePlayback
 from startup_reload import StartupReload
 from first_run import (
     NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, refresh_startup_widgets,
-    update_embycon_setup,
+    configure_upnext, update_embycon_setup,
 )
 from details import COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
@@ -111,12 +111,23 @@ def run():
     episode_player = EpisodePlayback(home)
     startup_reload = StartupReload(monitor, home)
     library_keymap_checked = False
+    upnext_retry = 0
+    upnext_delays = iter((3, 10, 30, 60))
     widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
     while not monitor.abortRequested():
         episode_player.update()
         skin = xbmc.getSkinDir()
         if skin == "skin.emp.embuary":
+            # Test the original first-run marker before configure_video_action sets it.
+            if upnext_retry is not None and monotonic() >= upnext_retry:
+                if configure_upnext():
+                    upnext_retry = None
+                else:
+                    delay = next(upnext_delays, None)
+                    upnext_retry = monotonic() + delay if delay else None
+                    if delay is None:
+                        xbmc.log("E.M.P. Scope: Up Next setup deferred until next start", xbmc.LOGWARNING)
             configure_video_action()
             if not library_keymap_checked:
                 configure_library_keymap()

@@ -14,12 +14,42 @@ EMBYCON = "plugin.video.embycon"
 EMBYCON_REPOSITORY = "repository.embycon"
 LOGIN_PENDING = "EmpScopeEmbyConLoginPending"
 VIDEO_ACTION_SET = "EmpScopeVideoActionSet"
+UPNEXT = "service.upnext"
+UPNEXT_PENDING = "EmpScopeUpNextSetupPending"
+UPNEXT_DONE = "EmpScopeUpNextSetupDone"
 READY = "EmpScopeEmbyConReady"
 NO_MODAL_DIALOG = 9999
 
 
 def embycon_authenticated(home):
     return bool(home.getProperty(f"{EMBYCON}-AccessToken") and home.getProperty(f"{EMBYCON}-userid"))
+
+
+def configure_upnext():
+    """Only enable the service during first setup. Never change its preferences."""
+    def marked(name):
+        return xbmc.getCondVisibility(f"Skin.HasSetting({name})")
+
+    try:
+        if marked(UPNEXT_DONE):
+            return True
+        if not marked(UPNEXT_PENDING):
+            # Existing profiles predate this feature. Respect their disabled services.
+            if marked(VIDEO_ACTION_SET):
+                return True
+            xbmc.executebuiltin(f"Skin.SetBool({UPNEXT_PENDING})", True)
+        if not xbmc.getCondVisibility(f"System.AddonIsEnabled({UPNEXT})"):
+            response = json.loads(xbmc.executeJSONRPC(json.dumps({
+                "jsonrpc": "2.0", "id": 1, "method": "Addons.SetAddonEnabled",
+                "params": {"addonid": UPNEXT, "enabled": True},
+            })))
+            if not isinstance(response, dict) or response.get("result") != "OK":
+                return False
+        xbmc.executebuiltin(f"Skin.SetBool({UPNEXT_DONE})", True)
+        xbmc.executebuiltin(f"Skin.Reset({UPNEXT_PENDING})", True)
+        return True
+    except (RuntimeError, ValueError, TypeError):
+        return False
 
 
 def configure_video_action():

@@ -18,6 +18,9 @@ VIDEO_INFO = 12003
 UP_NEXT_SENDER = "upnextprovider.SIGNAL"
 UP_NEXT_METHOD = "Other.embycon_play_action"
 UP_NEXT_TIMEOUT = 60
+OFFER_SENDER = "embycon.SIGNAL"
+OFFER_METHOD = "Other.upnext_data"
+OFFER_DIALOG = "service.upnext.dialog"
 
 
 def can_return(window_id, item_id):
@@ -39,6 +42,8 @@ class EpisodePlayback(xbmc.Player):
         self.active_episode = None
         self.pending_return = None
         self.up_next = None
+        self.proposal = None
+        self.offered = None
         self.up_next_monitor = UpNextMonitor(self)
         self.home.clearProperty(START_PROPERTY)
 
@@ -47,6 +52,7 @@ class EpisodePlayback(xbmc.Player):
             self.pending_return = None
 
     def onAVStarted(self):
+        self.offered = None
         if self.up_next is None:
             self.pending_return = None
         self.active_episode = None
@@ -69,6 +75,29 @@ class EpisodePlayback(xbmc.Player):
         self.active_episode = playing
         xbmc.log("E.M.P. Scope: Episode playback tracked", xbmc.LOGINFO)
 
+    def note_dialog(self):
+        # Both Up Next prompts set the same home flag. Only the next-episode
+        # window (Watch now) may change the return target.
+        if not (self.active_episode and self.proposal and self.proposal[0] == self.active_episode
+                and self.home.getProperty(OFFER_DIALOG).lower() == "true"):
+            return
+        try:
+            dialog = xbmcgui.Window(xbmcgui.getCurrentWindowDialogId())
+            xml = dialog.getProperty("xmlfile").lower()
+            if "script-upnext-stillwatching" in xml:
+                self.offered = None
+                return
+            if "script-upnext-upnext" not in xml:
+                label = dialog.getControl(3012).getLabel()
+                if not label or label != xbmc.getLocalizedString(31010):
+                    if label and label == xbmc.getLocalizedString(31080):
+                        self.offered = None
+                    return
+            self.offered = self.proposal[1]
+        except (RuntimeError, ValueError, AttributeError, TypeError):
+            # Kodi can destroy the popup between obtaining its ID and reading it.
+            return
+
     def follow_up_next(self, item_id):
         # Extend only a playback chain originally started from the episode details.
         pending = self.pending_return
@@ -83,6 +112,7 @@ class EpisodePlayback(xbmc.Player):
         self.finish("stopped")
 
     def onPlayBackError(self):
+        self.offered = self.proposal = None
         self.started_video = False
         self.home.clearProperty(START_PROPERTY)
         self.active_episode = None
@@ -93,7 +123,12 @@ class EpisodePlayback(xbmc.Player):
         self.track_episode()
         self.started_video = False
         if self.active_episode:
-            self.pending_return = (self.active_episode, outcome, monotonic())
+            self.note_dialog()
+            target = self.offered
+            self.pending_return = (self.active_episode, outcome, monotonic(), target)
+            if self.proposal and self.proposal[0] == self.active_episode:
+                self.proposal = None
+            self.offered = None
             self.active_episode = None
             xbmc.log(f"E.M.P. Scope: Episode playback {outcome}", xbmc.LOGINFO)
 
@@ -110,12 +145,13 @@ class EpisodePlayback(xbmc.Player):
             self.up_next = None
         if (request or self.up_next is not None) and self.isPlayingVideo():
             self.track_episode()
+        self.note_dialog()
         if self.up_next is not None:
             return
         pending = self.pending_return
         if pending is None:
             return
-        item_id, outcome, finished = pending
+        item_id, outcome, finished, target = pending
         if now - finished >= 10:
             self.pending_return = None
             xbmc.log("E.M.P. Scope: Episode return timed out waiting for the Kodi window", xbmc.LOGWARNING)
@@ -126,7 +162,8 @@ class EpisodePlayback(xbmc.Player):
         if 10000 <= window_id < 12000 and can_return(window_id, item_id):
             self.pending_return = None
             xbmc.log("E.M.P. Scope: Reopening episode details", xbmc.LOGINFO)
-            xbmc.executebuiltin(f"RunScript({DETAILS_ADDON},return-to-episode,{item_id},{outcome},{window_id})")
+            suffix = f",{target}" if target else ""
+            xbmc.executebuiltin(f"RunScript({DETAILS_ADDON},return-to-episode,{item_id},{outcome},{window_id}{suffix})")
 
 
 class UpNextMonitor(xbmc.Monitor):
@@ -135,7 +172,8 @@ class UpNextMonitor(xbmc.Monitor):
         self.player = player
 
     def onNotification(self, sender, method, data):
-        if sender != UP_NEXT_SENDER or method != UP_NEXT_METHOD:
+        proposal = (sender, method) == (OFFER_SENDER, OFFER_METHOD)
+        if not proposal and (sender, method) != (UP_NEXT_SENDER, UP_NEXT_METHOD):
             return
         try:
             encoded = json.loads(data)[0]
@@ -143,6 +181,16 @@ class UpNextMonitor(xbmc.Monitor):
         except (ValueError, TypeError, IndexError, KeyError):
             return
         if not isinstance(payload, dict):
+            return
+        if proposal:
+            current, following, play = (payload.get(k) for k in ("current_episode", "next_episode", "play_info"))
+            if not all(isinstance(obj, dict) for obj in (current, following, play)):
+                return
+            source = str(current.get("episodeid") or "")
+            target = str(following.get("episodeid") or "")
+            if (source != target and target == str(play.get("item_id") or "")
+                    and all(re.fullmatch(r"[A-Za-z0-9_-]+", v) for v in (source, target))):
+                self.player.proposal = (source, target)
             return
         item_id = str(payload.get("item_id") or "")
         if re.fullmatch(r"[A-Za-z0-9_-]+", item_id):
@@ -183,7 +231,7 @@ def next_episode_id(item_id, *, session=None, episode=None):
     return min(candidates)[1] if candidates else None
 
 
-def return_to_episode(item_id, completed, window_id):
+def return_to_episode(item_id, completed, window_id, offered=None):
     player = xbmc.Player()
 
     def can_open():
@@ -192,10 +240,20 @@ def return_to_episode(item_id, completed, window_id):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id) or not can_open():
         return
     target = item_id
-    if completed:
+    # Kodi's ended/stopped callbacks alone cannot determine what to open.
+    # Check the same resume point that drives the current episode's info dialog.
+    if offered and re.fullmatch(r"[A-Za-z0-9_-]+", offered) and offered != item_id:
         try:
-            target = next_episode_id(item_id) or item_id
-        except (ValueError, OSError):
-            xbmc.log("E.M.P. Scope: Could not find the next episode", xbmc.LOGWARNING)
+            session = emby_session()
+            if session:
+                server, user_id, token = session
+                item = fetch_item(server, user_id, token, item_id, build_opener(NoRedirect()))
+                data = item.get("UserData")
+                position = data.get("PlaybackPositionTicks", 0) if isinstance(data, dict) else None
+                duration = item.get("RunTimeTicks") or 0
+                if position == 0 or (duration > 0 and position is not None and position >= duration):
+                    target = offered
+        except (ValueError, TypeError, OSError, AttributeError):
+            xbmc.log("E.M.P. Scope: Could not verify episode resume point", xbmc.LOGWARNING)
     if can_open():
         open_episode_info(target, can_open)

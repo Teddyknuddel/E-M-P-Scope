@@ -120,10 +120,11 @@ if __name__ == "__main__":
         from collection import play_chapter
 
         play_chapter(sys.argv[2], sys.argv[3])
-    elif len(sys.argv) == 5 and sys.argv[1] == "return-to-episode":
+    elif len(sys.argv) in (5, 6) and sys.argv[1] == "return-to-episode":
         from episode_playback import return_to_episode
 
-        return_to_episode(sys.argv[2], sys.argv[3] == "ended", int(sys.argv[4]))
+        return_to_episode(sys.argv[2], sys.argv[3] == "ended", int(sys.argv[4]),
+                          sys.argv[5] if len(sys.argv) == 6 else None)
     elif len(sys.argv) == 4 and sys.argv[1] == "related-select":
         from collection import select_related
 

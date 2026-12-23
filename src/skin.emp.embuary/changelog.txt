@@ -1,3 +1,10 @@
+[B]E.M.P. Scope 0.1.102[/B]
+
+- Nach einer abgeschlossenen Folge öffnet E.M.P. Scope die Details der von Up Next angebotenen Folge. Ist „Fortsetzen“ verfügbar, bleibt die bisherige Folge ausgewählt.
+- Bei der Ersteinrichtung aktiviert E.M.P. Scope den Up-Next-Dienst. Persönliche Einstellungen zur automatischen Wiedergabe bleiben erhalten.
+- After an episode finishes, E.M.P. Scope opens the details of the episode offered by Up Next. If Resume is available, the current episode stays selected.
+- Initial setup enables the Up Next service and preserves your autoplay preferences.
+
 [B]E.M.P. Scope 0.1.101[/B]
 
 - Das Änderungsprotokoll fasst die bislang fehlenden Änderungen bis 0.1.100 zusammen.
