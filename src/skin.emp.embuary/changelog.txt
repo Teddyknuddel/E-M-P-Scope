@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.103[/B]
+
+- Unter Skin-Einstellungen → Player lässt sich rechts am Fortschrittsbalken die Restzeit statt der Gesamtlaufzeit anzeigen. Die verstrichene Zeit links und „Endet um“ bleiben sichtbar.
+- Under Skin settings → Player, show remaining time instead of total duration on the right of the progress bar. Elapsed time and the finish time stay visible.
+
 [B]E.M.P. Scope 0.1.102[/B]
 
 - Nach einer abgeschlossenen Folge öffnet E.M.P. Scope die Details der von Up Next angebotenen Folge. Ist „Fortsetzen“ verfügbar, bleibt die bisherige Folge ausgewählt.

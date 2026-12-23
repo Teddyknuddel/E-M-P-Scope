@@ -1065,6 +1065,7 @@
 	</variable>
 	<variable name="PlayerDurationFull">
 		<value condition="VideoPlayer.HasEpg">$INFO[PVR.EpgEventDuration(hh:mm:ss)]</value>
+		<value condition="Skin.HasSetting(EmpScopeShowRemainingTime) + !VideoPlayer.Content(livetv) + !String.IsEmpty(Player.Duration) + !String.IsEmpty(Player.TimeRemaining)">−$INFO[Player.TimeRemaining(hh:mm:ss)]</value>
 		<value condition="!String.IsEmpty(Player.Duration)">$INFO[Player.Duration(hh:mm:ss)]</value>
 		<value>--:--:--</value>
 	</variable>

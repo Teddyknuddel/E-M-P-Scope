@@ -956,7 +956,7 @@
 	<include name="PlayerProgressDimension">
 		<centertop>50%</centertop>
 		<left>119</left>
-		<right>119</right>
+		<right>148</right>
 		<height>5</height>
 		<reveal>true</reveal>
 		<righttexture />

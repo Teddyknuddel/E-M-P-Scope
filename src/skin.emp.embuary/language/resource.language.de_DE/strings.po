@@ -2654,6 +2654,10 @@ msgctxt "#31887"
 msgid "Show PVR background progress"
 msgstr "PVR-Fortschritt anzeigen"
 
+msgctxt "#31888"
+msgid "Show remaining time instead of total duration"
+msgstr "Restzeit statt Gesamtlaufzeit anzeigen"
+
 msgctxt "#31989"
 msgid "Hide genre labels"
 msgstr "Genre-Bezeichnungen ausblenden"

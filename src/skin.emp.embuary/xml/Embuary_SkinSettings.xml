@@ -725,6 +725,12 @@
 			<selected>Skin.HasSetting(HidePauseOSD)</selected>
 			<onclick>Skin.ToggleSetting(HidePauseOSD)</onclick>
 		</control>
+		<control type="radiobutton" id="$PARAM[id]14">
+			<include>LargeSettingsButton</include>
+			<label>$LOCALIZE[31888]</label>
+			<selected>Skin.HasSetting(EmpScopeShowRemainingTime)</selected>
+			<onclick>Skin.ToggleSetting(EmpScopeShowRemainingTime)</onclick>
+		</control>
 
 		<!-- library and media -->
 		<include content="SkinSettingsHeadlineLabel">
