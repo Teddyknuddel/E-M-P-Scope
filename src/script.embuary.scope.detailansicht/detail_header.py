@@ -87,6 +87,23 @@ def kodi_times(kind):
     return duration, position
 
 
+def movie_status(item):
+    """Use the current Emby user's explicit flag, even after marking unwatched."""
+    user = item.get("UserData") or {}
+    played = user.get("Played")
+    if type(played) is not bool:
+        if type(user.get("PlayCount")) is not int:
+            return ""
+        played = user["PlayCount"] > 0
+    ticks = number(user.get("PlaybackPositionTicks"))
+    duration = number(item.get("RunTimeTicks"))
+    percent = 100 * ticks / duration if ticks and duration else number(user.get("PlayedPercentage"))
+    if 0 < percent < 100 and (ticks or not played):
+        progress = f"{max(1, int(percent))} % angesehen"
+        return "Gesehen · " + progress if played else progress
+    return "Gesehen" if played else "Noch nicht gesehen"
+
+
 def show_header(kind):
     if kind not in ("movie", "episode"):
         return
@@ -116,6 +133,8 @@ def show_header(kind):
             if item and current():
                 duration = number(item.get("RunTimeTicks")) / TICKS or duration
                 position = number((item.get("UserData") or {}).get("PlaybackPositionTicks")) / TICKS or position
+                if kind == "movie":
+                    window.setProperty("ScopeMovieStatus", movie_status(item))
                 tech, tracks = stream_summary(item)
                 window.setProperty("ScopeDetailTech", tech)
                 window.setProperty("ScopeDetailTracks", tracks)
