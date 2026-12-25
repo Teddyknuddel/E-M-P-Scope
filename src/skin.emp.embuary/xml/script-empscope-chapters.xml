@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">620</defaultcontrol>
+  <controls>
+    <control type="group">
+      <bottom>0</bottom><height>550</height>
+      <animation effect="fade" time="120">WindowOpen</animation>
+        <control type="image">
+          <left>0</left><top>0</top><width>3840</width><height>550</height>
+          <texture colordiffuse="E00B151F">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+        </control>
+        <control type="label">
+          <left>105</left><top>24</top><width>950</width><height>78</height>
+          <label>Kapitel</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor>
+          <align>left</align><aligny>center</aligny>
+        </control>
+        <control type="label">
+          <left>1120</left><top>24</top><width>2600</width><height>78</height>
+          <label>$INFO[VideoPlayer.Title]</label><font>Reg27</font><textcolor>FFD0D9DE</textcolor>
+          <align>right</align><aligny>center</aligny>
+        </control>
+    <control type="list" id="620">
+      <left>105</left><top>115</top><width>3630</width><height>373</height>
+      <orientation>horizontal</orientation><preloaditems>1</preloaditems>
+      <onleft>noop</onleft><onright>noop</onright>
+      <itemlayout width="610" height="373">
+        <control type="image">
+          <left>0</left><top>0</top><width>588</width><height>361</height>
+          <texture colordiffuse="FF334451">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+          <left>6</left><top>6</top><width>576</width><height>349</height>
+          <texture colordiffuse="FF22C980">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="image">
+          <left>13</left><top>13</top><width>562</width><height>335</height>
+          <texture colordiffuse="FF18232D">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+          <left>13</left><top>13</top><width>562</width><height>262</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+        </control>
+        <control type="label">
+          <left>20</left><top>88</top><width>548</width><height>102</height>
+          <label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor>
+          <align>center</align><aligny>center</aligny>
+          <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+        </control>
+        <control type="image">
+          <left>25</left><top>25</top><width>158</width><height>54</height>
+          <texture colordiffuse="F013714B">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="label">
+          <left>25</left><top>25</top><width>158</width><height>54</height>
+          <label>Aktuell</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor>
+          <align>center</align><aligny>center</aligny>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="label">
+          <left>25</left><top>277</top><width>402</width><height>68</height>
+          <label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor>
+          <align>left</align><aligny>center</aligny>
+        </control>
+        <control type="label">
+          <left>431</left><top>277</top><width>130</width><height>68</height>
+          <label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor>
+          <align>right</align><aligny>center</aligny>
+        </control>
+      </itemlayout>
+      <focusedlayout width="610" height="373">
+        <control type="image">
+          <left>0</left><top>0</top><width>588</width><height>361</height>
+          <texture colordiffuse="FFFFFFFF">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+          <left>6</left><top>6</top><width>576</width><height>349</height>
+          <texture colordiffuse="FF22C980">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="image">
+          <left>13</left><top>13</top><width>562</width><height>335</height>
+          <texture colordiffuse="FF18232D">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+        </control>
+        <control type="image">
+          <left>13</left><top>13</top><width>562</width><height>262</height>
+          <texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>keep</aspectratio>
+          <visible>!String.IsEmpty(ListItem.Art(thumb))</visible>
+        </control>
+        <control type="label">
+          <left>20</left><top>88</top><width>548</width><height>102</height>
+          <label>$INFO[ListItem.Label2]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor>
+          <align>center</align><aligny>center</aligny>
+          <visible>String.IsEmpty(ListItem.Art(thumb))</visible>
+        </control>
+        <control type="image">
+          <left>25</left><top>25</top><width>158</width><height>54</height>
+          <texture colordiffuse="F013714B">common/white.jpg</texture><aspectratio>stretch</aspectratio>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="label">
+          <left>25</left><top>25</top><width>158</width><height>54</height>
+          <label>Aktuell</label><font>Reg23</font><textcolor>FFFFFFFF</textcolor>
+          <align>center</align><aligny>center</aligny>
+          <visible>String.IsEqual(ListItem.Property(CurrentChapter),true)</visible>
+        </control>
+        <control type="label">
+          <left>25</left><top>277</top><width>402</width><height>68</height>
+          <label>$INFO[ListItem.Label]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor>
+          <align>left</align><aligny>center</aligny>
+        </control>
+        <control type="label">
+          <left>431</left><top>277</top><width>130</width><height>68</height>
+          <label>$INFO[ListItem.Label2]</label><font>Reg23</font><textcolor>FFD0D9DE</textcolor>
+          <align>right</align><aligny>center</aligny>
+        </control>
+      </focusedlayout>
+    </control>
+    </control>
+  </controls>
+</window>

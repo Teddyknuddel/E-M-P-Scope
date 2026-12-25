@@ -1,7 +1,7 @@
-[B]E.M.P. Scope 0.1.104[/B]
+[B]E.M.P. Scope 0.1.105[/B]
 
-- Die Restzeit im Player verwendet jetzt einen normalen Bindestrich, damit vor der Zeit kein Kästchen erscheint.
-- The player now uses a standard hyphen before the remaining time to avoid a missing character box.
+- Bei Filmen und Folgen mit Emby-Kapiteln öffnet Hoch oder Runter die Kapitelleiste. Grün markiert das laufende Kapitel, Weiß die Auswahl. Mit OK springen Sie direkt zum Kapitel.
+- Press Up or Down during movies and episodes with Emby chapters to open the chapter strip. Green marks the current chapter and white the selection. Press OK to jump to it.
 
 [B]E.M.P. Scope 0.1.103[/B]
 

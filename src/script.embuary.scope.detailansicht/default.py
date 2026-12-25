@@ -83,6 +83,12 @@ if __name__ == "__main__":
         from chapter_directory import open_directory
 
         open_directory(int(sys.argv[1]), sys.argv[2])
+    elif len(sys.argv) == 4 and sys.argv[1] == "prefetch-chapters":
+        from playback_chapters import prefetch
+        prefetch(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] == "player-chapters":
+        from playback_chapters import open_strip
+        open_strip(sys.argv[2])
     elif sys.argv[1:2] == ["install-embycon"]:
         install_embycon(next(iter(sys.argv[2:]), None))
     elif sys.argv[1:] == ["install-embycon-repository"]:

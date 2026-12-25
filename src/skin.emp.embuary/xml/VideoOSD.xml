@@ -146,7 +146,8 @@
 						<param name="type" value="bookmark"/>
 					</include>
 					<onclick>close</onclick>
-					<onclick>ActivateWindow(videobookmarks)</onclick>
+					<label>Kapitel</label>
+					<onclick>RunScript(script.embuary.scope.detailansicht,player-chapters,osd)</onclick>
 					<visible>!VideoPlayer.Content(livetv) + !VideoPlayer.Content(musicvideos) + !$EXP[HideVideoOSD]</visible>
 				</control>
 				<control type="button" id="613">

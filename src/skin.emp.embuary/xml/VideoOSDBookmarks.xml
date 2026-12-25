@@ -49,7 +49,7 @@
 						<param name="mainlabel" value="$INFO[ListItem.Label]"/>
 						<param name="sublabel" value="$INFO[ListItem.Label2]"/>
 						<param name="thumblabel" value="$LOCALIZE[20018]"/>
-						<param name="headline" value="$LOCALIZE[298]"/>
+						<param name="headline" value="Kapitel"/>
 						<param name="use_custom_content" value="false"/>
 					</include>
 					<include content="WideWidget">
@@ -60,7 +60,7 @@
 						<param name="mainlabel" value="$INFO[ListItem.Label]"/>
 						<param name="sublabel" value="$INFO[ListItem.Label2]"/>
 						<param name="thumblabel" value="$LOCALIZE[10006]"/>
-						<param name="headline" value="$LOCALIZE[298]"/>
+						<param name="headline" value="Kapitel"/>
 						<param name="showdummy" value="true"/>
 						<param name="use_custom_content" value="true"/>
 					</include>

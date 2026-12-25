@@ -701,7 +701,7 @@
 		<value condition="Window.IsVisible(skinsettings)">$LOCALIZE[31058]</value>
 		<value condition="Window.IsVisible(filemanager)">$LOCALIZE[7]</value>
 		<value condition="Window.IsVisible(MyPlaylist.xml)">$LOCALIZE[559]</value>
-		<value condition="Window.IsVisible(videobookmarks)">$LOCALIZE[298]</value>
+		<value condition="Window.IsVisible(videobookmarks)">Kapitel</value>
 		<value condition="Window.IsVisible(systeminfo)">$LOCALIZE[138]</value>
 		<value condition="Window.IsVisible(profiles)">$LOCALIZE[10130]</value>
 		<value condition="Window.IsVisible(DialogFullScreenInfo.xml) + VideoPlayer.Content(livetv)">$LOCALIZE[19166]</value>

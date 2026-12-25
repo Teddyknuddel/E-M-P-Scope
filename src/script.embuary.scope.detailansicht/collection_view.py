@@ -103,12 +103,14 @@ def has_saved_view(path, skin):
 
 
 def run():
+    from playback_chapters import ChapterKeys
     monitor = xbmc.Monitor()
     home = xbmcgui.Window(10000)
     video_window = xbmcgui.Window(10025)
     previous_path = ""
     checked_path = ""
     episode_player = EpisodePlayback(home)
+    chapter_keys = ChapterKeys(home)
     startup_reload = StartupReload(monitor, home)
     library_keymap_checked = False
     upnext_retry = 0
@@ -117,6 +119,11 @@ def run():
     next_widget_retry = {}
     while not monitor.abortRequested():
         episode_player.update()
+        try:
+            chapter_keys.update()
+        except (ValueError, RuntimeError, OSError):
+            chapter_keys.clear()
+            chapter_keys.item = None
         skin = xbmc.getSkinDir()
         if skin == "skin.emp.embuary":
             # Test the original first-run marker before configure_video_action sets it.
@@ -176,6 +183,7 @@ def run():
             previous_path = checked_path = ""
         if monitor.waitForAbort(0.5):
             break
+    chapter_keys.clear()
 
 
 if __name__ == "__main__":
