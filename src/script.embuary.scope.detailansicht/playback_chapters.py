@@ -100,7 +100,9 @@ class ChapterKeys:
                 replace_atomic(self.path, KEYS)
             else:
                 return
-            xbmc.executebuiltin("ReloadKeymaps()")
+            # Kodi handles reloadkeymaps as an action, not a standalone built-in.
+            xbmc.executebuiltin("Action(reloadkeymaps)", True)
+            xbmc.log("E.M.P. Scope: chapter keys " + ("enabled" if enable else "restored"), xbmc.LOGINFO)
         except OSError:
             xbmc.log("E.M.P. Scope: chapter keymap unavailable", xbmc.LOGWARNING)
 
