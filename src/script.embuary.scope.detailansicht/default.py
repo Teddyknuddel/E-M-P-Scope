@@ -83,6 +83,9 @@ if __name__ == "__main__":
         from chapter_directory import open_directory
 
         open_directory(int(sys.argv[1]), sys.argv[2])
+    elif sys.argv[1:] == ["emby-ppi"]:
+        from playback_info import show
+        show()
     elif len(sys.argv) == 4 and sys.argv[1] == "prefetch-chapters":
         from playback_chapters import prefetch
         prefetch(sys.argv[2], sys.argv[3])

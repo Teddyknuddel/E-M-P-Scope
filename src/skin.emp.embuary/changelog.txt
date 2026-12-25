@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.107[/B]
+
+- Die Player Process Info zeigt bei Emby-Wiedergabe das Protokoll, die Wiedergabemethode, den Server und die verfügbaren Angaben zu Video, Audio und Transkodierung.
+- Player Process Info now shows the playback method, protocol, server and available video, audio and transcoding details for Emby playback.
+
 [B]E.M.P. Scope 0.1.105[/B]
 
 - Bei Filmen und Folgen mit Emby-Kapiteln öffnet Hoch oder Runter die Kapitelleiste. Grün markiert das laufende Kapitel, Weiß die Auswahl. Mit OK springen Sie direkt zum Kapitel.

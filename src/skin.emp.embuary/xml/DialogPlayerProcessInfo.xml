@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <onload>ClearProperty(EmpScope.PPI.Visible,home)</onload>
+    <onload condition="Player.HasVideo">RunScript(script.embuary.scope.detailansicht,emby-ppi)</onload>
+    <onunload>ClearProperty(EmpScope.PPI.Visible,home)</onunload>
+    <onunload>ClearProperty(EmpScope.PPI.Owner,home)</onunload>
     <animation effect="fade" start="0" end="100" time="350" tween="cubic" easing="inout">Visible</animation>
     <animation effect="fade" start="0" end="100" time="350" tween="cubic" easing="inout">WindowOpen</animation>
     <animation effect="fade" end="0" start="100" time="150">Hidden</animation>
@@ -13,6 +17,139 @@
             <width>3840</width>
             <height>1140</height>
             <texture colordiffuse="C0000000">common/white.jpg</texture>
+        </control>
+        <control type="group">
+            <visible>String.IsEqual(Window(Home).Property(EmpScope.PPI.Visible),true) + Player.HasVideo</visible>
+            <control type="image">
+                <top>826</top><width>3840</width><height>194</height>
+                <texture colordiffuse="C0000000">common/white.jpg</texture>
+            </control>
+            <control type="image">
+                <top>744</top><width>3840</width><height>82</height>
+                <visible>!String.IsEmpty(Window(Home).Property(EmpScope.PPI.Reason))</visible>
+                <texture colordiffuse="C0000000">common/white.jpg</texture>
+            </control>
+            <control type="label">
+                <left>60</left><top>748</top><width>3720</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>[B]Grund[/B]   $INFO[Window(Home).Property(EmpScope.PPI.Reason)]</label>
+                <visible>!String.IsEmpty(Window(Home).Property(EmpScope.PPI.Reason))</visible>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>60</left><top>840</top><width>695</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Emby / Wiedergabe[/B]</label>
+            </control>
+            <control type="label">
+                <left>60</left><top>918</top><width>695</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FF64E893</textcolor>
+                <label>[B]Direct Play[/B]</label>
+                <visible>String.IsEqual(Window(Home).Property(EmpScope.PPI.Method),Direct Play)</visible>
+            </control>
+            <control type="label">
+                <left>60</left><top>918</top><width>695</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFD65A</textcolor>
+                <label>[B]Direct Stream[/B]</label>
+                <visible>String.IsEqual(Window(Home).Property(EmpScope.PPI.Method),Direct Stream)</visible>
+            </control>
+            <control type="label">
+                <left>60</left><top>918</top><width>695</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFF7272</textcolor>
+                <label>[B]Transcoding[/B]</label>
+                <visible>String.IsEqual(Window(Home).Property(EmpScope.PPI.Method),Transcoding)</visible>
+            </control>
+            <control type="label">
+                <left>60</left><top>918</top><width>695</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Method))</visible>
+            </control>
+            <control type="label">
+                <left>790</left><top>840</top><width>425</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Protokoll[/B]</label>
+            </control>
+            <control type="label">
+                <left>790</left><top>918</top><width>425</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window(Home).Property(EmpScope.PPI.Protocol)]</label>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>790</left><top>918</top><width>425</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Protocol))</visible>
+            </control>
+            <control type="label">
+                <left>1250</left><top>840</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Video[/B]</label>
+            </control>
+            <control type="label">
+                <left>1250</left><top>918</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window(Home).Property(EmpScope.PPI.Video)]</label>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>1250</left><top>918</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Video))</visible>
+            </control>
+            <control type="label">
+                <left>1910</left><top>840</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Audio[/B]</label>
+            </control>
+            <control type="label">
+                <left>1910</left><top>918</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window(Home).Property(EmpScope.PPI.Audio)]</label>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>1910</left><top>918</top><width>625</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Audio))</visible>
+            </control>
+            <control type="label">
+                <left>2570</left><top>840</top><width>740</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Emby-Server[/B]</label>
+            </control>
+            <control type="label">
+                <left>2570</left><top>918</top><width>740</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window(Home).Property(EmpScope.PPI.Server)]</label>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>2570</left><top>918</top><width>740</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Server))</visible>
+            </control>
+            <control type="label">
+                <left>3345</left><top>840</top><width>435</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>$VAR[PlayerAccentColor]</textcolor>
+                <label>[B]Version[/B]</label>
+            </control>
+            <control type="label">
+                <left>3345</left><top>918</top><width>435</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFFFFFFF</textcolor>
+                <label>$INFO[Window(Home).Property(EmpScope.PPI.Version)]</label>
+                <scroll>true</scroll>
+            </control>
+            <control type="label">
+                <left>3345</left><top>918</top><width>435</width><height>76</height>
+                <font>font_tiny</font><aligny>center</aligny><textcolor>FFACB5BD</textcolor>
+                <label>-</label>
+                <visible>String.IsEmpty(Window(Home).Property(EmpScope.PPI.Version))</visible>
+            </control>
         </control>
         <!-- Codec logos -->
         <include condition="Skin.HasSetting(ppi.useleftCodecLogos)">CodecLogosLeftPPI</include>
