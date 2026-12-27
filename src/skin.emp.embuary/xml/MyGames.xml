@@ -2,7 +2,7 @@
 <window>
 	<defaultcontrol always="true">50</defaultcontrol>
 	<backgroundcolor>background</backgroundcolor>
-	<views>50,51,52,53,54,59,55,56,58</views>
+	<views>50,52,53</views>
 	<menucontrol>6666</menucontrol>
 	<include content="PropertyIncludes">
 		<param name="ShowHeader" value="true"/>
@@ -72,7 +72,7 @@
 			</control>
 		</control>
 		<!-- View select -->
-		<include>ViewSelector</include>
+		<include content="ViewSelector"><param name="onback">70</param></include>
 		<!-- header bar -->
 		<include content="HeaderBar">
 			<param name="id">70</param>

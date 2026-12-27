@@ -162,7 +162,10 @@
 	</expression>
 
 	<!-- Views -->
-	<expression name="WideViewVisible">[Window.IsVisible(MyMusicNav.xml) | [!$EXP[SeasonEpisodeList] + [
+	<expression name="ScopeViewMenu">!Skin.HasSetting(KioskMode) + [Window.IsVisible(MyVideoNav.xml) | [Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRRecordings.xml)] | Window.IsVisible(MyPVRGuide.xml) | $EXP[ScopeBasicViews]]</expression>
+	<expression name="ScopeCollectionGrid">Window.IsVisible(MyVideoNav.xml) + !$EXP[SeasonEpisodeList] + [[!String.IsEmpty(Container.FolderPath) + String.IsEqual(Window(videos).Property(EmpScopeCollectionFolder),Container.FolderPath)] | String.Contains(Container.FolderPath,empscope_collection=1)]</expression>
+	<expression name="ScopeBasicViews">[Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(MyGames.xml) | Window.IsVisible(MyPics.xml) | Window.IsVisible(MyPrograms.xml) | Window.IsVisible(AddonBrowser.xml)]</expression>
+	<expression name="WideViewVisible">[$EXP[ScopeBasicViews] | Window.IsVisible(MyVideoNav.xml) | [Window.IsVisible(MyMusicNav.xml) | [!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -181,9 +184,9 @@
 		]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	]</expression>
+	]]</expression>
 
-	<expression name="PosterViewVisible">[!$EXP[SeasonEpisodeList] + [
+	<expression name="PosterViewVisible">[Window.IsVisible(MyVideoNav.xml) + [Container.Content(seasons) | Container.Content(movies) | Container.Content(sets) | $EXP[ScopeCollectionGrid]]] | [!$EXP[SeasonEpisodeList] + [
     		[
         		Container.Content(movies) |
         		Container.Content(tvshows) |
@@ -212,7 +215,7 @@
 		]]
 	</expression>
 
-	<expression name="MovieViewVisible">[!$EXP[SeasonEpisodeList] + [
+	<expression name="MovieViewVisible">$EXP[SeasonEpisodeList] | [!$EXP[SeasonEpisodeList] + [
     		[
         		Container.Content(movies) |
 					Container.Content(episodes) |
@@ -240,7 +243,7 @@
 		]]
 	</expression>
 
-	<expression name="SquareViewVisible">[Window.IsVisible(MyMusicNav.xml) | [Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [[!$EXP[SeasonEpisodeList] + [
+	<expression name="SquareViewVisible">[$EXP[ScopeBasicViews] | [Window.IsVisible(MyMusicNav.xml) | [Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | [[!$EXP[SeasonEpisodeList] + [
 		[
 			!Container.Content(seasons)
 			+ !Container.Content(episodes)
@@ -257,26 +260,14 @@
 		]
 		| Window.IsVisible(MyPics.xml)
 		]]
-	]]]</expression>
+	]]]]</expression>
 
 	<expression name="SeasonViewVisible">[!$EXP[SeasonEpisodeList] + [
 		Container.Content(seasons)
 		]]
 	</expression>
 
-	<expression name="ListViewVisible">[Window.IsVisible(MyMusicNav.xml) | [!$EXP[SeasonEpisodeList] + [
-		[
-			!Container.Content(seasons)
-			+ !Container.Content(episodes)
-			+ [!String.Contains(Container.FolderPath,setid) | Container.Content(movies)]
-			+ ![String.Contains(Container.FolderPath,BoxSet) + !String.Contains(Container.FolderPath,CollapseBoxSet) + Container.Content(movies)]
-			+ !Window.IsVisible(MyPVRguide.xml)
-		]
-		| [Container.Content(episodes) + String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.emby) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.plexbmc) + !String.StartsWith(Container.FolderPath,plugin://script.embuary) + !String.StartsWith(plugin.video.plexkodiconnect)]
-		| [Container.Content(seasons) + String.StartsWith(Container.FolderPath,plugin://) + !String.StartsWith(Container.FolderPath,plugin://plugin.video.emby)]
-		| Window.IsVisible(MyPics.xml)
-		]]
-	]</expression>
+	<expression name="ListViewVisible">Window.IsVisible(MyVideoNav.xml) | [Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRRecordings.xml)] | $EXP[ScopeBasicViews]</expression>
 
 	<expression name="SeasonEpisodeList">[
 		Window.IsVisible(MyVideoNav.xml)
@@ -299,7 +290,7 @@
 	]</expression>
 
 	<expression name="EpisodeViewVisible">[!Window.IsVisible(pictures) + [Container.Content(episodes) | $EXP[SeasonEpisodeList]]]</expression>
-	<expression name="EpisodeSlideViewVisible">[$EXP[EpisodeViewVisible] + !$EXP[SeasonEpisodeList]]</expression>
+	<expression name="EpisodeSlideViewVisible">$EXP[EpisodeViewVisible]</expression>
 
 	<expression name="BannerViewVisible">[!$EXP[SeasonEpisodeList] + [
 		[Container.Content(movies) | Container.Content(tvshows)]

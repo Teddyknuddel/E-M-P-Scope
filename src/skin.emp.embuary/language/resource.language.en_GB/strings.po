@@ -2615,3 +2615,15 @@ msgstr ""
 msgctxt "#31989"
 msgid "Hide genre labels"
 msgstr "Hide genre labels"
+
+msgctxt "#31800"
+msgid "Change view"
+msgstr ""
+
+msgctxt "#31801"
+msgid "Collection grid"
+msgstr ""
+
+msgctxt "#31802"
+msgid "Poster with description"
+msgstr ""

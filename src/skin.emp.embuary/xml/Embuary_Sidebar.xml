@@ -166,6 +166,14 @@
 								</include>
 							</focusedlayout>
 							<content>
+								<item>
+									<label>$LOCALIZE[31800]</label>
+									<icon>&#xf2dc;</icon>
+									<property name="forced_icon">true</property>
+									<visible>$EXP[ScopeViewMenu]</visible>
+									<onclick>ClearProperty(SideBarReset,home)</onclick>
+									<onclick>SetFocus(4100)</onclick>
+								</item>
 								<include condition="!Skin.HasSetting(SidePanelMainMenu)">skinshortcuts-group-sidepanel</include>
 								<include condition="Skin.HasSetting(SidePanelMainMenu)">skinshortcuts-mainmenu</include>
 							</content>

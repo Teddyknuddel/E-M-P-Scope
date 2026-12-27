@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.109[/B]
+
+- Über „Ansicht wechseln“ im Seitenmenü oder in der Kopfzeile wählen Sie die Darstellung für den jeweiligen Bereich. Auch Episoden und Kollektionen bieten mehrere Ansichten.
+- Use “Change view” in the side menu or header to choose a layout for the current section. Episodes and collections also offer multiple views.
+
 [B]E.M.P. Scope 0.1.107[/B]
 
 - Die Player Process Info zeigt bei Emby-Wiedergabe das Protokoll, die Wiedergabemethode, den Server und die verfügbaren Angaben zu Video, Audio und Transkodierung.

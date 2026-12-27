@@ -14,7 +14,7 @@ from first_run import (
     NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, refresh_startup_widgets,
     configure_upnext, update_embycon_setup,
 )
-from details import COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
+from details import COLLECTION_VIEW, COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
 
 def is_collection_folder(path):
@@ -60,6 +60,8 @@ def is_season_episode_folder(path):
 
 
 def default_view(path):
+    if COLLECTION_MARKER in path and is_collection_folder(path):
+        return int(COLLECTION_VIEW)
     if (xbmc.getCondVisibility("Container.Content(episodes)")
             and is_season_episode_folder(path)):
         return BIG_LIST_VIEW

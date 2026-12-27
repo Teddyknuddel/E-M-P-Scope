@@ -9,7 +9,7 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
-from details import COLLECTION_MARKER, COLLECTION_VIEW, is_embuary_4k
+from details import COLLECTION_MARKER
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -369,13 +369,7 @@ def select_related(kind, item_id):
     target = related_target(kind, item_id)
     xbmc.executebuiltin("Dialog.Close(movieinformation,true)", True)
     xbmc.executebuiltin(f'ActivateWindow(Videos,"{target}",return)', True)
-    if not is_embuary_4k(xbmc.getSkinDir()) or not xbmc.getCondVisibility("Window.IsActive(videos)"):
-        return
-    requested = urlsplit(target)
-    visible = urlsplit(xbmc.getInfoLabel("Container.FolderPath"))
-    if (visible.scheme == requested.scheme and visible.netloc == requested.netloc
-            and parse_qs(visible.query) == parse_qs(requested.query)):
-        xbmc.executebuiltin(f"Container.SetViewMode({COLLECTION_VIEW})")
+    # collection_view applies the grid only when Kodi has no saved view.
 
 
 def emby_session():

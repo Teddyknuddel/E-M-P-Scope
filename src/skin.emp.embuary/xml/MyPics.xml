@@ -70,7 +70,7 @@
 			</control>
 		</control>
 		<!-- View select -->
-		<include>ViewSelector</include>
+		<include content="ViewSelector"><param name="onback">70</param></include>
 		<!-- header bar -->
 		<include content="HeaderBar">
 			<param name="id">70</param>
