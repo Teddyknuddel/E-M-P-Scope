@@ -61,6 +61,30 @@ def is_season_episode_folder(path):
         return False
 
 
+def sort_season(path):
+    # Kodi's SortByEpisodeNumber (23) uses numeric season and episode fields.
+    # This is the GUI sort ID, not the xbmcplugin SORT_METHOD_EPISODE enum.
+    if not (path.startswith("plugin://plugin.video.embycon/") and is_season_episode_folder(path)
+            and xbmc.getCondVisibility("Container.Content(episodes)")):
+        return
+
+    def current():
+        return (xbmc.getCondVisibility("Window.IsActive(videos)")
+                and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG
+                and xbmc.getInfoLabel("Container.FolderPath") == path
+                and not xbmc.getCondVisibility("Container.IsUpdating"))
+
+    if not current():
+        return
+    if not xbmc.getCondVisibility("Container.SortMethod(23)"):
+        xbmc.executebuiltin("Container.SetSortMethod(23)", True)
+    # SetSortDirection toggles the current order. Only toggle a confirmed
+    # descending episode sort, never a fallback or a newly opened directory.
+    if (current() and xbmc.getCondVisibility("Container.SortMethod(23)")
+            and xbmc.getCondVisibility("Container.SortDirection(descending)")):
+        xbmc.executebuiltin("Container.SetSortDirection", True)
+
+
 def default_view(path):
     if COLLECTION_MARKER in path and is_collection_folder(path):
         return int(COLLECTION_VIEW)
@@ -111,6 +135,7 @@ def run():
     monitor = xbmc.Monitor()
     home = xbmcgui.Window(10000)
     video_window = xbmcgui.Window(10025)
+    sorted_path = ""
     previous_path = ""
     checked_path = ""
     episode_player = EpisodePlayback(home)
@@ -160,6 +185,13 @@ def run():
         if (skin == "skin.emp.embuary" and xbmc.getCondVisibility("Window.IsActive(videos)")
                 and video_window.getProperty(COLLECTION_VIEW_READY)):
             path = xbmc.getInfoLabel("Container.FolderPath")
+            if not path or path != previous_path or xbmc.getCondVisibility("Container.IsUpdating"):
+                sorted_path = ""
+            elif (path != sorted_path and xbmcgui.getCurrentWindowDialogId() == NO_MODAL_DIALOG
+                  and xbmc.getCondVisibility("Container.Content(episodes)")
+                  and xbmc.getCondVisibility("Container.HasFiles")):
+                sort_season(path)
+                sorted_path = path
             if path != previous_path:
                 previous_path = path
                 checked_path = ""
@@ -177,7 +209,7 @@ def run():
                     if saved is False and not xbmc.getCondVisibility(f"Control.IsVisible({view})"):
                         xbmc.executebuiltin(f"Container.SetViewMode({view})", True)
         else:
-            previous_path = checked_path = ""
+            previous_path = checked_path = sorted_path = ""
         if monitor.waitForAbort(0.5):
             break
     chapter_keys.clear()
