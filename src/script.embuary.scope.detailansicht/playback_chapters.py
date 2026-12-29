@@ -23,20 +23,23 @@ TICKS = 10_000_000
 KEYS = b"""<keymap>
   <FullscreenVideo>
     <keyboard>
-      <up>RunScript(script.embuary.scope.detailansicht,player-chapters,up)</up>
+      <up>ChapterOrBigStepForward</up>
       <down>RunScript(script.embuary.scope.detailansicht,player-chapters,down)</down>
     </keyboard>
     <remote>
-      <up>RunScript(script.embuary.scope.detailansicht,player-chapters,up)</up>
+      <up>ChapterOrBigStepForward</up>
       <down>RunScript(script.embuary.scope.detailansicht,player-chapters,down)</down>
     </remote>
     <joystick profile="game.controller.default">
-      <up>RunScript(script.embuary.scope.detailansicht,player-chapters,up)</up>
+      <up>ChapterOrBigStepForward</up>
       <down>RunScript(script.embuary.scope.detailansicht,player-chapters,down)</down>
     </joystick>
   </FullscreenVideo>
 </keymap>
 """
+# Recognise only the exact old generated map after an interrupted playback.
+LEGACY_KEYS = KEYS.replace(b"<up>ChapterOrBigStepForward</up>",
+                           b"<up>RunScript(script.embuary.scope.detailansicht,player-chapters,up)</up>")
 
 
 def active_id(home):
@@ -92,9 +95,15 @@ class ChapterKeys:
         self.enabled = enable
         try:
             if self.path.exists():
-                if self.path.read_bytes() != KEYS or enable:
+                existing = self.path.read_bytes()
+                if existing not in (KEYS, LEGACY_KEYS):
                     return
-                self.path.unlink()
+                if enable:
+                    if existing == KEYS:
+                        return
+                    replace_atomic(self.path, KEYS)
+                else:
+                    self.path.unlink()
             elif enable:
                 self.path.parent.mkdir(parents=True, exist_ok=True)
                 replace_atomic(self.path, KEYS)
@@ -205,6 +214,10 @@ class ChapterStrip(xbmcgui.WindowXMLDialog):
 
 
 def open_strip(source):
+    if source == "up":
+        if xbmc.getCondVisibility("Player.HasVideo"):
+            xbmc.executebuiltin("Action(ChapterOrBigStepForward)")
+        return
     home = xbmcgui.Window(10000)
     item = active_id(home)
     if home.getProperty(OPEN):
@@ -214,8 +227,7 @@ def open_strip(source):
         if source == "osd":
             xbmc.executebuiltin("ActivateWindow(videobookmarks)")
         elif xbmc.getCondVisibility("Player.HasVideo"):
-            action = "ChapterOrBigStepForward" if source == "up" else "ChapterOrBigStepBack"
-            xbmc.executebuiltin("Action(" + action + ")")
+            xbmc.executebuiltin("Action(ChapterOrBigStepBack)")
         return
     owner = home.getProperty(OWNER)
     home.setProperty(OPEN, owner)
