@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="script.embuary.scope.detailansicht" name="E.M.P. Scope Funktionen" version="0.1.71" provider-name="Teddyknuddel">
+<addon id="script.embuary.scope.detailansicht" name="E.M.P. Scope Funktionen" version="0.1.74" provider-name="Teddyknuddel">
   <requires>
     <import addon="xbmc.python" version="3.0.0" />
   </requires>
@@ -10,7 +10,7 @@
   <extension point="xbmc.service" library="collection_view.py" />
   <extension point="xbmc.addon.metadata">
     <summary lang="de_DE">Interne Funktionen für E.M.P. Scope</summary>
-    <description lang="de_DE">Kapitel, Genre-Raster, Staffelreihen, Kollektionen und Einrichtung.</description>
+    <description lang="de_DE">E.M.P. Next, Kapitel, Genre-Raster, Staffelreihen, Kollektionen und Einrichtung.</description>
     <platform>windows linux android</platform>
   </extension>
 </addon>

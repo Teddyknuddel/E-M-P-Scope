@@ -658,6 +658,12 @@
 
 	<!-- playback / media -->
 	<include name="SkinSettingsPlaybackMedia">
+        <control type="button" id="$PARAM[id]98">
+            <include>LargeSettingsButton</include>
+            <label>E.M.P. Next</label>
+            <label2>Folgenwechsel und Vorschau</label2>
+            <onclick>RunScript(script.embuary.scope.detailansicht,next-settings)</onclick>
+        </control>
 		<!-- cinema mode -->
 		<include content="SkinSettingsHeadlineLabel">
 			<param name="id" value="$PARAM[id]01" />
@@ -1033,14 +1039,6 @@
 			<param name="id" value="$PARAM[id]01" />
 			<param name="label" value="$LOCALIZE[31274]" />
 		</include>
-		<control type="radiobutton" id="$PARAM[id]04">
-    			<include>LargeSettingsButton</include>
-    			<onclick condition="System.AddonIsEnabled(service.upnext)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=service.upnext,enable=false)</onclick>
-   			<onclick condition="System.HasAddon(service.upnext) + !System.AddonIsEnabled(service.upnext)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=service.upnext,enable=true)</onclick>
-    			<onclick condition="!System.HasAddon(service.upnext)">InstallAddon(service.upnext)</onclick>
-    			<selected>System.AddonIsEnabled(service.upnext)</selected>
-    			<label>Up Next</label>
-		</control>
 		<control type="radiobutton" id="$PARAM[id]05">
     		<include>LargeSettingsButton</include>
     			<onclick condition="System.AddonIsEnabled(script.artistslideshow)">RunScript(script.embuary.scope.helper,action=toggleaddons,addonid=script.artistslideshow,enable=false)</onclick>

@@ -9,10 +9,12 @@ import xbmcgui
 import xbmcvfs
 
 from episode_playback import EpisodePlayback
+from emp_next import Scheduler
+from intro_guard import IntroGuard
 from startup_reload import StartupReload
 from first_run import (
     NO_MODAL_DIALOG, READY, configure_library_keymap, configure_video_action, refresh_startup_widgets,
-    configure_upnext, update_embycon_setup,
+    update_embycon_setup,
 )
 from details import COLLECTION_VIEW, COLLECTION_MARKER, COLLECTION_VIEW_ACTIVE, COLLECTION_VIEW_READY
 
@@ -115,8 +117,8 @@ def run():
     chapter_keys = ChapterKeys(home)
     startup_reload = StartupReload(monitor, home)
     library_keymap_checked = False
-    upnext_retry = 0
-    upnext_delays = iter((3, 10, 30, 60))
+    scheduler = Scheduler(home, episode_player)
+    intro_guard = IntroGuard(home, episode_player)
     widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
     while not monitor.abortRequested():
@@ -128,15 +130,8 @@ def run():
             chapter_keys.item = None
         skin = xbmc.getSkinDir()
         if skin == "skin.emp.embuary":
-            # Test the original first-run marker before configure_video_action sets it.
-            if upnext_retry is not None and monotonic() >= upnext_retry:
-                if configure_upnext():
-                    upnext_retry = None
-                else:
-                    delay = next(upnext_delays, None)
-                    upnext_retry = monotonic() + delay if delay else None
-                    if delay is None:
-                        xbmc.log("E.M.P. Scope: Up Next setup deferred until next start", xbmc.LOGWARNING)
+            scheduler.tick()
+            intro_guard.tick()
             configure_video_action()
             if not library_keymap_checked:
                 configure_library_keymap()

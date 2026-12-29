@@ -83,6 +83,15 @@ if __name__ == "__main__":
         from chapter_directory import open_directory
 
         open_directory(int(sys.argv[1]), sys.argv[2])
+    elif sys.argv[1:] == ["next-settings"]:
+        from emp_next import settings
+        settings()
+    elif len(sys.argv) == 3 and sys.argv[1] == "next-preview":
+        from emp_next import preview
+        preview(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == "episode-jump":
+        from episode_jump import jump
+        jump(sys.argv[2])
     elif sys.argv[1:] == ["emby-ppi"]:
         from playback_info import show
         show()

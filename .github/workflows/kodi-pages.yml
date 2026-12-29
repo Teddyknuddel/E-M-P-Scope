@@ -1,5 +1,5 @@
 name: Kodi-Repository bauen und veröffentlichen
-# Explicit release trigger for 0.1.73
+# Explicit release trigger for 0.1.112
 
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
 
   publish:
     name: Kodi-Dateiquelle und Release veröffentlichen
-    if: github.ref == 'refs/heads/master' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Publish E.M.P. Scope 0.1.92'))
+    if: github.ref == 'refs/heads/master' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && github.event.head_commit.message == 'Publish E.M.P. Scope 0.1.112'))
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -85,6 +85,8 @@ jobs:
       - name: Öffentliche Kodi-Dateiquelle prüfen
         run: |
           skin_version=$(python3 -c 'from xml.etree import ElementTree as E; print(E.parse("_site/packages/addons.xml").find("./addon[@id=\x27skin.emp.embuary\x27]").get("version"))')
+          detail_version=$(python3 -c 'from xml.etree import ElementTree as E; print(E.parse("_site/packages/addons.xml").find("./addon[@id=\x27script.embuary.scope.detailansicht\x27]").get("version"))')
+          detail_zip="packages/script.embuary.scope.detailansicht/script.embuary.scope.detailansicht-$detail_version.zip"
           for attempt in $(seq 1 12); do
             if curl -fsSL "$SITE_URL"kodi/ -o "$RUNNER_TEMP/index.html" &&
                cmp -s _site/kodi/index.html "$RUNNER_TEMP/index.html" &&
@@ -94,6 +96,8 @@ jobs:
                cmp -s _site/packages/addons.xml "$RUNNER_TEMP/addons.xml" &&
                curl -fsSL "$SITE_URL"packages/script.module.arrow/script.module.arrow-1.3.2.zip -o "$RUNNER_TEMP/arrow.zip" &&
                cmp -s _site/packages/script.module.arrow/script.module.arrow-1.3.2.zip "$RUNNER_TEMP/arrow.zip" &&
+               curl -fsSL "$SITE_URL$detail_zip" -o "$RUNNER_TEMP/detail.zip" &&
+               cmp -s "_site/$detail_zip" "$RUNNER_TEMP/detail.zip" &&
                curl -fsSL "$SITE_URL"packages/skin.emp.embuary/skin.emp.embuary-$skin_version.zip -o "$RUNNER_TEMP/skin.zip" &&
                cmp -s _site/packages/skin.emp.embuary/skin.emp.embuary-$skin_version.zip "$RUNNER_TEMP/skin.zip"; then
               exit 0

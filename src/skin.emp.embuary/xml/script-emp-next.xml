@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">701</defaultcontrol>
+  <controls>
+    <control type="group">
+      <right>96</right><bottom>100</bottom><width>1570</width><height>515</height>
+      <animation effect="fade" time="160">WindowOpen</animation>
+      <control type="image">
+        <width>1570</width><height>515</height>
+        <texture colordiffuse="F50D1822">common/white.jpg</texture>
+      </control>
+      <control type="image">
+        <width>9</width><height>515</height>
+        <texture colordiffuse="FF22C980">common/white.jpg</texture>
+      </control>
+      <control type="label">
+        <left>50</left><top>24</top><width>690</width><height>60</height>
+        <label>$INFO[Window.Property(Heading)]</label><font>Reg30</font><textcolor>FF55E59F</textcolor>
+      </control>
+      <control type="label">
+        <left>740</left><top>24</top><width>780</width><height>60</height>
+        <align>right</align><label>$INFO[Window.Property(Clock)]</label><font>Reg27</font><textcolor>FFFFFFFF</textcolor>
+      </control>
+      <control type="image">
+        <left>50</left><top>108</top><width>620</width><height>349</height>
+        <texture colordiffuse="FF203342">common/white.jpg</texture>
+      </control>
+      <control type="image">
+        <left>50</left><top>108</top><width>620</width><height>349</height>
+        <texture background="true">$INFO[Window.Property(Art)]</texture><aspectratio>scale</aspectratio>
+      </control>
+      <control type="label">
+        <left>710</left><top>94</top><width>810</width><height>54</height>
+        <label>$INFO[Window.Property(Show)]</label><font>Reg24</font><textcolor>FFB4C7D5</textcolor>
+      </control>
+      <control type="label">
+        <left>710</left><top>144</top><width>810</width><height>72</height>
+        <label>$INFO[Window.Property(Title)]</label><font>Reg37</font><textcolor>FFFFFFFF</textcolor><scroll>true</scroll>
+      </control>
+      <control type="textbox">
+        <left>710</left><top>225</top><width>810</width><height>135</height>
+        <label>$INFO[Window.Property(Story)]</label><font>Reg24</font><textcolor>FFD2DEE7</textcolor>
+      </control>
+      <control type="button" id="701">
+        <left>710</left><top>380</top><width>305</width><height>88</height>
+        <label>Jetzt abspielen</label><font>Reg24</font><align>center</align>
+        <textcolor>FFFFFFFF</textcolor><focusedcolor>FF081C14</focusedcolor>
+        <texturefocus colordiffuse="FF55E59F">common/white.jpg</texturefocus>
+        <texturenofocus colordiffuse="FF253748">common/white.jpg</texturenofocus>
+        <onright>703</onright><onleft>702</onleft>
+      </control>
+      <control type="button" id="703">
+        <left>1027</left><top>380</top><width>304</width><height>88</height>
+        <label>Weiterschauen</label><font>Reg24</font><align>center</align>
+        <textcolor>FFFFFFFF</textcolor><focusedcolor>FF081C14</focusedcolor>
+        <texturefocus colordiffuse="FF55E59F">common/white.jpg</texturefocus>
+        <texturenofocus colordiffuse="FF253748">common/white.jpg</texturenofocus>
+        <onright>702</onright><onleft>701</onleft>
+      </control>
+      <control type="button" id="702">
+        <left>1343</left><top>380</top><width>177</width><height>88</height>
+        <label>Stopp</label><font>Reg24</font><align>center</align>
+        <textcolor>FFFFFFFF</textcolor><focusedcolor>FF081C14</focusedcolor>
+        <texturefocus colordiffuse="FF55E59F">common/white.jpg</texturefocus>
+        <texturenofocus colordiffuse="FF253748">common/white.jpg</texturenofocus>
+        <onright>701</onright><onleft>703</onleft>
+      </control>
+    </control>
+  </controls>
+</window>

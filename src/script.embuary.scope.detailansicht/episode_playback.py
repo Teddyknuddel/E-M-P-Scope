@@ -156,6 +156,8 @@ class EpisodePlayback(xbmc.Player):
             self.pending_return = None
             xbmc.log("E.M.P. Scope: Episode return timed out waiting for the Kodi window", xbmc.LOGWARNING)
             return
+        if self.home.getProperty("EMPNextFinalizing"):
+            return
         if now - finished < 2 or self.isPlaying() or request:
             return
         window_id = xbmcgui.getCurrentWindowId()
@@ -206,6 +208,12 @@ def episode_number(item):
 
 
 def next_episode_id(item_id, *, session=None, episode=None):
+    return adjacent_episode_id(item_id, "next", session=session, episode=episode)
+
+
+def adjacent_episode_id(item_id, direction, *, session=None, episode=None):
+    if direction not in ("next", "previous"):
+        return None
     if session is None:
         session = emby_session()
     if not session:
@@ -225,10 +233,14 @@ def next_episode_id(item_id, *, session=None, episode=None):
     for item in items:
         candidate_id = str(item.get("Id") or "")
         number = episode_number(item)
-        if (number and number > position and (number[0] == 0) == (position[0] == 0)
+        if (number and candidate_id != item_id and not item.get("IsMissing")
+                and not item.get("IsVirtualUnaired") and item.get("LocationType") != "Virtual"
+                and (number > position if direction == "next" else number < position)
+                and (number[0] == 0) == (position[0] == 0)
                 and re.fullmatch(r"[A-Za-z0-9_-]+", candidate_id)):
             candidates.append((number, candidate_id))
-    return min(candidates)[1] if candidates else None
+    choose = min if direction == "next" else max
+    return choose(candidates)[1] if candidates else None
 
 
 def return_to_episode(item_id, completed, window_id, offered=None):
