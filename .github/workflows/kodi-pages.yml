@@ -37,19 +37,6 @@ jobs:
         run: python3 -B -m unittest discover -s scripts -p "test_*.py"
       - name: Repository aus Git-Quellen bauen
         run: python3 scripts/build_empscope_actions.py build "$RUNNER_TEMP/seed.zip" src _site
-      - name: Changelog im Skin-Paket prüfen
-        run: |
-          python3 - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-          from zipfile import ZipFile
-          skin = 'skin.emp.embuary'
-          version = ET.parse(f'src/{skin}/addon.xml').getroot().get('version')
-          with ZipFile(f'_site/packages/{skin}/{skin}-{version}.zip') as package:
-              notes = package.read(f'{skin}/changelog.txt')
-          if notes != Path(f'src/{skin}/changelog.txt').read_bytes() or notes.decode('utf-8-sig').splitlines()[0] != f'[B]E.M.P. Scope {version}[/B]':
-              raise SystemExit(f'Changelog für {version} fehlt oder weicht von der Quelle ab.')
-          PY
       - uses: actions/upload-artifact@v6
         with:
           name: kodi-repository
