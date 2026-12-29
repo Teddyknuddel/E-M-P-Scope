@@ -1,13 +1,3 @@
-[B]E.M.P. Scope 0.1.114[/B]
-
-- Beim Öffnen einer EmbyCon-Staffel ordnet Empscope die Folgen aufsteigend nach Staffel- und Folgennummer, auch wenn zuvor nach Titel sortiert wurde.
-- When opening an EmbyCon season, Empscope sorts episodes by season and episode number in ascending order, even if the previous order was alphabetical.
-
-[B]E.M.P. Scope 0.1.113[/B]
-
-- Im Player entfällt „Vorige Folge“. „Nächste Folge“ ruft nur noch E.M.P. Next auf. Die Kapitelsteuerung bleibt unverändert.
-- Removed “Previous episode” from the player. “Next episode” now uses E.M.P. Next only. Chapter controls are unchanged.
-
 [B]E.M.P. Scope 0.1.112[/B]
 
 - E.M.P. Next zeigt die nächste Folge mit Bild, Beschreibung und Countdown an. Wählen Sie „Jetzt abspielen“, „Weiterschauen“ oder „Stopp“. „Weiterschauen“ schließt die Vorschau und lässt die aktuelle Folge ohne automatischen Wechsel auslaufen.
