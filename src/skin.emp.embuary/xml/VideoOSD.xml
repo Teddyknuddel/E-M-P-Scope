@@ -67,20 +67,6 @@
 					<onclick>PlayerControl(Next)</onclick>
 					<visible>Player.ChapterCount | Integer.IsGreater(Playlist.Length(video),1) | Integer.IsGreater(Playlist.Length(music),1) | Player.SeekEnabled</visible>
 				</control>
-				<control type="button" id="620">
-                    <width>300</width>
-                    <height>50</height>
-                    <font>Reg18</font>
-                    <align>center</align>
-                    <label>‹ Vorige Folge</label>
-                    <textcolor>FFFFFFFF</textcolor>
-                    <focusedcolor>FF65DE86</focusedcolor>
-                    <texturefocus>-</texturefocus>
-                    <texturenofocus>-</texturenofocus>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))">RunScript(script.embuary.scope.detailansicht,episode-jump,previous)</onclick>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))">RunScript(script.episodejumper,previous)</onclick>
-                    <visible>Player.HasMedia + VideoPlayer.Content(episodes) + [[!Skin.HasSetting(EMPNextOff) + !String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))] | [String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id)) + System.AddonIsEnabled(script.episodejumper)]]</visible>
-                </control>
 				<control type="button" id="621">
                     <width>300</width>
                     <height>50</height>
@@ -92,8 +78,7 @@
                     <texturefocus>-</texturefocus>
                     <texturenofocus>-</texturenofocus>
                     <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))">RunScript(script.embuary.scope.detailansicht,episode-jump,next)</onclick>
-                    <onclick condition="!String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))">RunScript(script.episodejumper,next)</onclick>
-                    <visible>Player.HasMedia + VideoPlayer.Content(episodes) + [[!Skin.HasSetting(EMPNextOff) + !String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))] | [String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id)) + System.AddonIsEnabled(script.episodejumper)]]</visible>
+                    <visible>Player.HasMedia + VideoPlayer.Content(episodes) + !Skin.HasSetting(EMPNextOff) + !String.IsEmpty(Window(Home).Property(plugin.video.embycon-currently_playing_id))</visible>
                 </control>
 				<control type="button" id="607">
 					<colordiffuse>$VAR[PlayerRecordIconColor]</colordiffuse>

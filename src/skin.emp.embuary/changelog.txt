@@ -1,3 +1,22 @@
+[B]E.M.P. Scope 0.1.113[/B]
+
+- Im Player entfällt „Vorige Folge“. „Nächste Folge“ ruft nur noch E.M.P. Next auf. Die Kapitelsteuerung bleibt unverändert.
+- Removed “Previous episode” from the player. “Next episode” now uses E.M.P. Next only. Chapter controls are unchanged.
+
+[B]E.M.P. Scope 0.1.112[/B]
+
+- E.M.P. Next zeigt die nächste Folge mit Bild, Beschreibung und Countdown an. Wählen Sie „Jetzt abspielen“, „Weiterschauen“ oder „Stopp“. „Weiterschauen“ schließt die Vorschau und lässt die aktuelle Folge ohne automatischen Wechsel auslaufen.
+- In den Wiedergabeeinstellungen können Sie den Beginn der Vorschau (90–99 %, standardmäßig 98 %), den automatischen Folgenwechsel und die Rückfrage „Schauen Sie noch?“ festlegen.
+- Vor dem automatischen Wechsel prüft E.M.P. Next in Emby, ob die bisherige Folge als gesehen markiert und die Fortsetzungsposition zurückgesetzt ist. Auch Staffelwechsel werden unterstützt.
+- UpNext ist keine Pflichtinstallation mehr. Ein aktives UpNext wird beim ersten Start einmalig deaktiviert. Wenn Sie es später wieder aktivieren, pausiert die Vorschau von E.M.P. Next.
+- Bleibt „Intro überspringen“ sichtbar, prüft Empscope die Intro-Endmarke von Emby und schließt den Dialog, sobald das Intro vorbei ist.
+
+- E.M.P. Next previews the next episode with an image, description and countdown. Choose “Play now”, “Keep watching” or “Stop”. “Keep watching” dismisses the preview and lets the current episode finish without autoplay.
+- Playback settings let you choose when the preview appears (90–99%, default 98%), enable autoplay and set the “Still watching?” interval.
+- Before autoplay, E.M.P. Next checks that Emby has marked the current episode as watched and cleared its resume position. It can also continue into the next season.
+- Up Next is now optional. Empscope disables it once on first launch if it is active. Re-enabling it pauses E.M.P. Next previews.
+- If “Skip Intro” stays visible, Empscope closes the dialog when playback reaches Emby’s intro end marker.
+
 [B]E.M.P. Scope 0.1.109[/B]
 
 - Über „Ansicht wechseln“ im Seitenmenü oder in der Kopfzeile wählen Sie die Darstellung für den jeweiligen Bereich. Auch Episoden und Kollektionen bieten mehrere Ansichten.
