@@ -245,27 +245,30 @@ def adjacent_episode_id(item_id, direction, *, session=None, episode=None):
 
 def return_to_episode(item_id, completed, window_id, offered=None):
     player = xbmc.Player()
+    home = xbmcgui.Window(10000)
 
     def can_open():
-        return not player.isPlaying() and can_return(window_id, item_id)
+        return (not player.isPlaying() and not home.getProperty(START_PROPERTY)
+                and not home.getProperty("EMPNextFinalizing") and can_return(window_id, item_id))
 
     if not re.fullmatch(r"[A-Za-z0-9_-]+", item_id) or not can_open():
         return
     target = item_id
-    # Kodi's ended/stopped callbacks alone cannot determine what to open.
-    # Check the same resume point that drives the current episode's info dialog.
-    if offered and re.fullmatch(r"[A-Za-z0-9_-]+", offered) and offered != item_id:
-        try:
-            session = emby_session()
-            if session:
-                server, user_id, token = session
-                item = fetch_item(server, user_id, token, item_id, build_opener(NoRedirect()))
-                data = item.get("UserData")
-                position = data.get("PlaybackPositionTicks", 0) if isinstance(data, dict) else None
-                duration = item.get("RunTimeTicks") or 0
-                if position == 0 or (duration > 0 and position is not None and position >= duration):
-                    target = offered
-        except (ValueError, TypeError, OSError, AttributeError):
-            xbmc.log("E.M.P. Scope: Could not verify episode resume point", xbmc.LOGWARNING)
+    # Resolve the successor even when no preview was displayed. A zero
+    # resume point alone is also common after stopping in the first minute.
+    try:
+        session = emby_session()
+        if session:
+            server, user_id, token = session
+            item = fetch_item(server, user_id, token, item_id, build_opener(NoRedirect()))
+            data = item.get("UserData") or {}
+            position = data.get("PlaybackPositionTicks", 0)
+            duration = item.get("RunTimeTicks") or 0
+            finished = (completed or (data.get("Played") is True and position == 0)
+                        or (duration > 0 and position is not None and position >= duration))
+            if finished and can_open():
+                target = next_episode_id(item_id, session=session, episode=item) or item_id
+    except (ValueError, TypeError, OSError, AttributeError):
+        xbmc.log("E.M.P. Scope: Could not resolve next episode", xbmc.LOGWARNING)
     if can_open():
         open_episode_info(target, can_open)
