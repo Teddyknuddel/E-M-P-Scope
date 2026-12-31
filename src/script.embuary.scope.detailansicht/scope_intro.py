@@ -13,6 +13,7 @@ import xbmcgui
 from collection import emby_session, fetch_item, NoRedirect
 from episode_playback import EMBY_PLAYING_ID
 
+INTRO_LEAD_SECONDS = 2.0
 TITLE = 'Intro überspringen'
 ENABLED = 'Skin.HasSetting(ScopeIntroEnabled)'
 SHOW = 'ScopeIntroItem'
@@ -170,7 +171,8 @@ class Intro:
         start, end = self.bounds
         now = self.player.getTime()
         duration = self.player.getTotalTime()
-        if now >= end or (duration > 0 and end >= duration):
+        target = end - INTRO_LEAD_SECONDS
+        if target <= start or now >= target or (duration > 0 and end >= duration):
             self.finished = True
             self.hide()
             return
@@ -184,8 +186,8 @@ class Intro:
                 self.hide()
                 self.finished = True
                 if (self.player.isPlayingVideo() and self.home.getProperty(EMBY_PLAYING_ID) == source
-                        and self.player.getPlayingFile() == path and start <= self.player.getTime() < end):
-                    self.player.seekTime(end)
+                        and self.player.getPlayingFile() == path and start <= self.player.getTime() < target):
+                    self.player.seekTime(target)
                 return
             if (self.home.getProperty(DISMISS) == source or
                     not visible('Window.IsVisible(fullscreenvideo)')):

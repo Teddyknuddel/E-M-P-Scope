@@ -58,7 +58,7 @@ class ScopeIntroTest(unittest.TestCase):
         self.assertIsNone(bounds(dict(item(), Type='Movie')))
 
     def test_visible_interval(self):
-        for t, shown in [(1,False), (4,True), (11.99,True), (12,False), (15,False)]:
+        for t, shown in [(1,False), (4,True), (9.99,True), (10,False), (12,False), (15,False)]:
             self.player.getTime.return_value = t
             self.ctrl.tick()
             self.assertEqual('ScopeIntroItem' in self.state, shown)
@@ -70,8 +70,21 @@ class ScopeIntroTest(unittest.TestCase):
         self.state['ScopeIntroClick'] = '123'
         self.ctrl.tick()
         self.ctrl.tick()
-        self.player.seekTime.assert_called_once_with(12)
+        self.player.seekTime.assert_called_once_with(10)
         self.assertNotIn('ScopeIntroItem', self.state)
+
+    def test_short_intro(self):
+        self.worker.bounds = (4, 6)
+        self.ctrl.tick()
+        self.assertNotIn('ScopeIntroItem', self.state)
+        self.player.seekTime.assert_not_called()
+
+    def test_fractional_target(self):
+        self.worker.bounds = (4, 12.75)
+        self.ctrl.tick()
+        self.state['ScopeIntroClick'] = '123'
+        self.ctrl.tick()
+        self.player.seekTime.assert_called_once_with(10.75)
 
     def test_back(self):
         self.ctrl.tick()
@@ -84,7 +97,7 @@ class ScopeIntroTest(unittest.TestCase):
     def test_late_click(self):
         self.ctrl.tick()
         self.state['ScopeIntroClick'] = '123'
-        self.player.getTime.side_effect = [11.99,12.01]
+        self.player.getTime.side_effect = [9.99,10.01]
         self.ctrl.tick()
         self.player.seekTime.assert_not_called()
 

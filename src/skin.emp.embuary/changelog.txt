@@ -1,7 +1,16 @@
-[B]E.M.P. Scope 0.1.121[/B]
+[B]E.M.P. Scope 0.1.126[/B]
 
-- Behebung des Fehlers mit Skip Intro. Bleibt der Button nach dem Intro sichtbar, aktivieren Sie unter „Wiedergabe & Medien“ → „Skip Intro reparieren“ die automatische Reparatur nach EmbyCon-Updates.
-- Fixed an issue where the Skip Intro button could stay visible after the intro. Under “Playback & media”, select “Skip Intro reparieren” to enable automatic repair after EmbyCon updates.
+[B]Neu – Intro überspringen[/B]
+
+E.M.P. Scope verfügt jetzt über eine eigene Funktion zum Überspringen von Serienintros. Bei vorhandenen Intro-Markierungen in Emby erscheint automatisch der Button „Intro überspringen“. Ein Druck auf OK genügt. Bleibt die Eingabe aus, verschwindet der Button selbstständig.
+
+Aktivierbar unter „Wiedergabe & Medien“ → „Intro überspringen“ → „E.M.P. Scope – Button anzeigen“.
+
+[B]New – Skip Intro[/B]
+
+E.M.P. Scope now has its own feature for skipping TV show intros. When intro markers are available in Emby, the “Intro überspringen” button appears automatically. Press OK to skip the intro. If you do nothing, the button disappears on its own.
+
+Enable it under “Playback & media” → “Intro überspringen” → “E.M.P. Scope – Button anzeigen”.
 
 [B]E.M.P. Scope 0.1.112[/B]
 
@@ -9,13 +18,11 @@
 - In den Wiedergabeeinstellungen können Sie den Beginn der Vorschau (90–99 %, standardmäßig 98 %), den automatischen Folgenwechsel und die Rückfrage „Schauen Sie noch?“ festlegen.
 - Vor dem automatischen Wechsel prüft E.M.P. Next in Emby, ob die bisherige Folge als gesehen markiert und die Fortsetzungsposition zurückgesetzt ist. Auch Staffelwechsel werden unterstützt.
 - UpNext ist keine Pflichtinstallation mehr. Ein aktives UpNext wird beim ersten Start einmalig deaktiviert. Wenn Sie es später wieder aktivieren, pausiert die Vorschau von E.M.P. Next.
-- Bleibt „Intro überspringen“ sichtbar, prüft Empscope die Intro-Endmarke von Emby und schließt den Dialog, sobald das Intro vorbei ist.
 
 - E.M.P. Next previews the next episode with an image, description and countdown. Choose “Play now”, “Keep watching” or “Stop”. “Keep watching” dismisses the preview and lets the current episode finish without autoplay.
 - Playback settings let you choose when the preview appears (90–99%, default 98%), enable autoplay and set the “Still watching?” interval.
 - Before autoplay, E.M.P. Next checks that Emby has marked the current episode as watched and cleared its resume position. It can also continue into the next season.
 - Up Next is now optional. Empscope disables it once on first launch if it is active. Re-enabling it pauses E.M.P. Next previews.
-- If “Skip Intro” stays visible, Empscope closes the dialog when playback reaches Emby’s intro end marker.
 
 [B]E.M.P. Scope 0.1.109[/B]
 
