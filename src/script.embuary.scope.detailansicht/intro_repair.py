@@ -9,13 +9,14 @@ import textwrap
 
 OLD_TAG = '# E.M.P. Scope: close outstanding SkipIntroDialog'
 HIDE_TAG = '# E.M.P. Scope: hide SkipIntroDialog before closing'
-TAG = '# E.M.P. Scope: refresh overlay after SkipIntroDialog'
+AFTER_TAG = '# E.M.P. Scope: refresh overlay after SkipIntroDialog'
+TAG = '# E.M.P. Scope: notification behind SkipIntroDialog'
 
 
 def corrected(source, *, legacy=False):
     if TAG in source:
         return source
-    if OLD_TAG in source or HIDE_TAG in source:
+    if OLD_TAG in source or HIDE_TAG in source or AFTER_TAG in source:
         raise ValueError('original required for upgrade')
     tree = ast.parse(source)
     monitors = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'SkipIntroMonitor']
@@ -50,12 +51,28 @@ def corrected(source, *, legacy=False):
                     if skip_intro_dialog.dialog_open:
                         skip_intro_dialog.close()
 '''
-    if legacy is True:
+    if legacy is True or not legacy:
         cleanup = '                skip_intro_dialog.close()\n'
     tag = OLD_TAG if legacy is True else HIDE_TAG if legacy == 'hide' else TAG
     if not legacy:
-        # The skin suppresses just this toast. Queue it after close, even if
-        # the EmbyCon dialog was dismissed by the separate IntroGuard.
+        # Keep the button opaque until the window closes. Both controls then
+        # disappear together, including on early dismissal or a late toast.
+        trigger = """            if (skip_intro_dialog is not None and skip_intro_dialog.dialog_open
+                    and not refresh_sent and 0 < intro_end_sec - play_time <= 2):
+                refresh_sent = True
+                try:
+                    if xbmc.getSkinDir() == 'skin.emp.embuary':
+                        xbmcgui.Dialog().notification('E.M.P. Scope', 'EMP.Scope.IntroRefresh.2',
+                                                      time=3000, sound=False)
+                except (RuntimeError, AttributeError, TypeError):
+                    pass
+"""
+        anchor = '            if play_time >= intro_end_sec:'
+        if body.count(anchor) != 1:
+            raise ValueError('unsupported expiry')
+        body = '        refresh_sent = False\n' + body.replace(anchor, trigger + anchor)
+    elif legacy == 'after':
+        tag = AFTER_TAG
         cleanup += """            if skip_intro_dialog is not None and not skip_intro_dialog.confirm:
                 try:
                     if (xbmc.getSkinDir() == 'skin.emp.embuary' and player.isPlayingVideo()
@@ -80,7 +97,7 @@ def install(path, backups, expected=None):
     if expected is not None and original != expected:
         raise OSError('EmbyCon changed during verification')
     source = original.decode('utf-8').replace('\r\n', '\n')
-    if OLD_TAG in source or HIDE_TAG in source:
+    if OLD_TAG in source or HIDE_TAG in source or AFTER_TAG in source:
         source = matching_original(original, backups).decode('utf-8').replace('\r\n', '\n')
     updated = corrected(source)
     if updated == source:
@@ -131,6 +148,8 @@ def digest(data):
 def matching_original(data, backups, approved=None):
     """Only migrate an exact copy of our previous output from a verified backup."""
     legacy = "hide" if HIDE_TAG.encode() in data else OLD_TAG.encode() in data
+    if AFTER_TAG.encode() in data:
+        legacy = 'after'
     if not legacy and TAG.encode() not in data:
         return data
     for copy in backups.glob('skip_intro_dialog-*.py.bak'):
@@ -139,7 +158,7 @@ def matching_original(data, backups, approved=None):
             continue
         try:
             source = candidate.decode('utf-8').replace('\r\n', '\n')
-            if TAG in source or OLD_TAG in source or HIDE_TAG in source:
+            if TAG in source or OLD_TAG in source or HIDE_TAG in source or AFTER_TAG in source:
                 continue
             if digest(corrected(source, legacy=legacy).encode()) == digest(data):
                 return candidate

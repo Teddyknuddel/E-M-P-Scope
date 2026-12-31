@@ -13,16 +13,31 @@
 		<control type="label" id="402">
 			<include>HiddenObject</include>
 		</control>
-		<!-- Redraw the video overlay without displaying the internal toast. -->
-		<control type="image">
-			<visible>String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1)</visible>
-			<width>100%</width>
-			<height>100%</height>
-			<texture colordiffuse="00FFFFFF">common/white.jpg</texture>
+		<!-- EmbyCon 720p button (1060,585,180,70), z=200. Inset on the 2160p canvas. -->
+		<control type="group">
+			<visible>String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.2) + Window.IsVisible(SkipIntroDialog.xml)</visible>
+			<left>3210</left>
+			<top>1785</top>
+			<width>480</width>
+			<height>150</height>
+			<control type="image">
+				<width>480</width>
+				<height>150</height>
+				<texture colordiffuse="FF161616">common/white.jpg</texture>
+			</control>
+			<control type="label">
+				<width>480</width>
+				<height>150</height>
+				<font>Reg22</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+				<label>$INFO[Control.GetLabel(401)]</label>
+			</control>
 		</control>
 		<!-- Dialog -->
 		<control type="group">
-			<visible>!String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1)</visible>
+			<visible>!String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1) + !String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.2)</visible>
 			<animation type="WindowOpen" reversible="false">
 				<effect type="slide" start="0,200" end="0,0" delay="100" tween="circle" easin="out" time="400" />
 				<effect type="fade" delay="160" end="100" time="400" />
