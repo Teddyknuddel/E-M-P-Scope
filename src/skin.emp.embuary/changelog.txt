@@ -1,3 +1,8 @@
+[B]E.M.P. Scope 0.1.121[/B]
+
+- Behebung des Fehlers mit Skip Intro. Bleibt der Button nach dem Intro sichtbar, aktivieren Sie unter „Wiedergabe & Medien“ → „Skip Intro reparieren“ die automatische Reparatur nach EmbyCon-Updates.
+- Fixed an issue where the Skip Intro button could stay visible after the intro. Under “Playback & media”, select “Skip Intro reparieren” to enable automatic repair after EmbyCon updates.
+
 [B]E.M.P. Scope 0.1.112[/B]
 
 - E.M.P. Next zeigt die nächste Folge mit Bild, Beschreibung und Countdown an. Wählen Sie „Jetzt abspielen“, „Weiterschauen“ oder „Stopp“. „Weiterschauen“ schließt die Vorschau und lässt die aktuelle Folge ohne automatischen Wechsel auslaufen.
