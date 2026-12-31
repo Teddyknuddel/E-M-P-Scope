@@ -83,6 +83,9 @@ if __name__ == "__main__":
         from chapter_directory import open_directory
 
         open_directory(int(sys.argv[1]), sys.argv[2])
+    elif sys.argv[1:] == ["intro-settings"]:
+        from scope_intro import settings
+        settings()
     elif sys.argv[1:] == ["repair-intro"]:
         from intro_repair import repair
         repair()

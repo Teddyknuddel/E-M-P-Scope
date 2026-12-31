@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1160" modality="modal">
+    <defaultcontrol always="true">710</defaultcontrol>
+    <zorder>200</zorder>
+    <visible>Skin.HasSetting(ScopeIntroEnabled) + Player.HasVideo + Window.IsVisible(fullscreenvideo) + !String.IsEmpty(Window(Home).Property(ScopeIntroItem)) + String.IsEqual(Window(Home).Property(ScopeIntroItem),Window(Home).Property(plugin.video.embycon-currently_playing_id)) + String.IsEmpty(Window(Home).Property(ScopeIntroDismiss)) + String.IsEmpty(Window(Home).Property(ScopeIntroClick))</visible>
+    <onunload condition="!String.IsEmpty(Window(Home).Property(ScopeIntroItem))">SetProperty(ScopeIntroDismiss,$INFO[Window(Home).Property(ScopeIntroItem)],home)</onunload>
+    <controls>
+        <control type="group">
+            <right>108</right><bottom>208</bottom><width>550</width><height>108</height>
+            <animation effect="slide" start="680,0" end="0,0" time="160" tween="quadratic" easing="out">WindowOpen</animation>
+            <animation effect="slide" start="0,0" end="680,0" time="140" tween="quadratic" easing="in">WindowClose</animation>
+            <control type="button" id="710">
+                <width>550</width><height>108</height>
+                <label>Intro überspringen</label>
+                <font>Reg37</font><align>center</align><aligny>center</aligny>
+                <textcolor>FFFFFFFF</textcolor><focusedcolor>FFFFFFFF</focusedcolor>
+                <texturefocus border="39" colordiffuse="FF125C48">common/scope-detail-pill.png</texturefocus>
+                <texturenofocus border="39" colordiffuse="FF172C32">common/scope-detail-pill.png</texturenofocus>
+                <onclick>SetProperty(ScopeIntroClick,$INFO[Window(Home).Property(ScopeIntroItem)],home)</onclick>
+                <onback>SetProperty(ScopeIntroDismiss,$INFO[Window(Home).Property(ScopeIntroItem)],home)</onback>
+            </control>
+        </control>
+    </controls>
+</window>
