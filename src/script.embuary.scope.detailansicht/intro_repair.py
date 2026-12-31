@@ -1,8 +1,9 @@
-"""One-time, user-invoked repair for the EmbyCon SkipIntroMonitor loop."""
+"""Opt-in repair for the EmbyCon SkipIntroMonitor loop."""
 import ast
 import hashlib
 import os
 from pathlib import Path
+from time import monotonic
 import tempfile
 import textwrap
 
@@ -45,8 +46,10 @@ def corrected(source):
     return updated
 
 
-def install(path, backups):
+def install(path, backups, expected=None):
     original = path.read_bytes()
+    if expected is not None and original != expected:
+        raise OSError('EmbyCon changed during verification')
     source = original.decode('utf-8').replace('\r\n', '\n')
     updated = corrected(source)
     if updated == source:
@@ -74,29 +77,129 @@ def install(path, backups):
     return True
 
 
+TITLE = 'E.M.P. Scope – Skip Intro'
+FLAG = 'auto-repair.sha256'
+
+
+def locations():
+    import xbmcvfs
+    root = Path(xbmcvfs.translatePath('special://home/addons'))
+    relative = 'plugin.video.embycon/resources/lib/skip_intro_dialog.py'
+    path = root / relative
+    if path.resolve() != root.resolve() / relative:
+        raise ValueError('unexpected path')
+    backups = Path(xbmcvfs.translatePath(
+        'special://profile/addon_data/script.embuary.scope.detailansicht/intro-backup'))
+    return path, backups
+
+
+def digest(data):
+    return hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest()
+
+
+def enable(path, backups):
+    data = path.read_bytes()
+    original = data
+    # An installation repaired by 0.1.79 already has an unmodified backup.
+    if TAG.encode() in data:
+        for copy in backups.glob('skip_intro_dialog-*.py.bak'):
+            candidate = copy.read_bytes()
+            try:
+                source = candidate.decode('utf-8').replace('\r\n', '\n')
+                if TAG not in source and digest(corrected(source).encode()) == digest(data):
+                    original = candidate
+                    break
+            except (ValueError, SyntaxError):
+                continue
+        else:
+            raise ValueError('no matching original')
+    changed = install(path, backups, expected=data)
+    (backups / FLAG).write_text(digest(original), encoding='ascii')
+    return changed
+
+
 def repair():
     import xbmc
     import xbmcgui
-    import xbmcvfs
-    title = 'E.M.P. Scope – Skip Intro'
     dialog = xbmcgui.Dialog()
     if xbmc.Player().isPlaying():
-        dialog.ok(title, 'Bitte zuerst die Wiedergabe beenden.')
-        return
-    if not dialog.yesno(title, 'EmbyCon lokal sichern und den Skip-Intro-Dialog beim Beenden '
-                        'der Überwachung schließen? Ein EmbyCon-Update kann die Änderung ersetzen.'):
+        dialog.ok(TITLE, 'Bitte zuerst die Wiedergabe beenden.')
         return
     try:
-        root = Path(xbmcvfs.translatePath('special://home/addons'))
-        path = root / 'plugin.video.embycon/resources/lib/skip_intro_dialog.py'
-        backups = Path(xbmcvfs.translatePath(
-            'special://profile/addon_data/script.embuary.scope.detailansicht/intro-backup'))
-        if path.resolve() != root.resolve() / 'plugin.video.embycon/resources/lib/skip_intro_dialog.py':
-            raise ValueError('unexpected path')
-        changed = install(path, backups)
+        path, backups = locations()
+        flag = backups / FLAG
+        active = flag.is_file()
+        action = dialog.select(TITLE, ['Einmalig reparieren',
+                                'Automatik ausschalten' if active else
+                                'Nach EmbyCon-Updates automatisch reparieren'])
+        if action < 0:
+            return
+        if action == 1 and active:
+            flag.unlink()
+            dialog.ok(TITLE, 'Automatik aus. Die aktuelle Reparatur bleibt erhalten.')
+            return
+        question = ('Die Dialogdatei sichern und reparieren? Nach Updates wird die Reparatur '
+                    'nur bei bekannter Originaldatei automatisch wiederholt.' if action == 1 else
+                    'Die EmbyCon-Dialogdatei sichern und einmalig reparieren?')
+        if not dialog.yesno(TITLE, question):
+            return
+        changed = enable(path, backups) if action == 1 else install(path, backups)
     except (OSError, ValueError, SyntaxError) as error:
         xbmc.log('E.M.P. Scope: Skip Intro repair failed: ' + str(error), xbmc.LOGWARNING)
-        dialog.ok(title, 'Keine Änderung. EmbyCon-Version oder Schreibrechte prüfen.')
+        dialog.ok(TITLE, 'Reparatur nicht abgeschlossen. EmbyCon-Version oder Sicherung prüfen.')
         return
-    dialog.ok(title, ('Korrektur installiert. Bitte Kodi neu starten.' if changed else
-                      'Die Korrektur ist bereits installiert.'))
+    dialog.ok(TITLE, ('Automatik aktiv. ' if action == 1 else '') +
+              ('Korrektur installiert. Bitte Kodi neu starten.' if changed else
+               'Die Korrektur ist bereits installiert.'))
+
+
+class UpdateCheck:
+    """Wait for a stable file after the addon installer finishes. Never interrupt playback."""
+    def __init__(self):
+        self.due = 0
+        self.pending = self.done = None
+
+    def check(self, path, backups):
+        flag = backups / FLAG
+        if not flag.is_file() or not path.is_file():
+            self.pending = self.done = None
+            return
+        approved = flag.read_text(encoding='ascii').strip()
+        info = path.stat()
+        key = (str(path), approved, info.st_ino, info.st_size, info.st_mtime_ns)
+        if key == self.done:
+            self.pending = None
+            return
+        if key != self.pending:
+            self.pending = key
+            return
+        data = path.read_bytes()
+        if TAG.encode() in data:
+            self.done = key
+            return
+        if digest(data) != approved:
+            self.done = key
+            return 'EmbyCon hat den Dialog geändert. Bitte Skip Intro prüfen.'
+        if install(path, backups, expected=data):
+            self.done = key
+            return 'Skip Intro erneut repariert. Bitte Kodi neu starten.'
+
+    def tick(self, player):
+        import xbmc
+        import xbmcgui
+        now = monotonic()
+        if now < self.due:
+            return
+        self.due = now + 30
+        try:
+            if player.isPlaying() or not xbmc.getCondVisibility('System.AddonIsEnabled(plugin.video.embycon)'):
+                self.pending = None
+                return
+            message = self.check(*locations())
+            if message:
+                xbmc.log('E.M.P. Scope: ' + message, xbmc.LOGINFO)
+                xbmcgui.Dialog().notification(TITLE, message, time=7500)
+        except (OSError, ValueError, RuntimeError, SyntaxError) as error:
+            self.pending = None
+            self.due = now + 300
+            xbmc.log('E.M.P. Scope: Skip Intro update check: ' + str(error), xbmc.LOGWARNING)

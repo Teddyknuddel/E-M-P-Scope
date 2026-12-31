@@ -131,6 +131,7 @@ def has_saved_view(path, skin):
 
 
 def run():
+    from intro_repair import UpdateCheck
     from playback_chapters import ChapterKeys
     monitor = xbmc.Monitor()
     home = xbmcgui.Window(10000)
@@ -143,6 +144,7 @@ def run():
     startup_reload = StartupReload(monitor, home)
     library_keymap_checked = False
     scheduler = Scheduler(home, episode_player)
+    repair_check = UpdateCheck()
     intro_guard = IntroGuard(home, episode_player)
     widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
@@ -157,6 +159,7 @@ def run():
         if skin == "skin.emp.embuary":
             scheduler.tick()
             intro_guard.tick()
+            repair_check.tick(episode_player)
             configure_video_action()
             if not library_keymap_checked:
                 configure_library_keymap()

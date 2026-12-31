@@ -82,3 +82,74 @@ class Cleanup(unittest.TestCase):
             with self.assertRaises(ValueError):
                 repair['install'](path, backup)
             self.assertEqual(path.read_bytes(), b'unknown = True')
+
+
+class UpdateTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.file = Path(directory.name) / 'skip_intro_dialog.py'
+        self.backups = self.file.parent / 'backups'
+        self.file.write_bytes(sample.encode())
+        self.checker = repair['UpdateCheck']()
+
+    def check(self):
+        return self.checker.check(self.file, self.backups)
+
+    def test_opt_in_and_disable(self):
+        self.check()
+        self.check()
+        self.assertEqual(self.file.read_bytes(), sample.encode())
+        self.assertTrue(repair['enable'](self.file, self.backups))
+        (self.backups / repair['FLAG']).unlink()
+        self.file.write_bytes(sample.encode())
+        self.check()
+        self.check()
+        self.assertEqual(self.file.read_bytes(), sample.encode())
+
+    def test_previous_repair_and_repeated_updates(self):
+        repair['install'](self.file, self.backups)
+        self.assertFalse(repair['enable'](self.file, self.backups))
+        for _ in range(2):
+            self.file.write_bytes(sample.encode())
+            self.assertIsNone(self.check())
+            self.assertEqual(self.file.read_bytes(), sample.encode())
+            self.assertIn('erneut repariert', self.check())
+            self.assertEqual(self.file.read_text(), repair['corrected'](sample))
+            self.assertIsNone(self.check())
+            self.assertIsNone(self.check())
+
+    def test_changed_monitor_left_intact(self):
+        repair['enable'](self.file, self.backups)
+        changed = sample.replace('intro_end_sec = 10', 'intro_end_sec = 12').encode()
+        self.file.write_bytes(changed)
+        self.assertIsNone(self.check())
+        self.assertIn('prüfen', self.check())
+        self.assertIsNone(self.check())
+        self.assertEqual(self.file.read_bytes(), changed)
+
+    def test_no_backup_no_enrollment(self):
+        self.file.write_text(repair['corrected'](sample))
+        with self.assertRaises(ValueError):
+            repair['enable'](self.file, self.backups)
+        self.assertFalse((self.backups / repair['FLAG']).exists())
+
+    def test_playback_defers_repair(self):
+        import sys
+        from unittest.mock import patch
+        repair['enable'](self.file, self.backups)
+        self.file.write_bytes(sample.encode())
+        self.check()
+        player = Mock()
+        player.isPlaying.return_value = True
+        with patch.dict(sys.modules, xbmc=Mock(), xbmcgui=Mock()):
+            self.checker.tick(player)
+        self.assertIsNone(self.check())
+        self.assertEqual(self.file.read_bytes(), sample.encode())
+
+    def test_replacement_during_install(self):
+        changed = b'new_version = True'
+        self.file.write_bytes(changed)
+        with self.assertRaises(OSError):
+            repair['install'](self.file, self.backups, expected=sample.encode())
+        self.assertEqual(self.file.read_bytes(), changed)
