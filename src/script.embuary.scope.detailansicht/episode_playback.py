@@ -214,10 +214,16 @@ def next_episode_id(item_id, *, session=None, episode=None):
 def adjacent_episode_id(item_id, direction, *, session=None, episode=None):
     if direction not in ("next", "previous"):
         return None
+    previous, following = episode_neighbors(item_id, session=session, episode=episode)
+    return following if direction == "next" else previous
+
+
+def episode_neighbors(item_id, *, session=None, episode=None):
+    """Resolve both detail buttons with a single series request."""
     if session is None:
         session = emby_session()
     if not session:
-        return None
+        return None, None
     server, user_id, token = session
     opener = build_opener(NoRedirect())
     if episode is None:
@@ -225,22 +231,24 @@ def adjacent_episode_id(item_id, direction, *, session=None, episode=None):
     series_id = str(episode.get("SeriesId") or "")
     position = episode_number(episode)
     if position is None or not re.fullmatch(r"[A-Za-z0-9_-]+", series_id):
-        return None
+        return None, None
     items = read_items(server, f"Shows/{series_id}/Episodes", token, opener,
                        UserId=user_id, IsMissing="false", IsVirtualUnAired="false",
                        EnableImages="false", EnableUserData="false")
-    candidates = []
+    previous = following = None
     for item in items:
         candidate_id = str(item.get("Id") or "")
         number = episode_number(item)
         if (number and candidate_id != item_id and not item.get("IsMissing")
                 and not item.get("IsVirtualUnaired") and item.get("LocationType") != "Virtual"
-                and (number > position if direction == "next" else number < position)
                 and (number[0] == 0) == (position[0] == 0)
                 and re.fullmatch(r"[A-Za-z0-9_-]+", candidate_id)):
-            candidates.append((number, candidate_id))
-    choose = min if direction == "next" else max
-    return choose(candidates)[1] if candidates else None
+            candidate = number, candidate_id
+            if number < position and (previous is None or candidate > previous):
+                previous = candidate
+            elif number > position and (following is None or candidate < following):
+                following = candidate
+    return previous and previous[1], following and following[1]
 
 
 def return_to_episode(item_id, completed, window_id, offered=None):

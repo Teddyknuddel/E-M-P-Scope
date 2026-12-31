@@ -9,7 +9,7 @@ import xbmcgui
 import xbmcplugin
 
 from collection import emby_session, embycon_content_url, find_extras
-from episode_playback import next_episode_id
+from episode_playback import episode_neighbors
 from film_versions import film_options, set_film_options
 from media_info import hdr_label, rate, read_emby_item
 
@@ -148,7 +148,10 @@ def show_header(kind):
                     if current():
                         set_film_options(window, item_id, choice_kind, choices)
                 elif kind == "episode":
-                    following = next_episode_id(item_id, session=session, episode=item)
+                    previous, following = episode_neighbors(item_id, session=session, episode=item)
+                    if previous and current():
+                        window.setProperty("ScopeDetailPreviousEpisode", previous)
+                        window.setProperty("ScopeDetailPreviousEpisodeFor", item_id)
                     if following and current():
                         window.setProperty("ScopeDetailNextEpisode", following)
                         window.setProperty("ScopeDetailNextEpisodeFor", item_id)

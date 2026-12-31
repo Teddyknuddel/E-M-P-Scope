@@ -1,0 +1,84 @@
+import runpy
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock
+
+module = Path(__file__).resolve().parents[1] / 'src/script.embuary.scope.detailansicht/intro_repair.py'
+repair = runpy.run_path(str(module))
+sample = """class SkipIntroMonitor:
+    def run(self):
+        skip_intro_dialog = None
+        intro_end_sec = 10
+        while not monitor.abortRequested():
+            play_time = player.getTime()
+            if player.getPlayingFile() != 'episode':
+                break
+            if skip_intro_dialog is None and 1 < play_time < intro_end_sec:
+                skip_intro_dialog = prompt
+                skip_intro_dialog.show()
+            if play_time > intro_end_sec:
+                if skip_intro_dialog is not None:
+                    skip_intro_dialog.close()
+                break
+            if skip_intro_dialog is not None and not skip_intro_dialog.dialog_open:
+                if skip_intro_dialog.confirm:
+                    player.seekTime(intro_end_sec)
+                break
+            monitor.waitForAbort(1.0)
+"""
+
+
+class Cleanup(unittest.TestCase):
+    def setUp(self):
+        self.player = Mock()
+        self.player.getTime.side_effect = [2, 10]
+        self.player.getPlayingFile.return_value = 'episode'
+        self.prompt = Mock(dialog_open=True)
+        self.monitor = Mock()
+        self.monitor.abortRequested.side_effect = [False, False, True]
+        env = dict(player=self.player, prompt=self.prompt, monitor=self.monitor)
+        exec(repair['corrected'](sample), env)
+        self.play = env['SkipIntroMonitor']().run
+
+    def test_end(self):
+        self.play()
+        self.prompt.close.assert_called_once()
+        self.player.seekTime.assert_not_called()
+        self.assertEqual(self.monitor.waitForAbort.call_count, 1)
+
+    def test_error(self):
+        self.player.getTime.side_effect = [2, RuntimeError()]
+        with self.assertRaises(RuntimeError):
+            self.play()
+        self.prompt.close.assert_called_once()
+
+    def test_changed_file(self):
+        self.player.getPlayingFile.side_effect = ['episode', 'other']
+        self.play()
+        self.prompt.close.assert_called_once()
+
+    def test_abort(self):
+        self.monitor.abortRequested.side_effect = [False, True]
+        self.play()
+        self.prompt.close.assert_called_once()
+
+    def test_confirm(self):
+        self.prompt.dialog_open = False
+        self.prompt.confirm = True
+        self.play()
+        self.player.seekTime.assert_called_once_with(10)
+        self.prompt.close.assert_not_called()
+
+    def test_install(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'skip_intro_dialog.py'
+            backup = Path(folder) / 'backup'
+            path.write_bytes(sample.encode())
+            self.assertTrue(repair['install'](path, backup))
+            self.assertFalse(repair['install'](path, backup))
+            self.assertEqual(next(backup.iterdir()).read_bytes(), sample.encode())
+            path.write_bytes(b'unknown = True')
+            with self.assertRaises(ValueError):
+                repair['install'](path, backup)
+            self.assertEqual(path.read_bytes(), b'unknown = True')

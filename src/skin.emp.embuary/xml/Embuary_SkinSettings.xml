@@ -664,6 +664,13 @@
             <label2>Folgenwechsel und Vorschau</label2>
             <onclick>RunScript(script.embuary.scope.detailansicht,next-settings)</onclick>
         </control>
+        <control type="button" id="$PARAM[id]96">
+            <include>LargeSettingsButton</include>
+            <label>Skip Intro reparieren</label>
+            <label2>EmbyCon · Dialog automatisch schließen</label2>
+            <visible>System.HasAddon(plugin.video.embycon)</visible>
+            <onclick>RunScript(script.embuary.scope.detailansicht,repair-intro)</onclick>
+        </control>
 		<!-- cinema mode -->
 		<include content="SkinSettingsHeadlineLabel">
 			<param name="id" value="$PARAM[id]01" />

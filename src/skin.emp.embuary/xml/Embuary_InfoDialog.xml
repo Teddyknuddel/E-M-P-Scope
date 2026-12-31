@@ -515,6 +515,11 @@
 								<onclick condition="[[String.StartsWith(ListItem.Path,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FolderPath,plugin://plugin.video.embycon) | String.StartsWith(ListItem.FileNameAndPath,plugin://plugin.video.embycon)] + !String.IsEmpty(ListItem.Property(series_id))]">RunScript(script.embuary.scope.helper,action=goto,path='"plugin://plugin.video.embycon/?media_type=Series&amp;mode=GET_CONTENT&amp;url=%7bserver%7d%2femby%2fShows%2f$INFO[ListItem.Property(series_id)]%2fSeasons%3fuserId%3d%7buserid%7d%26Fields%3d%7bfield_filters%7d%26format%3djson"',target=videos)</onclick>
 							</item>
 							<item>
+								<label>Vorherige Folge</label>
+								<visible>!String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(movieinformation).Property(ScopeDetailPreviousEpisodeFor),ListItem.Property(id)) + !String.IsEmpty(Window(movieinformation).Property(ScopeDetailPreviousEpisode))</visible>
+								<onclick>RunScript(script.embuary.scope.detailansicht,related-select,episodes,$INFO[Window(movieinformation).Property(ScopeDetailPreviousEpisode)])</onclick>
+							</item>
+							<item>
 								<label>Nächste Folge</label>
 								<visible>!String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(movieinformation).Property(ScopeDetailNextEpisodeFor),ListItem.Property(id)) + !String.IsEmpty(Window(movieinformation).Property(ScopeDetailNextEpisode))</visible>
 								<onclick>RunScript(script.embuary.scope.detailansicht,related-select,episodes,$INFO[Window(movieinformation).Property(ScopeDetailNextEpisode)])</onclick>
