@@ -8,13 +8,14 @@ import tempfile
 import textwrap
 
 OLD_TAG = '# E.M.P. Scope: close outstanding SkipIntroDialog'
-TAG = '# E.M.P. Scope: hide SkipIntroDialog before closing'
+HIDE_TAG = '# E.M.P. Scope: hide SkipIntroDialog before closing'
+TAG = '# E.M.P. Scope: refresh overlay after SkipIntroDialog'
 
 
 def corrected(source, *, legacy=False):
     if TAG in source:
         return source
-    if OLD_TAG in source:
+    if OLD_TAG in source or HIDE_TAG in source:
         raise ValueError('original required for upgrade')
     tree = ast.parse(source)
     monitors = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'SkipIntroMonitor']
@@ -49,9 +50,23 @@ def corrected(source, *, legacy=False):
                     if skip_intro_dialog.dialog_open:
                         skip_intro_dialog.close()
 '''
-    if legacy:
+    if legacy is True:
         cleanup = '                skip_intro_dialog.close()\n'
-    wrapped = ('        ' + (OLD_TAG if legacy else TAG) + '\n        try:\n' + textwrap.indent(body, '    ').rstrip()
+    tag = OLD_TAG if legacy is True else HIDE_TAG if legacy == 'hide' else TAG
+    if not legacy:
+        # The skin suppresses just this toast. Queue it after close, even if
+        # the EmbyCon dialog was dismissed by the separate IntroGuard.
+        cleanup += """            if skip_intro_dialog is not None and not skip_intro_dialog.confirm:
+                try:
+                    if (xbmc.getSkinDir() == 'skin.emp.embuary' and player.isPlayingVideo()
+                            and player.getPlayingFile() == self.original_play_path
+                            and not monitor.waitForAbort(0.20)):
+                        xbmcgui.Dialog().notification('E.M.P. Scope', 'EMP.Scope.IntroRefresh.1',
+                                                      time=3000, sound=False)
+                except (RuntimeError, AttributeError, TypeError):
+                    pass
+"""
+    wrapped = ('        ' + tag + '\n        try:\n' + textwrap.indent(body, '    ').rstrip()
                + '\n        finally:\n'
                '            if skip_intro_dialog is not None and skip_intro_dialog.dialog_open:\n'
                + cleanup)
@@ -65,7 +80,7 @@ def install(path, backups, expected=None):
     if expected is not None and original != expected:
         raise OSError('EmbyCon changed during verification')
     source = original.decode('utf-8').replace('\r\n', '\n')
-    if OLD_TAG in source:
+    if OLD_TAG in source or HIDE_TAG in source:
         source = matching_original(original, backups).decode('utf-8').replace('\r\n', '\n')
     updated = corrected(source)
     if updated == source:
@@ -115,7 +130,7 @@ def digest(data):
 
 def matching_original(data, backups, approved=None):
     """Only migrate an exact copy of our previous output from a verified backup."""
-    legacy = OLD_TAG.encode() in data
+    legacy = "hide" if HIDE_TAG.encode() in data else OLD_TAG.encode() in data
     if not legacy and TAG.encode() not in data:
         return data
     for copy in backups.glob('skip_intro_dialog-*.py.bak'):
@@ -124,7 +139,7 @@ def matching_original(data, backups, approved=None):
             continue
         try:
             source = candidate.decode('utf-8').replace('\r\n', '\n')
-            if TAG in source or OLD_TAG in source:
+            if TAG in source or OLD_TAG in source or HIDE_TAG in source:
                 continue
             if digest(corrected(source, legacy=legacy).encode()) == digest(data):
                 return candidate

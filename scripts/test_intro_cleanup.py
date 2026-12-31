@@ -37,9 +37,48 @@ class Cleanup(unittest.TestCase):
         self.prompt = Mock(dialog_open=True)
         self.monitor = Mock()
         self.monitor.abortRequested.side_effect = [False, False, True]
-        env = dict(player=self.player, prompt=self.prompt, monitor=self.monitor)
+        self.kodi, self.gui = Mock(), Mock()
+        self.kodi.getSkinDir.return_value = 'skin.emp.embuary'
+        env = dict(player=self.player, prompt=self.prompt, monitor=self.monitor,
+                   xbmc=self.kodi, xbmcgui=self.gui)
         exec(repair['corrected'](sample), env)
-        self.play = env['SkipIntroMonitor']().run
+        instance = env['SkipIntroMonitor']()
+        instance.original_play_path = 'episode'
+        self.play = instance.run
+
+    def test_silent_redraw_after_close(self):
+        events = []
+        self.prompt.confirm = False
+        self.prompt.close.side_effect = lambda: events.append('closed')
+        self.monitor.waitForAbort.return_value = False
+        notify = self.gui.Dialog.return_value.notification
+        notify.side_effect = lambda *a, **k: events.append('toast')
+        self.play()
+        self.assertEqual(events, ['closed', 'toast'])
+        notify.assert_called_once_with('E.M.P. Scope', 'EMP.Scope.IntroRefresh.1',
+                                       time=3000, sound=False)
+        self.player.seekTime.assert_not_called()
+
+    def test_guard_dismissal(self):
+        self.prompt.confirm = self.prompt.dialog_open = False
+        self.monitor.waitForAbort.return_value = False
+        self.play()
+        self.gui.Dialog.return_value.notification.assert_called_once()
+
+    def test_other_skin(self):
+        self.prompt.confirm = False
+        self.monitor.waitForAbort.return_value = False
+        self.kodi.getSkinDir.return_value = 'skin.estuary'
+        self.play()
+        self.gui.Dialog.assert_not_called()
+
+    def test_filter_internal_message_only(self):
+        from xml.etree import ElementTree as ET
+        tree = ET.parse(module.parents[1] / 'skin.emp.embuary/xml/DialogNotification.xml')
+        match = 'String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1)'
+        self.assertEqual(tree.findtext('./controls/control[@type="group"]/visible'), '!' + match)
+        self.assertEqual(tree.findtext('./controls/control[@type="image"]/visible'), match)
+
 
     def test_end(self):
         self.play()
@@ -92,6 +131,7 @@ class Cleanup(unittest.TestCase):
         self.prompt.confirm = True
         self.play()
         self.player.seekTime.assert_called_once_with(10)
+        self.gui.Dialog.assert_not_called()
         self.prompt.close.assert_not_called()
 
     def test_install(self):
@@ -202,3 +242,13 @@ class UpdateTests(unittest.TestCase):
         self.check()
         self.assertIn('prüfen', self.check())
         self.assertEqual(self.file.read_text(), old)
+
+    def test_migrate_hide_patch(self):
+        repair['enable'](self.file, self.backups)
+        old = repair['corrected'](sample, legacy='hide')
+        self.assertNotIn('IntroRefresh', old)
+        self.file.write_text(old)
+        self.assertIsNone(self.check())
+        self.assertIn('erneut repariert', self.check())
+        self.assertIn('IntroRefresh', self.file.read_text())
+        self.assertFalse(repair['install'](self.file, self.backups))

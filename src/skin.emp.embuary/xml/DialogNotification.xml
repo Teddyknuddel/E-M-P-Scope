@@ -13,8 +13,16 @@
 		<control type="label" id="402">
 			<include>HiddenObject</include>
 		</control>
+		<!-- Redraw the video overlay without displaying the internal toast. -->
+		<control type="image">
+			<visible>String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1)</visible>
+			<width>100%</width>
+			<height>100%</height>
+			<texture colordiffuse="00FFFFFF">common/white.jpg</texture>
+		</control>
 		<!-- Dialog -->
 		<control type="group">
+			<visible>!String.IsEqual(Control.GetLabel(402),EMP.Scope.IntroRefresh.1)</visible>
 			<animation type="WindowOpen" reversible="false">
 				<effect type="slide" start="0,200" end="0,0" delay="100" tween="circle" easin="out" time="400" />
 				<effect type="fade" delay="160" end="100" time="400" />
