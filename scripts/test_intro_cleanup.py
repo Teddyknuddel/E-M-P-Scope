@@ -45,7 +45,31 @@ class Cleanup(unittest.TestCase):
         self.play()
         self.prompt.close.assert_called_once()
         self.player.seekTime.assert_not_called()
-        self.assertEqual(self.monitor.waitForAbort.call_count, 1)
+        self.prompt.getControl.assert_called_once_with(1)
+        self.prompt.getControl.return_value.setVisible.assert_called_once_with(False)
+        self.assertEqual(self.monitor.waitForAbort.call_count, 2)
+        self.monitor.waitForAbort.assert_called_with(0.15)
+
+    def test_hide_wait_close_order(self):
+        events = []
+        self.prompt.getControl.return_value.setVisible.side_effect = lambda v: events.append(v)
+        self.monitor.waitForAbort.side_effect = lambda delay: events.append(delay)
+        self.prompt.close.side_effect = lambda: events.append('closed')
+        self.play()
+        self.assertEqual(events, [1.0, False, 0.15, 'closed'])
+
+    def test_no_control_still_closes(self):
+        self.prompt.getControl.side_effect = RuntimeError()
+        self.play()
+        self.prompt.close.assert_called_once()
+
+    def test_manual_close_during_wait(self):
+        def wait(delay):
+            if delay < 1:
+                self.prompt.dialog_open = False
+        self.monitor.waitForAbort.side_effect = wait
+        self.play()
+        self.prompt.close.assert_not_called()
 
     def test_error(self):
         self.player.getTime.side_effect = [2, RuntimeError()]
@@ -153,3 +177,28 @@ class UpdateTests(unittest.TestCase):
         with self.assertRaises(OSError):
             repair['install'](self.file, self.backups, expected=sample.encode())
         self.assertEqual(self.file.read_bytes(), changed)
+
+    def test_legacy_auto_migration(self):
+        repair['enable'](self.file, self.backups)
+        old = repair['corrected'](sample, legacy=True)
+        self.file.write_text(old)
+        self.assertIsNone(self.check())
+        self.assertIn('erneut repariert', self.check())
+        self.assertEqual(self.file.read_text(), repair['corrected'](sample))
+        self.assertFalse(repair['install'](self.file, self.backups))
+        self.assertFalse(repair['enable'](self.file, self.backups))
+
+    def test_legacy_manual_migration(self):
+        repair['install'](self.file, self.backups)
+        self.file.write_text(repair['corrected'](sample, legacy=True))
+        self.assertTrue(repair['install'](self.file, self.backups))
+        self.assertIn('setVisible(False)', self.file.read_text())
+        self.assertFalse((self.backups / repair['FLAG']).exists())
+
+    def test_legacy_unknown_edit(self):
+        repair['enable'](self.file, self.backups)
+        old = repair['corrected'](sample, legacy=True) + '# modified'
+        self.file.write_text(old)
+        self.check()
+        self.assertIn('prüfen', self.check())
+        self.assertEqual(self.file.read_text(), old)

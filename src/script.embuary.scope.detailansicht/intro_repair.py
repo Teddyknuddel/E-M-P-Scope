@@ -7,12 +7,15 @@ from time import monotonic
 import tempfile
 import textwrap
 
-TAG = '# E.M.P. Scope: close outstanding SkipIntroDialog'
+OLD_TAG = '# E.M.P. Scope: close outstanding SkipIntroDialog'
+TAG = '# E.M.P. Scope: hide SkipIntroDialog before closing'
 
 
-def corrected(source):
+def corrected(source, *, legacy=False):
     if TAG in source:
         return source
+    if OLD_TAG in source:
+        raise ValueError('original required for upgrade')
     tree = ast.parse(source)
     monitors = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == 'SkipIntroMonitor']
     runs = [n for cls in monitors for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == 'run']
@@ -37,10 +40,21 @@ def corrected(source):
             or not body.rstrip().endswith('monitor.waitForAbort(1.0)')):
         raise ValueError('unsupported monitor')
     body = body.replace(expiry, 'if play_time >= intro_end_sec:').replace(close, '                break')
-    wrapped = ('        ' + TAG + '\n        try:\n' + textwrap.indent(body, '    ').rstrip()
+    cleanup = '''                try:
+                    skip_intro_dialog.getControl(1).setVisible(False)
+                    monitor.waitForAbort(0.15)
+                except (RuntimeError, TypeError, AttributeError):
+                    pass
+                finally:
+                    if skip_intro_dialog.dialog_open:
+                        skip_intro_dialog.close()
+'''
+    if legacy:
+        cleanup = '                skip_intro_dialog.close()\n'
+    wrapped = ('        ' + (OLD_TAG if legacy else TAG) + '\n        try:\n' + textwrap.indent(body, '    ').rstrip()
                + '\n        finally:\n'
                '            if skip_intro_dialog is not None and skip_intro_dialog.dialog_open:\n'
-               '                skip_intro_dialog.close()\n')
+               + cleanup)
     updated = ''.join(lines[:start]) + wrapped + ''.join(lines[stop:])
     compile(updated, 'skip_intro_dialog.py', 'exec')
     return updated
@@ -51,6 +65,8 @@ def install(path, backups, expected=None):
     if expected is not None and original != expected:
         raise OSError('EmbyCon changed during verification')
     source = original.decode('utf-8').replace('\r\n', '\n')
+    if OLD_TAG in source:
+        source = matching_original(original, backups).decode('utf-8').replace('\r\n', '\n')
     updated = corrected(source)
     if updated == source:
         return False
@@ -97,22 +113,29 @@ def digest(data):
     return hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest()
 
 
+def matching_original(data, backups, approved=None):
+    """Only migrate an exact copy of our previous output from a verified backup."""
+    legacy = OLD_TAG.encode() in data
+    if not legacy and TAG.encode() not in data:
+        return data
+    for copy in backups.glob('skip_intro_dialog-*.py.bak'):
+        candidate = copy.read_bytes()
+        if approved is not None and digest(candidate) != approved:
+            continue
+        try:
+            source = candidate.decode('utf-8').replace('\r\n', '\n')
+            if TAG in source or OLD_TAG in source:
+                continue
+            if digest(corrected(source, legacy=legacy).encode()) == digest(data):
+                return candidate
+        except (ValueError, SyntaxError):
+            continue
+    raise ValueError('no matching original')
+
+
 def enable(path, backups):
     data = path.read_bytes()
-    original = data
-    # An installation repaired by 0.1.79 already has an unmodified backup.
-    if TAG.encode() in data:
-        for copy in backups.glob('skip_intro_dialog-*.py.bak'):
-            candidate = copy.read_bytes()
-            try:
-                source = candidate.decode('utf-8').replace('\r\n', '\n')
-                if TAG not in source and digest(corrected(source).encode()) == digest(data):
-                    original = candidate
-                    break
-            except (ValueError, SyntaxError):
-                continue
-        else:
-            raise ValueError('no matching original')
+    original = matching_original(data, backups)
     changed = install(path, backups, expected=data)
     (backups / FLAG).write_text(digest(original), encoding='ascii')
     return changed
@@ -177,7 +200,11 @@ class UpdateCheck:
         if TAG.encode() in data:
             self.done = key
             return
-        if digest(data) != approved:
+        try:
+            verified = digest(matching_original(data, backups, approved)) == approved
+        except ValueError:
+            verified = False
+        if not verified:
             self.done = key
             return 'EmbyCon hat den Dialog geändert. Bitte Skip Intro prüfen.'
         if install(path, backups, expected=data):
