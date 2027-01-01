@@ -1437,7 +1437,7 @@
 						<visible>!$EXP[HasArt] + $EXP[DefaultIcon]</visible>
 					</control>
 					<include content="ListitemOverlaySmall">
-						<param name="left" value="45" />
+						<param name="left" value="24" />
 						<param name="top" value="5" />
 					</include>
 				</control>

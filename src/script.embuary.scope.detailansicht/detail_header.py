@@ -93,7 +93,7 @@ def movie_status(item):
     played = user.get("Played")
     if type(played) is not bool:
         if type(user.get("PlayCount")) is not int:
-            return ""
+            return None
         played = user["PlayCount"] > 0
     ticks = number(user.get("PlaybackPositionTicks"))
     duration = number(item.get("RunTimeTicks"))
@@ -101,7 +101,7 @@ def movie_status(item):
     if 0 < percent < 100 and (ticks or not played):
         progress = f"{max(1, int(percent))} % angesehen"
         return "Gesehen · " + progress if played else progress
-    return "Gesehen" if played else "Noch nicht gesehen"
+    return "Gesehen" if played else ""
 
 
 def show_header(kind):
@@ -134,7 +134,10 @@ def show_header(kind):
                 duration = number(item.get("RunTimeTicks")) / TICKS or duration
                 position = number((item.get("UserData") or {}).get("PlaybackPositionTicks")) / TICKS or position
                 if kind == "movie":
-                    window.setProperty("ScopeMovieStatus", movie_status(item))
+                    status = movie_status(item)
+                    # Only fall back to Kodi when Emby supplied no status.
+                    window.setProperty("ScopeMovieUnplayed", "1" if status == "" else "")
+                    window.setProperty("ScopeMovieStatus", status or "")
                 tech, tracks = stream_summary(item)
                 window.setProperty("ScopeDetailTech", tech)
                 window.setProperty("ScopeDetailTracks", tracks)

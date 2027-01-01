@@ -202,10 +202,8 @@ def related_row(items, after, *, episode):
             control(card, "label", left=width - 228, top=22, width=178, height=52,
                     align="center", aligny="center", label="$INFO[ListItem.Label2]", font="Reg27",
                     textcolor="FF9BE5A3", visible=has_progress)
-            check = control(card, "group", left=width - 68, top=22, width=44, height=44, visible=is_watched)
-            image(check, "items/bubble_small.png", 44, 44, aspect="keep", diffuse="$VAR[AccentColor]")
-            control(check, "label", left=1, top=6, width=44, height=44, align="center", aligny="top",
-                    label="\ufe6e", font="Material24", textcolor="white", shadowcolor="text_shadow")
+            check = control(card, "group", left=width - 81, top=22, width=57, height=57, visible=is_watched)
+            ET.SubElement(check, "include").text = "ScopeWatchedBadge"
         control(card, "label", left=16, top=artwork_height + 14, width=width - 51, height=57,
                 label="$INFO[ListItem.Label]", font="Reg27", textcolor="FFFFFFFF")
 
@@ -385,8 +383,6 @@ def change_header(layout, episode):
         set_text(progress, "visible", f"!{WATCHED} + [{IN_PROGRESS}]")
         watched = row(copy, 850, 55, "Gesehen", "Reg27", "FF81DB8A")
         set_text(watched, "visible", WATCHED)
-        unwatched = row(copy, 850, 55, "Noch nicht gesehen", "Reg27", "FFD0D9DE")
-        set_text(unwatched, "visible", f"!{WATCHED} + ![{IN_PROGRESS}]")
     else:
         set_text(progress, "visible", IN_PROGRESS)
     change_widgets(items, actions, episode)
