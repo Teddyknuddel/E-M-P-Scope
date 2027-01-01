@@ -18,6 +18,25 @@
 			</control>
 		</definition>
 	</include>
+	<include name="ScopeWatchedBadge">
+		<control type="image">
+			<width>100%</width>
+			<height>100%</height>
+			<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
+			<aspectratio>keep</aspectratio>
+		</control>
+		<control type="label">
+			<width>100%</width>
+			<height>100%</height>
+			<align>center</align>
+			<aligny>center</aligny>
+			<label>﹮</label>
+			<font>Material16</font>
+			<textcolor>FFFFFFFF</textcolor>
+			<selectedcolor>FFFFFFFF</selectedcolor>
+			<shadowcolor>text_shadow</shadowcolor>
+		</control>
+	</include>
 	<include name="ListItemOverlayWatchedStatus">
 		<param name="use_unwatched_property">false</param>
 		<definition>
@@ -28,13 +47,13 @@
 				<top>9</top>
 				<width>44</width>
 				<height>44</height>
-				<control type="image">
-					<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
-					<aspectratio>keep</aspectratio>
-				</control>
-				
 				<control type="group">
 					<visible>$PARAM[use_unwatched_property]</visible>
+					<control type="image">
+						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
+						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="label">
 						<top>-4</top>
 						<left>1</left>
@@ -47,22 +66,21 @@
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
 					</control>
-					<control type="label">
-						<top>6</top>
-						<left>1</left>
-						<label>﹮</label>
-						<font>Material24</font>
-						<textcolor>white</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
-						<align>center</align>
-						<aligny>top</aligny>
+					<control type="group">
 						<visible>!Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
+						<width>44</width>
+						<height>44</height>
+						<include>ScopeWatchedBadge</include>
 					</control>
 				</control>
 				
 				<control type="group">
 					<visible>!$PARAM[use_unwatched_property]</visible>
+					<control type="image">
+						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
+						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
+						<aspectratio>keep</aspectratio>
+					</control>
 					<control type="label">
 						<top>-4</top>
 						<left>1</left>
@@ -75,21 +93,11 @@
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
 					</control>
-					<control type="label">
-						<top>6</top>
-						<left>1</left>
-						<label>﹮</label>
-						<font>Material24</font>
-						<textcolor>white</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
-						<align>center</align>
-						<aligny>top</aligny>
-						<visible>
-							Integer.IsLess(ListItem.Property(UnWatchedEpisodes),1)
-							+ !String.IsEqual(ListItem.Overlay,OverlayUnwatched.png)
-							+ [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreaterOrEqual(ListItem.PlayCount,1)]
-						</visible>
+					<control type="group">
+						<visible>Integer.IsLess(ListItem.Property(UnWatchedEpisodes),1) + !String.IsEqual(ListItem.Overlay,OverlayUnwatched.png) + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreaterOrEqual(ListItem.PlayCount,1)]</visible>
+						<width>44</width>
+						<height>44</height>
+						<include>ScopeWatchedBadge</include>
 					</control>
 				</control>
 			</control>
@@ -195,6 +203,7 @@
 					<width>44</width>
 					<height>44</height>
 					<control type="image">
+						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
 						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
@@ -210,17 +219,11 @@
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
 					</control>
-					<control type="label">
-						<top>6</top>
-						<left>1</left>
-						<label>﹮</label>
-						<font>Material24</font>
-						<textcolor>white</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
-						<align>center</align>
-						<aligny>top</aligny>
-						<visible>Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)</visible>
+					<control type="group">
+						<visible>!Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) + Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)</visible>
+						<width>44</width>
+						<height>44</height>
+						<include>ScopeWatchedBadge</include>
 					</control>
 				</control>
 			</control>
@@ -280,25 +283,7 @@
 			<top>$PARAM[top]</top>
 			<width>36</width>
 			<height>36</height>
-			<control type="image">
-				<width>36</width>
-				<height>36</height>
-				<texture colordiffuse="$VAR[AccentColor]">items/bubble_mini.png</texture>
-				<aspectratio>keep</aspectratio>
-			</control>
-			<control type="label">
-				<top>4</top>
-				<left>1</left>
-				<width>36</width>
-				<height>36</height>
-				<label>﹮</label>
-				<font>Material20</font>
-				<textcolor>white</textcolor>
-				<selectedcolor>white</selectedcolor>
-				<align>center</align>
-				<aligny>top</aligny>
-				<visible>String.IsEqual(ListItem.Overlay,OverlayWatched.png)</visible>
-			</control>
+			<include>ScopeWatchedBadge</include>
 		</control>
 	</include>
 	<include name="ListitemActionOverlay">
