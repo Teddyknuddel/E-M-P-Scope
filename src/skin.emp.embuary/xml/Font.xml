@@ -24,6 +24,11 @@
 			<size>25</size>
 		</font>
 		<font>
+			<name>ScopeCountFont</name>
+			<filename>NotoSans-Bold.ttf</filename>
+			<size>33</size>
+		</font>
+		<font>
 			<name>MpaaFont</name>
 			<filename>NotoSans-Bold.ttf</filename>
 			<size>21</size>
@@ -836,6 +841,13 @@
 			<style>bold</style>
 			<aspect>0.95</aspect>
 			<size>23</size>
+		</font>
+		<font>
+			<name>ScopeCountFont</name>
+			<filename>arial.ttf</filename>
+			<style>bold</style>
+			<aspect>0.95</aspect>
+			<size>30</size>
 		</font>
 		<font>
 			<name>MpaaFont</name>

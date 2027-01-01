@@ -133,6 +133,7 @@ def has_saved_view(path, skin):
 def run():
     from intro_repair import UpdateCheck
     from scope_intro import Intro, ENABLED
+    from season_art import SeasonArt
     from playback_chapters import ChapterKeys
     monitor = xbmc.Monitor()
     home = xbmcgui.Window(10000)
@@ -147,6 +148,7 @@ def run():
     scheduler = Scheduler(home, episode_player)
     repair_check = UpdateCheck()
     intro = Intro(home, episode_player)
+    season_art = SeasonArt(home)
     intro_guard = IntroGuard(home, episode_player)
     widget_retry_delays = {embycon: iter((3, 5, 10, 20, 40, 60)) for embycon in (False, True)}
     next_widget_retry = {}
@@ -158,6 +160,7 @@ def run():
             chapter_keys.clear()
             chapter_keys.item = None
         skin = xbmc.getSkinDir()
+        season_art.tick(skin == "skin.emp.embuary")
         if skin == "skin.emp.embuary":
             scheduler.tick()
             if xbmc.getCondVisibility(ENABLED):
@@ -225,6 +228,7 @@ def run():
         if monitor.waitForAbort(0.1 if intro.shown else 0.5):
             break
     intro.reset()
+    season_art.clear()
     chapter_keys.clear()
 
 

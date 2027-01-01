@@ -771,6 +771,16 @@
 		<!-- based on listitems -->
 		<value condition="Window.IsVisible(script-embuary-video.xml) + !String.IsEmpty(Container(10051).ListItem.Art(fanart))">$INFO[Container(10051).ListItem.Art(fanart)]</value>
 		<value condition="[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(script-embuary-person.xml)] + !String.IsEmpty(Container(2003).ListItem.Icon) + !Container.OnNext + !Container.OnPrevious">$INFO[Container(2003).ListItem.Icon]</value>
+		<!-- Season art first, then the series. Do not retain another item's backdrop. -->
+		<value condition="$EXP[ScopeSeasonBrowser] + ListItem.IsParentFolder" />
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(ListItem.Art(season.fanart))">$INFO[ListItem.Art(season.fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(Container.Art(season.fanart))">$INFO[Container.Art(season.fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(ListItem.Property(id)) + String.IsEqual(Window(Home).Property(ScopeArtId),ListItem.Property(id)) + !String.IsEmpty(Window(Home).Property(ScopeArtUrl))">$INFO[Window(Home).Property(ScopeArtUrl)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + Container.Content(seasons) + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(Container.Art(tvshow.fanart))">$INFO[Container.Art(tvshow.fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser] + !String.IsEmpty(Container.Art(fanart))">$INFO[Container.Art(fanart)]</value>
+		<value condition="$EXP[ScopeSeasonBrowser]" />
 		<!-- Use the focused item or the base background in media browsing windows. -->
 		<value condition="$EXP[FocusedFanartItem] + !String.IsEmpty(ListItem.Art(fanart))">$INFO[ListItem.Art(fanart)]</value>
 		<value condition="$EXP[FocusedFanartItem] + !String.IsEmpty(ListItem.Art(tvshow.fanart))">$INFO[ListItem.Art(tvshow.fanart)]</value>
@@ -790,6 +800,7 @@
 		<value>$INFO[Window(home).Property(plugin.video.embycon-random-gb)]</value>
 	</variable>
 	<variable name="BackgroundImage">
+		<value condition="$EXP[ScopeSeasonBrowser]">$VAR[BackgroundSource]</value>
 		<value condition="[Window.IsVisible(1122) | [Window.IsVisible(1131) + String.IsEqual(Control.GetLabel(198),music)] | Window.IsVisible(MyMusicNav.xml) | Window.IsVisible(DialogMusicInfo.xml) | Container.Content(artists) | Container.Content(albums) | Container.Content(songs) | String.Contains(Container.FolderPath,empscope_library=music)]">$VAR[BackgroundSource]</value>
 		<value condition="!Skin.HasSetting(BlurEnabled)">$VAR[BackgroundSource]</value>
 		<value>$INFO[Window(home).Property(listitem_blurred)]</value>

@@ -50,18 +50,20 @@
 				<control type="group">
 					<visible>$PARAM[use_unwatched_property]</visible>
 					<control type="image">
+						<left>-13</left><width>57</width><height>57</height>
 						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
-						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
+						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<top>-4</top>
-						<left>1</left>
+						<width>57</width><height>57</height>
+						<top>0</top>
+						<left>-13</left>
 						<label>$INFO[Container(2000).ListItem.Property(unwatchedepisodes)]</label>
-						<font>BubbleFont</font>
-						<textcolor>white</textcolor>
+						<font>ScopeCountFont</font>
+						<textcolor>FFFFFFFF</textcolor>
 						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
+						<selectedcolor>FFFFFFFF</selectedcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
@@ -77,18 +79,20 @@
 				<control type="group">
 					<visible>!$PARAM[use_unwatched_property]</visible>
 					<control type="image">
+						<left>-13</left><width>57</width><height>57</height>
 						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
-						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
+						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<top>-4</top>
-						<left>1</left>
+						<width>57</width><height>57</height>
+						<top>0</top>
+						<left>-13</left>
 						<label>$INFO[ListItem.Property(UnWatchedEpisodes)]</label>
-						<font>BubbleFont</font>
-						<textcolor>white</textcolor>
+						<font>ScopeCountFont</font>
+						<textcolor>FFFFFFFF</textcolor>
 						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
+						<selectedcolor>FFFFFFFF</selectedcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
@@ -171,7 +175,8 @@
 			<control type="group">
 				<visible>[Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | String.Contains($PARAM[type].filenameandpath,script.embuary.scope.info)] + !String.IsEmpty($PARAM[type].DBID)</visible>
 				<control type="group">
-					<animation effect="slide" end="-48,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) | Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)">Conditional</animation>
+					<animation effect="slide" end="-61,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)">Conditional</animation>
+					<animation effect="slide" end="-48,0" time="0" condition="!Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) + Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)">Conditional</animation>
 					<right>8</right>
 					<top>9</top>
 					<width>44</width>
@@ -203,18 +208,20 @@
 					<width>44</width>
 					<height>44</height>
 					<control type="image">
+						<left>-13</left><width>57</width><height>57</height>
 						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
-						<texture colordiffuse="$VAR[AccentColor]">items/bubble_small.png</texture>
+						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
 						<aspectratio>keep</aspectratio>
 					</control>
 					<control type="label">
-						<top>-4</top>
-						<left>1</left>
+						<width>57</width><height>57</height>
+						<top>0</top>
+						<left>-13</left>
 						<label>$INFO[$PARAM[type].Property(UnWatchedEpisodes)]</label>
-						<font>BubbleFont</font>
-						<textcolor>white</textcolor>
+						<font>ScopeCountFont</font>
+						<textcolor>FFFFFFFF</textcolor>
 						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>white</selectedcolor>
+						<selectedcolor>FFFFFFFF</selectedcolor>
 						<align>center</align>
 						<aligny>center</aligny>
 						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
