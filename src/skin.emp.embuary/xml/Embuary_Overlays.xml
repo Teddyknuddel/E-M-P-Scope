@@ -18,6 +18,74 @@
 			</control>
 		</definition>
 	</include>
+	<include name="ScopeEpisodeCount">
+		<param name="count" />
+		<definition>
+			<control type="group">
+				<visible>Integer.IsGreater($PARAM[count],0) + Integer.IsLess($PARAM[count],100)</visible>
+				<left>-13</left>
+				<width>57</width>
+				<height>57</height>
+				<control type="image">
+					<width>100%</width><height>100%</height>
+					<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<width>100%</width><height>100%</height>
+					<label>$INFO[$PARAM[count]]</label>
+					<font>ScopeCountFont</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Integer.IsGreater($PARAM[count],99) + Integer.IsLess($PARAM[count],1000)</visible>
+				<left>-28</left>
+				<width>72</width>
+				<height>72</height>
+				<control type="image">
+					<width>100%</width><height>100%</height>
+					<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<width>100%</width><height>100%</height>
+					<label>$INFO[$PARAM[count]]</label>
+					<font>ScopeCountFont</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Integer.IsGreater($PARAM[count],999)</visible>
+				<left>-46</left>
+				<width>90</width>
+				<height>90</height>
+				<control type="image">
+					<width>100%</width><height>100%</height>
+					<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
+					<aspectratio>keep</aspectratio>
+				</control>
+				<control type="label">
+					<width>100%</width><height>100%</height>
+					<label>$INFO[$PARAM[count]]</label>
+					<font>ScopeCountFont</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<align>center</align>
+					<aligny>center</aligny>
+				</control>
+			</control>
+		</definition>
+	</include>
 	<include name="ScopeWatchedBadge">
 		<control type="image">
 			<width>100%</width>
@@ -49,25 +117,9 @@
 				<height>44</height>
 				<control type="group">
 					<visible>$PARAM[use_unwatched_property]</visible>
-					<control type="image">
-						<left>-13</left><width>57</width><height>57</height>
-						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
-						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<width>57</width><height>57</height>
-						<top>0</top>
-						<left>-13</left>
-						<label>$INFO[Container(2000).ListItem.Property(unwatchedepisodes)]</label>
-						<font>ScopeCountFont</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>FFFFFFFF</selectedcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<visible>Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
-					</control>
+					<include content="ScopeEpisodeCount">
+						<param name="count" value="Container(2000).ListItem.Property(unwatchedepisodes)" />
+					</include>
 					<control type="group">
 						<visible>!Integer.IsGreater(Container(2000).ListItem.Property(unwatchedepisodes),0)</visible>
 						<width>44</width>
@@ -78,25 +130,9 @@
 				
 				<control type="group">
 					<visible>!$PARAM[use_unwatched_property]</visible>
-					<control type="image">
-						<left>-13</left><width>57</width><height>57</height>
-						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
-						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<width>57</width><height>57</height>
-						<top>0</top>
-						<left>-13</left>
-						<label>$INFO[ListItem.Property(UnWatchedEpisodes)]</label>
-						<font>ScopeCountFont</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>FFFFFFFF</selectedcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<visible>Integer.IsGreater(ListItem.Property(UnWatchedEpisodes),0)</visible>
-					</control>
+					<include content="ScopeEpisodeCount">
+						<param name="count" value="ListItem.Property(UnWatchedEpisodes)" />
+					</include>
 					<control type="group">
 						<visible>Integer.IsLess(ListItem.Property(UnWatchedEpisodes),1) + !String.IsEqual(ListItem.Overlay,OverlayUnwatched.png) + [String.IsEqual(ListItem.Overlay,OverlayWatched.png) | Integer.IsGreaterOrEqual(ListItem.PlayCount,1)]</visible>
 						<width>44</width>
@@ -175,7 +211,9 @@
 			<control type="group">
 				<visible>[Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | String.Contains($PARAM[type].filenameandpath,script.embuary.scope.info)] + !String.IsEmpty($PARAM[type].DBID)</visible>
 				<control type="group">
-					<animation effect="slide" end="-61,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)">Conditional</animation>
+					<animation effect="slide" end="-61,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) + Integer.IsLess($PARAM[type].Property(UnWatchedEpisodes),100)">Conditional</animation>
+					<animation effect="slide" end="-76,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),99) + Integer.IsLess($PARAM[type].Property(UnWatchedEpisodes),1000)">Conditional</animation>
+					<animation effect="slide" end="-94,0" time="0" condition="Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),999)">Conditional</animation>
 					<animation effect="slide" end="-48,0" time="0" condition="!Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) + Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)">Conditional</animation>
 					<right>8</right>
 					<top>9</top>
@@ -207,25 +245,9 @@
 					<top>9</top>
 					<width>44</width>
 					<height>44</height>
-					<control type="image">
-						<left>-13</left><width>57</width><height>57</height>
-						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
-						<texture colordiffuse="FF16854A">items/bubble_small.png</texture>
-						<aspectratio>keep</aspectratio>
-					</control>
-					<control type="label">
-						<width>57</width><height>57</height>
-						<top>0</top>
-						<left>-13</left>
-						<label>$INFO[$PARAM[type].Property(UnWatchedEpisodes)]</label>
-						<font>ScopeCountFont</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>text_shadow</shadowcolor>
-						<selectedcolor>FFFFFFFF</selectedcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<visible>Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0)</visible>
-					</control>
+					<include content="ScopeEpisodeCount">
+						<param name="count" value="$PARAM[type].Property(UnWatchedEpisodes)" />
+					</include>
 					<control type="group">
 						<visible>!Integer.IsGreater($PARAM[type].Property(UnWatchedEpisodes),0) + Integer.IsGreaterOrEqual($PARAM[type].PlayCount,1)</visible>
 						<width>44</width>

@@ -1,3 +1,4 @@
+import re
 import runpy
 import sys
 import unittest
@@ -67,11 +68,30 @@ class SeasonArtTest(unittest.TestCase):
 
     def test_counters(self):
         tree = ET.parse(XML / 'Embuary_Overlays.xml')
-        labels = [x for x in tree.iter('control') if x.findtext('font') == 'ScopeCountFont']
-        self.assertEqual(len(labels), 3)
-        for label in labels:
-            self.assertEqual(label.findtext('width'), '57')
+        sources = tree.findall(".//include[@content='ScopeEpisodeCount']/param[@name='count']")
+        self.assertEqual(len({x.get('value') for x in sources}), 3)
+        groups = tree.findall("include[@name='ScopeEpisodeCount']/definition/control")
+        self.assertEqual(len(groups), 3)
+        for group in groups:
+            size = int(group.findtext('width'))
+            self.assertEqual(size, int(group.findtext('height')))
+            self.assertEqual(int(group.findtext('left')) + size, 44)
+            label = group.find("control[@type='label']")
+            self.assertEqual(label.findtext('font'), 'ScopeCountFont')
+            self.assertEqual(label.findtext('align'), 'center')
             self.assertEqual(label.findtext('aligny'), 'center')
+            self.assertEqual(label.findtext('width'), '100%')
+        for n, expected in [(0, []), (1, [57]), (99, [57]), (100, [72]), (121, [72]),
+                            (999, [72]), (1000, [90]), (9999, [90])]:
+            sizes = []
+            for group in groups:
+                rules = group.findtext('visible').split(' + ')
+                def applies(rule):
+                    op, bound = re.fullmatch(r'Integer[.]Is(Greater|Less)[(][$]PARAM\[count\],([0-9]+)[)]', rule).groups()
+                    return n > int(bound) if op == 'Greater' else n < int(bound)
+                if all(map(applies, rules)):
+                    sizes.append(int(group.findtext('width')))
+            self.assertEqual(sizes, expected)
         for fonts in ET.parse(XML / 'Font.xml').iter('fontset'):
             self.assertIn('ScopeCountFont', [f.findtext('name') for f in fonts.findall('font')])
 
